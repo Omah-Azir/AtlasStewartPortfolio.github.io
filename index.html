@@ -1170,6 +1170,25 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 .about-copy{padding:clamp(1rem,2vw,1.6rem);border-radius:4px;background-color:var(--glass);border:1px solid var(--edge);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--sheen)}
 .pts .pt-indent{display:block;padding-left:1.5em;margin-top:.3em}
 @media (min-width:861px){#case-nitro-guzzler .clips-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#case-nitro-guzzler .ng-why{grid-template-columns:1fr!important}
+#case-nitro-guzzler .ng-why .proc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}
+#case-nitro-guzzler .proc a{border-left-color:var(--lk,#00FFFF)!important;background:color-mix(in srgb,var(--lk,#00FFFF) 14%,#fff)}
+#case-nitro-guzzler .proc a:hover{border-color:#0B0B0C;border-left-color:var(--lk,#00FFFF)}
+#case-nitro-guzzler .contrib li{background:color-mix(in srgb,var(--lk,#00FFFF) 18%,#fff)!important;border:2px solid #0B0B0C;border-left:8px solid var(--lk,#00FFFF)}
+#case-nitro-guzzler .contrib li::before{border-color:#0B0B0C}
+#case-nitro-guzzler .ie-next{display:block;margin-top:.35rem;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#0B0B0C;text-decoration:none;pointer-events:auto}
+#case-nitro-guzzler .ie-out{justify-self:center}
+#case-nitro-guzzler .ng-res{margin:1.4rem 0 .3rem;font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+#case-nitro-guzzler .ng-res-pts{margin:0;padding-left:1.2em}
+#case-nitro-guzzler .ng-fold summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:1rem}
+#case-nitro-guzzler .ng-fold summary::-webkit-details-marker{display:none}
+#case-nitro-guzzler .ng-fold summary .stage{grid-column:1;display:inline-flex;margin-bottom:.4rem;font-size:1.18rem}
+#case-nitro-guzzler .ng-fold summary h2{grid-column:1;margin-bottom:0}
+#case-nitro-guzzler .ng-fold .fold-ico{grid-column:2;grid-row:1 / span 2;width:2rem;height:2rem;border:2px solid #0B0B0C;border-radius:50%;position:relative;background:var(--c-r)}
+#case-nitro-guzzler .ng-fold .fold-ico::before,#case-nitro-guzzler .ng-fold .fold-ico::after{content:"";position:absolute;left:50%;top:50%;width:.9rem;height:2px;background:#0B0B0C;transform:translate(-50%,-50%);transition:transform .25s var(--ease)}
+#case-nitro-guzzler .ng-fold .fold-ico::after{transform:translate(-50%,-50%) rotate(90deg)}
+#case-nitro-guzzler .ng-fold[open] .fold-ico::after{transform:translate(-50%,-50%) rotate(0)}
+#case-nitro-guzzler .ng-fold .fold-body{padding-top:.6rem}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1545,9 +1564,9 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
           <radialGradient id="ng-htg"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
           <mask id="ng-htm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#ng-htg)"/></mask>
         </defs></svg>
-        <div class="why-wrap"><dl class="why" aria-label="The reasoning"><div><dt>Problem</dt><dd>The original menu was the player's first look at the game, and it made the game look amateur. It was flat, static and unreadable: a blended camera over normal 2D UI in a graffiti font, with nothing that made you care about W-Dawg. We had no UI artists, and our two UI designers were stretched thin. The game was also drifting into a hodgepodge of personal and small-group projects.</dd></div><div><dt>My role</dt><dd>I was a level designer and producer. I dropped both, stepped up as <strong>Creative Director</strong>, and took over all of the UI and UI art.</dd></div><div><dt>Decision</dt><dd>With our art lead, I locked one concise style guide. Then I rebuilt the menu from scratch inside the game world. A camera director hard cuts between Level Sequences, and the buttons sit on 3D surfaces.</dd></div><div><dt>Evidence</dt><dd><a class="why-lead" href="#ng-engine">The first minute, in engine</a><span class="why-more"><a href="#ng-compass">Menu art, each direction explained</a> · <a href="#ng-garage">Drawovers, before and after</a> · <a href="#ng-build">How it's built</a></span></dd></div><div><dt>Outcome</dt><dd><ul class="why-pts"><li>A fully functional menu for mouse, keyboard and controller.</li><li>With the foundation built, adding a new submenu is just one row of data and a material instance. No new code.</li></ul></dd></div></dl><nav class="proc" aria-label="Process"><a href="#ng-engine"><b>Journey</b><span>Intro to the main menu, step by step in engine</span></a><a href="#ng-garage"><b>Wireframes</b><span>Drawovers, before and after</span></a><a href="#ng-compass"><b>Prototype</b><span>Main menu running in engine, each direction explained</span></a></nav></div>
+        <div class="why-wrap ng-why"><nav class="proc" aria-label="Process"><a href="#ng-engine"><b>Journey</b><span>Intro to the main menu, step by step in engine</span></a><a href="#ng-garage"><b>Wireframes</b><span>Drawovers, before and after</span></a><a href="#ng-compass"><b>Prototype</b><span>Main menu running in engine, each direction explained</span></a></nav></div>
         <div class="case-layout">
-          <nav class="toc" aria-label="Nitro Guzzler sections"><a href="#ng-part">My part</a><a href="#ng-problem">The problem</a><a href="#ng-goal">Goal</a><a href="#ng-engine">In engine</a><a href="#ng-compass">Menu art</a><a href="#ng-garage">Garage</a><a href="#ng-build">How it's built</a><a href="#ng-time">Timeline</a><a href="#ng-premise">Premise</a><a href="#ng-team">The team</a><a href="#ng-ai">AI use</a></nav>
+          <nav class="toc" aria-label="Nitro Guzzler sections"><a href="#ng-part">My part</a><a href="#ng-problem">The problem</a><a href="#ng-engine">In engine</a><a href="#ng-compass">Menu art</a><a href="#ng-garage">Garage</a><a href="#ng-build">How it's built</a><a href="#ng-premise">Narrative context</a><a href="#ng-team">Team Dynamics</a><a href="#ng-ai">AI use</a></nav>
           <div class="chapters">
             <div class="ng-spine" aria-hidden="true"><i class="ng-shaft"></i><i class="ng-head"></i></div>
             <section class="chapter" id="ng-part" data-stage="role" aria-labelledby="ng-part-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
@@ -1575,17 +1594,10 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
                 <li><b>Rebuilt from scratch</b>I recreated the menu to fit the original design intent and style.</li>
               </ul>
             </section>
-            <section class="chapter" id="ng-goal" data-stage="plan" aria-labelledby="ng-goal-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
-              <p class="stage" aria-hidden="true"><i></i>Plan</p>
-              <h2 id="ng-goal-h">A menu inside the game world</h2>
-              <p>I wanted the menu to feel like you're already in the game. So I borrowed from the Batman Arkham menus. The camera cycles through shots on its own. It pulls you in and shows you the characters before your first race.</p>
-              <ul class="notes reveal">
-                <li><b>Racers up front</b>I want players attached to the racers before the first race, so the menu is built around them.</li>
-              </ul>
-            </section>
             <section class="chapter" id="ng-engine" data-stage="solution" aria-labelledby="ng-engine-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Solution</p>
               <h2 id="ng-engine-h">The first minute, in engine</h2>
+              <p class="lede">I wanted the menu to feel like you're already in the game, so I borrowed from the <em>Batman Arkham</em> menus. The camera cycles through shots on its own and shows you the racers before your first race.</p>
               <p>My part was bringing the player into the story. The intro is the first thing anyone sees, so it had to show the game's <em>attitude</em> right away. <strong>My goal was to get our core design pillars across before the first race.</strong></p>
               <p>Each clip sits on top of the step it shows. The arrows are the transitions, labeled with what moves you along.</p>
               <ol class="ie reveal" aria-label="The first minute, step by step">
@@ -1594,8 +1606,8 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 <li class="ie-step ie-r" style="--sc:#FF00FF"><div class="ie-tv"><svg class="ie-burst" viewBox="-6 -6 212 142" aria-hidden="true" focusable="false"><polygon points="182.9,65.0 196.8,76.6 186.3,86.4 192.6,101.7 174.9,108.7 170.0,124.3 139.1,115.3 128.7,129.6 107.4,115.8 90.7,129.1 77.3,116.0 52.9,125.6 40.8,115.2 8.0,118.7 22.2,95.8 2.9,89.1 13.5,75.3 -6.4,65.0 14.1,54.7 0.8,40.4 12.3,30.3 16.2,16.1 37.1,11.7 51.7,2.9 77.1,13.4 91.1,3.3 107.7,12.1 129.8,-2.0 139.8,13.8 171.8,4.2 176.0,20.7 196.1,26.9 185.1,43.9 195.7,53.5"/></svg><span class="tv-set"><video src="media/ng-ie-ready.mp4" poster="img/ng-ie-ready.webp" muted loop playsinline preload="none" aria-label="In-engine capture. W-Dawg's cyan car circles the Nitro Guzzler logo on the white void."></video></span></div><div class="ie-txt"><span class="n">02</span><h3>Ready loop</h3><p>W-Dawg circles the logo and waits. Nothing is asked of the player yet.</p></div></li>
 <li class="ie-link ie-arc to-l" style="--lc:#FFFF00" aria-hidden="true"><svg class="ie-ico ie-line" viewBox="-1 -1 26 26" aria-hidden="true" focusable="false"><path class="k" d="M10 7l4 -4l4 4"/><path class="k" d="M14 3v4.394a6.737 6.737 0 0 1 -3 5.606a6.737 6.737 0 0 0 -3 5.606v2.394"/><path class="c" d="M10 7l4 -4l4 4"/><path class="c" d="M14 3v4.394a6.737 6.737 0 0 1 -3 5.606a6.737 6.737 0 0 0 -3 5.606v2.394"/></svg><span class="ie-lab">Any key</span></li>
 <li class="ie-step" style="--sc:#FFFF00"><div class="ie-tv"><svg class="ie-burst" viewBox="-6 -6 212 142" aria-hidden="true" focusable="false"><polygon points="182.9,65.0 196.8,76.6 186.3,86.4 192.6,101.7 174.9,108.7 170.0,124.3 139.1,115.3 128.7,129.6 107.4,115.8 90.7,129.1 77.3,116.0 52.9,125.6 40.8,115.2 8.0,118.7 22.2,95.8 2.9,89.1 13.5,75.3 -6.4,65.0 14.1,54.7 0.8,40.4 12.3,30.3 16.2,16.1 37.1,11.7 51.7,2.9 77.1,13.4 91.1,3.3 107.7,12.1 129.8,-2.0 139.8,13.8 171.8,4.2 176.0,20.7 196.1,26.9 185.1,43.9 195.7,53.5"/></svg><span class="tv-set"><video src="media/ng-ie-anykey.mp4" poster="img/ng-ie-anykey.webp" muted loop playsinline preload="none" aria-label="In-engine capture. The view pulls back from the logo and the main menu options appear around it in grey."></video></span></div><div class="ie-txt"><span class="n">03</span><h3>Any key</h3><p>One press pulls the view back. The four options paint in around the logo.</p></div></li>
-<li class="ie-link ie-bolt to-r" style="--lc:#00FF00" aria-hidden="true"><svg class="ie-ico ie-fill" viewBox="-1 -1 26 26" aria-hidden="true" focusable="false"><path d="M13 2l.018 .001l.016 .001l.083 .005l.011 .002h.011l.038 .009l.052 .008l.016 .006l.011 .001l.029 .011l.052 .014l.019 .009l.015 .004l.028 .014l.04 .017l.021 .012l.022 .01l.023 .015l.031 .017l.034 .024l.018 .011l.013 .012l.024 .017l.038 .034l.022 .017l.008 .01l.014 .012l.036 .041l.026 .027l.006 .009c.12 .147 .196 .322 .218 .513l.001 .012l.002 .041l.004 .064v6h5a1 1 0 0 1 .868 1.497l-.06 .091l-8 11c-.568 .783 -1.808 .38 -1.808 -.588v-6h-5a1 1 0 0 1 -.868 -1.497l.06 -.091l8 -11l.01 -.013l.018 -.024l.033 -.038l.018 -.022l.009 -.008l.013 -.014l.04 -.036l.028 -.026l.008 -.006a1 1 0 0 1 .402 -.199l.011 -.001l.027 -.005l.074 -.013l.011 -.001l.041 -.002z"/></svg><span class="ie-lab">Automatic</span></li>
-<li class="ie-step ie-r" style="--sc:#00FF00"><div class="ie-tv"><svg class="ie-burst" viewBox="-6 -6 212 142" aria-hidden="true" focusable="false"><polygon points="182.9,65.0 196.8,76.6 186.3,86.4 192.6,101.7 174.9,108.7 170.0,124.3 139.1,115.3 128.7,129.6 107.4,115.8 90.7,129.1 77.3,116.0 52.9,125.6 40.8,115.2 8.0,118.7 22.2,95.8 2.9,89.1 13.5,75.3 -6.4,65.0 14.1,54.7 0.8,40.4 12.3,30.3 16.2,16.1 37.1,11.7 51.7,2.9 77.1,13.4 91.1,3.3 107.7,12.1 129.8,-2.0 139.8,13.8 171.8,4.2 176.0,20.7 196.1,26.9 185.1,43.9 195.7,53.5"/></svg><span class="tv-set"><video src="media/ng-ie-menu.mp4" poster="img/ng-ie-menu.webp" muted loop playsinline preload="none" aria-label="In-engine capture of the main menu. Prep Ride lights up cyan, Pit Crew magenta, Credits green and Settings yellow as each is hovered, while the others stay grey."></video></span></div><div class="ie-txt"><span class="n">04</span><h3>Main menu loop</h3><p>Hover an option and it lights up in its racer's color. The rest stay grey, so the choice stands out.</p></div></li>
+<li class="ie-link ie-bolt ie-out" style="--lc:#00FF00" aria-hidden="true"><svg class="ie-ico ie-fill" viewBox="-1 -1 26 26" aria-hidden="true" focusable="false"><path d="M13 2l.018 .001l.016 .001l.083 .005l.011 .002h.011l.038 .009l.052 .008l.016 .006l.011 .001l.029 .011l.052 .014l.019 .009l.015 .004l.028 .014l.04 .017l.021 .012l.022 .01l.023 .015l.031 .017l.034 .024l.018 .011l.013 .012l.024 .017l.038 .034l.022 .017l.008 .01l.014 .012l.036 .041l.026 .027l.006 .009c.12 .147 .196 .322 .218 .513l.001 .012l.002 .041l.004 .064v6h5a1 1 0 0 1 .868 1.497l-.06 .091l-8 11c-.568 .783 -1.808 .38 -1.808 -.588v-6h-5a1 1 0 0 1 -.868 -1.497l.06 -.091l8 -11l.01 -.013l.018 -.024l.033 -.038l.018 -.022l.009 -.008l.013 -.014l.04 -.036l.028 -.026l.008 -.006a1 1 0 0 1 .402 -.199l.011 -.001l.027 -.005l.074 -.013l.011 -.001l.041 -.002z"/></svg><span class="ie-lab">Automatic</span><a class="ie-next" href="#ng-compass" tabindex="-1">Main menu loop ↓</a></li>
+
               </ol>
             </section>
             <section class="chapter" id="ng-compass" data-stage="solution" aria-labelledby="ng-compass-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
@@ -1664,37 +1676,23 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
                 <li><b>20</b><span>small director functions</span></li>
                 <li><b>69</b><span>credit rows, built at runtime</span></li>
               </ul>
-              <ul class="notes reveal">
-                <li><b>Every screen is a row</b>One <strong>Blueprint</strong> director holds every destination as a struct: its tag, its parent, its sequence and its buttons. Adding the three Garage hotspots took three rows and no new code.</li>
-                <li><b>One Back for everything</b>Each row knows its parent, so a single GoUp function handles Back on every screen, including loops and return sequences.</li>
-                <li><b>One input path</b>Mouse raycasts, gamepad and keyboard all end in the same Interact call. One fix covers all three.</li>
-                <li><b>One interface, one material</b>Every button and settings row talks to the director through one interface. Sliders are a single hologram material driven by one value. Credits and the Victory screen share one widget, fed by data tables.</li>
-              </ul>
-            </section>
-            <section class="chapter" id="ng-time" data-stage="result" aria-labelledby="ng-time-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
-              <p class="stage" aria-hidden="true"><i></i>Result</p>
-              <h2 id="ng-time-h">Production timeline</h2>
-              <ol class="timeline reveal">
-                <li class="done"><span class="t-tag">Done</span><b>Settings, Art Zoo and Audio Zoo</b><p>Base functionality is in for the Audio, Visual and Accessibility panels and both zoos.</p></li>
-                <li class="done"><span class="t-tag">Done</span><b>Menu and intro designed</b><p>Game plan, shot list and menu map, written from scratch.</p></li>
-                <li class="done"><span class="t-tag">Done</span><b>Intro and attract loop in engine</b><p>The Sequencer intro hands off to the menu loop.</p></li>
-                <li class="is-now"><span class="t-tag">Now</span><b>Last polish push</b><p>Art passes on every screen.</p></li>
-                <li class="ship"><span class="t-tag">Dec 2026</span><b>Ships on Steam</b><p>The full team's release.</p></li>
-              </ol>
+              <p class="ng-res"><b>Result</b></p>
+              <ul class="why-pts ng-res-pts"><li>A fully functional menu for mouse, keyboard and controller.</li><li>With the foundation built, adding a new submenu is just one row of data and a material instance. No new code.</li></ul>
             </section>
             <section class="chapter" id="ng-premise" data-stage="context" aria-labelledby="ng-premise-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
-              <p class="stage" aria-hidden="true"><i></i>Context</p>
-              <h2 id="ng-premise-h">A race you can't lose</h2>
+              <details class="ng-fold"><summary><span class="stage" aria-hidden="true"><i></i>Context</span>
+              <h2 id="ng-premise-h">Narrative context</h2><span class="fold-ico" aria-hidden="true"></span></summary><div class="fold-body">
               <p>Nitro Guzzler started when a teammate showed me Redline and we both said we had to make this game. That was heading into junior year. It went combat first, then racing, then art first, then mecha, then a Mad Max version where you could get out of the car. We landed on a <strong>vertical slice</strong> racing experience, built around what a team can really make: one level, in Death Valley.</p>
               <ul class="notes reveal">
                 <li><b>The channel</b>ADDR, the Apocalypse Dimension Death Run. Think American Ninja Warrior across dimensions. Each racer gets sent into their own dimension partway through its apocalypse, just to show off.</li>
                 <li><b>You can only win</b>You play W-Dawg. Crash and the broadcast rewinds the whole world, because a wreck wouldn't look good to the audience. What you chase is the audience score and your rating.</li>
                 <li><b>You don't even drive</b>Your AI girlfriend is the car, and she drives. You're the nepo baby of the intergalactic racing scene, and you get to revel in it.</li>
               </ul>
+            </div></details>
             </section>
             <section class="chapter" id="ng-team" data-stage="team" aria-labelledby="ng-team-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
-              <p class="stage" aria-hidden="true"><i></i>Team</p>
-              <h2 id="ng-team-h">The team around the UI</h2>
+              <details class="ng-fold"><summary><span class="stage" aria-hidden="true"><i></i>Team</span>
+              <h2 id="ng-team-h">Team Dynamics</h2><span class="fold-ico" aria-hidden="true"></span></summary><div class="fold-body">
               <p>Nitro Guzzler is made by the Grease Monkeys. The menu only works because of what the other departments build. Here's who the UI leans on.</p>
               <ul class="team reveal">
                 <li class="team-card">
@@ -1718,6 +1716,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
                   <p>Most of the team works in C++. I build the menu logic in Blueprints on top of their systems.</p>
                 </li>
               </ul>
+            </div></details>
             </section>
             <section class="chapter" id="ng-ai" data-stage="context" aria-labelledby="ng-ai-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Context</p>
@@ -2481,6 +2480,16 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
   }
   document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', () => copy(b.dataset.hex, b.querySelector('span'))));
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => { const el = document.querySelector(b.dataset.copy); copy(el.textContent.trim(), el); }));
+})();
+</script>
+<script>
+(()=>{const c=document.getElementById('case-nitro-guzzler');if(!c)return;
+const tint=()=>c.querySelectorAll('.proc a[href^="#ng-"],.contrib-link[href^="#ng-"]').forEach(a=>{const t=c.querySelector(a.getAttribute('href'));if(!t)return;const v=getComputedStyle(t).getPropertyValue('--c-r').trim();if(v){a.style.setProperty('--lk',v);if(a.classList.contains('contrib-link'))a.parentElement.style.setProperty('--lk',v)}});
+tint();addEventListener('hashchange',()=>setTimeout(tint,60));
+c.querySelectorAll('.ng-fold').forEach(d=>{let pin=false;const sm=d.querySelector('summary');const hov=matchMedia('(hover:hover)');
+d.addEventListener('mouseenter',()=>{if(hov.matches)d.open=true});
+d.addEventListener('mouseleave',()=>{if(hov.matches&&!pin)d.open=false});
+sm.addEventListener('click',e=>{e.preventDefault();if(hov.matches){pin=!pin;d.open=pin}else{d.open=!d.open}});});
 })();
 </script>
 </body>
