@@ -1191,6 +1191,27 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 #case-nitro-guzzler .ng-fold .fold-body{padding-top:.6rem}
 .tglyph[data-g]::before{content:attr(data-g)}
 .draw-toggle::before{content:"Show notes"}.draw-toggle[aria-pressed="true"]::before{content:"Hide notes"}
+.hire{margin-top:1.6rem;max-width:44rem}
+.hire-h{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;margin:0 0 .5rem;color:#63D9D9}.hire-h span{color:#B4EDED;opacity:.85}
+.hire-list{margin:0;padding-left:1.15em;display:grid;gap:.35rem}
+.hire-list li{line-height:1.45}
+.hire-list a{color:inherit;text-decoration-color:#63D9D9;text-decoration-thickness:2px;text-underline-offset:3px}
+.more-work{margin-top:clamp(2.5rem,5vw,4rem)}
+.more-h{font-size:clamp(1.3rem,1rem + 1vw,1.8rem);margin:0 0 1rem}
+.more-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1rem}
+.more-item{background:rgba(20,83,83,.32);border:1px solid rgba(99,217,217,.45);border-radius:6px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;color:#DDF5F5}
+.more-item p{margin:.2rem 0 0;line-height:1.5}
+.more-t{font-size:1.25rem}
+.more-t a{color:inherit;text-decoration-color:#63D9D9;text-underline-offset:3px}.more-item p a{color:#B4EDED}.more-t{color:#FFFFFF}
+.more-role{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.03em;color:#63D9D9}
+.more-tag{align-self:flex-start;font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;padding:.15rem .5rem;border-radius:3px;background:#145353;color:#fff;border:1px solid #63D9D9}
+.more-tag.shipped{background:#660000}
+.more-tag.proto{background:#051313}.more-tag.shipped{border-color:#B4EDED}
+.cs-swatches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:.6rem}
+.cs-swatches li{background:var(--sw);color:var(--si);border:1px solid rgba(180,237,237,.35);border-radius:6px;padding:1rem;min-height:9rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem}
+.cs-swatches b{font-family:var(--font-mono);font-size:1.1rem;letter-spacing:.05em}
+#case-color-system .clips-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+#case-color-system .clip img{width:100%;height:auto;border-radius:6px;display:block}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1202,7 +1223,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 <meta name="theme-color" content="#E3E6E0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atlas Stewart · Game UI + UX Designer">
-<meta property="og:description" content="Case studies in game UI + UX: Nitro Guzzler's diegetic main menu, the Chain of Jewels style guide and UI, the Enhshahtén:ti game feel deep dive and an MC inventory redesign.">
+<meta property="og:description" content="Case studies in game UI + UX: Nitro Guzzler's diegetic main menu, the Chain of Jewels style guide and UI, the Enhshahtén:ti game feel deep dive, an MC inventory redesign shown at Mojang and an accessible brand color system.">
 <meta property="og:url" content="https://omah-azir.github.io/AtlasStewartPortfolio.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://omah-azir.github.io/AtlasStewartPortfolio.github.io/">
@@ -1211,7 +1232,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 <meta name="theme-color" content="#051313">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atlas Stewart · Game UI + UX Designer">
-<meta property="og:description" content="Case studies in game UI + UX: Nitro Guzzler's diegetic main menu, the Chain of Jewels style guide and UI, the Enhshahtén:ti game feel deep dive and an MC inventory redesign.">
+<meta property="og:description" content="Case studies in game UI + UX: Nitro Guzzler's diegetic main menu, the Chain of Jewels style guide and UI, the Enhshahtén:ti game feel deep dive, an MC inventory redesign shown at Mojang and an accessible brand color system.">
 <meta property="og:url" content="https://omah-azir.github.io/AtlasStewartPortfolio.github.io/">
 <meta name="twitter:card" content="summary">
 </head>
@@ -1242,7 +1263,6 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
         <p class="now reloc"><span class="pin-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
 <span>Redmond, WA · <b>Open to relocate</b></span></p>
       </div>
-      <svg class="atlas-bg bigword" viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-word="ATLAS"><defs><linearGradient id="atlas-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".2"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient><filter id="bw-o" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="ring"/><feFlood flood-color="#63D9D9" flood-opacity=".38"/><feComposite in2="ring" operator="in"/></filter></defs></svg>
       <div class="intro-grid">
         <div class="intro-copy">
           <p class="lede">I design <em><strong>UI + UX</strong></em> for games. That means user experience, user interface, game feel, HUDs and information architecture. I'm all about the <em>process</em>. I start in <em>greybox</em>, then <em>iterate</em>, and repeat.</p>
@@ -1251,6 +1271,17 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             <a class="btn ghost" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a>
             <a class="btn ghost" href="#contact">Contact</a>
           </div>
+          <div class="hire">
+            <p class="hire-h">Why hire me <span>· Open to UI + UX internships</span></p>
+            <ul class="hire-list">
+              <li>My <a href="#minecraft-project"><strong>Minecraft inventory redesign</strong></a> won its UX class and was <em>showcased at Mojang</em>.</li>
+              <li>On a <strong>31-person team</strong>, I rebuilt <a href="#nitro-guzzler"><strong>Nitro Guzzler</strong></a>'s main menu from scratch and made <em>all of its UI art</em>. It releases on Steam in December 2026.</li>
+              <li>I build what I design. My menus run on <strong>Unreal Blueprints</strong>, and a new submenu is <em>one row of data</em>, no new code.</li>
+              <li>I've shipped. <a href="https://store.steampowered.com/app/2753920/UnDuster/" target="_blank" rel="noopener"><strong>UnDuster</strong></a> is on Steam, and I designed its sound as <em>game feel</em>.</li>
+              <li>I made a <a href="#color-system"><strong>color system</strong></a> tested for <em>color blindness</em>, and this site runs on it.</li>
+              <li>I taught <strong>game design</strong> at DigiPen Open World for a year.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -1258,7 +1289,6 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 
   <section class="wrap band projects" id="projects" aria-labelledby="projects-title">
     <div class="inner">
-      <svg class="bigword " viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-word="PROJECTS"></svg>
       <h2 id="projects-title" class="sr-only">Projects</h2>
       <div class="deck" role="list">
         <a role="listitem" class="file" data-p="nitro-guzzler" href="#nitro-guzzler" aria-label="Nitro Guzzler. I'm Creative Director and UI + UX designer on this 31-person racing experience. Open case study.">
@@ -1337,13 +1367,47 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             </span>
           </span>
         </a>
+        <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
+          <span class="file-tab" aria-hidden="true">05 · Color system</span>
+          <span class="file-face">
+            <span class="file-media"><img src="img/pf-palette.webp" alt="" width="1200" height="900" loading="lazy" style="object-position:center"></span>
+            <span class="file-body">
+              <span class="chip">Accessible color</span>
+              <span class="file-title">Brand color system</span>
+              <span class="file-line">Five colors, one job each, tested for color blindness.</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>Solo UI + UX designer</dd>
+<dt>Focus</dt>
+<dd>Contrast, color blindness</dd>
+<dt>Built</dt>
+<dd>Palette, tests, style guide</dd></dl>
+<span class="open">Open file →</span></span>
+            </span>
+          </span>
+        </a>
+      </div>
+    <div class="more-work">
+        <h3 class="more-h">More UI + UX work</h3>
+        <ul class="more-list">
+          <li class="more-item"><span class="more-tag shipped">Shipped · Steam</span>
+<b class="more-t"><a href="https://store.steampowered.com/app/2753920/UnDuster/" target="_blank" rel="noopener">UnDuster</a></b>
+<span class="more-role">Sound designer (game feel), early prototyping · Unity · Team</span>
+<p>A platformer that started at the <a href="https://carlton-fade.itch.io/unduster-jam" target="_blank" rel="noopener">Bigmode Game Jam</a>. I designed its sound as <em>game feel</em>. Every player action, in game and in the menus, gets a cue, so input feels responsive. I also made the music.</p></li>
+          <li class="more-item"><span class="more-tag wip">In progress</span>
+<b class="more-t">NOC-6000</b>
+<span class="more-role">Diegetic HUD design and build · Unreal Engine</span>
+<p>You play a robot, so the <strong>HUD</strong> is part of the robot: a <em>hologram out in the 3D world</em>. A laser rangefinder cuts into the terrain like a construction laser. The crosshair widens after a miss and tightens when it's ready. Modules fade out when they don't matter.</p></li>
+          <li class="more-item"><span class="more-tag proto">Prototype</span>
+<b class="more-t">Prison CCTV game</b>
+<span class="more-role">UI + UX design and build · Unity</span>
+<p>You play entirely through <em>security cameras</em>, so the UI is the whole game. A <em>Watch Dogs</em>-inspired HUD, labels floating over inmates in the world, and hover to inspect.</p></li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section class="wrap band" id="resume" aria-labelledby="more-title">
     <div class="inner">
-      <svg class="bigword " viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-word="ABOUT"></svg>
       <div class="about-grid">
         <div class="about-copy reveal">
           <h2 id="more-title" class="sr-only">About</h2>
@@ -2420,6 +2484,83 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
+<a href="#color-system" class="big">Brand color system →</a></div>
+      </div>
+    </div>
+  </article>
+  <article class="case" id="case-color-system" data-id="color-system" aria-labelledby="cs-title" hidden>
+    <div class="wrap">
+      <div class="inner">
+        <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
+        <header class="case-hero morph-target">
+          <p class="eyebrow">Case study · Accessible color system</p>
+          <h1 id="cs-title" tabindex="-1">Brand color system</h1>
+          <p class="lede">I built the color system this portfolio runs on. <em>Five colors, one job each</em>, tested so every pairing still reads for people with <strong>color blindness</strong>.</p>
+          <dl class="glance">
+            <div><dt>Role</dt>
+<dd>Solo UI + UX designer</dd></div>
+            <div><dt>Focus</dt>
+<dd>Contrast, color blindness</dd></div>
+            <div><dt>Tools</dt>
+<dd>Coolors, ColorHexa</dd></div>
+          </dl>
+        </header>
+        <div class="case-layout">
+          <nav class="toc" aria-label="Brand color system sections"><a href="#cs-problem">The problem</a>
+<a href="#cs-process">Process</a>
+<a href="#cs-tests">Tests</a>
+<a href="#cs-result">Result</a>
+<a href="#cs-next">What changed</a></nav>
+          <div class="chapters">
+            <section class="chapter" id="cs-problem" data-stage="problem" aria-labelledby="cs-problem-h">
+              <p class="stage" aria-hidden="true"><i></i>Problem</p>
+              <h2 id="cs-problem-h">The problem</h2>
+              <p class="lede">A portfolio is a UI. Its colors have to read for everyone and still feel like mine.</p>
+              <p>I wanted <em>oxblood</em> and <em>turquoise</em>. Dark reds and dark teals can collapse into the same muddy grey for some types of color blindness, so I had to prove every pairing before I built on it.</p>
+            </section>
+            <section class="chapter" id="cs-process" data-stage="research" aria-labelledby="cs-process-h">
+              <p class="stage" aria-hidden="true"><i></i>Process</p>
+              <h2 id="cs-process-h">Research to style guide</h2>
+              <figure class="reveal"><img src="img/pf-process.webp" width="2000" height="1500" loading="lazy" alt="Atlas's process diagram for the color system. Step 1, research and concepting in Coolors, running every color through ColorHexa. Step 2, design passes with sub-steps for flair, red fail marks and formatting. Step 3, pitch. Step 4, implement."><figcaption>My process diagram, from research to the live site.</figcaption></figure>
+              <ul class="pts">
+                <li><b>Research.</b> I built the palette in <strong>Coolors</strong>, then ran every color through <strong>ColorHexa</strong>'s color blindness simulations.</li>
+                <li><b>Design passes.</b> I diagrammed how close the darks got to each other and marked every <em>fail in red</em>.</li>
+                <li><b>Style guide.</b> I gave each color a name and <em>one job</em>, so anyone building on it knows where it goes.</li>
+              </ul>
+            </section>
+            <section class="chapter" id="cs-tests" data-stage="test" aria-labelledby="cs-tests-h">
+              <p class="stage" aria-hidden="true"><i></i>Testing</p>
+              <h2 id="cs-tests-h">Color blindness tests</h2>
+              <div class="clips clips-3 reveal">
+                <figure class="clip"><img src="img/pf-cvd-first.webp" width="1600" height="1227" loading="lazy" alt="Each of the five colors shown under monochromacy, dichromacy and trichromacy simulations, beside the palette."><figcaption><b>First pass</b> Every color under each type of color blindness.</figcaption></figure>
+                <figure class="clip"><img src="img/pf-cvd-path.webp" width="1600" height="1227" loading="lazy" alt="The same simulation chart with a path traced through the rows where the dark colors start to look alike."><figcaption><b>Tracing</b> Where the darks start to look alike.</figcaption></figure>
+                <figure class="clip"><img src="img/pf-cvd-final.webp" width="1600" height="1227" loading="lazy" alt="The final chart with each color labeled by its job: My Base Red, Lighter Opposite for text, Opposite Base for text glow, Darker Opposite for panels, and Ink Black."><figcaption><b>Final</b> Each color labeled with its job.</figcaption></figure>
+              </div>
+            </section>
+            <section class="chapter" id="cs-result" data-stage="result" aria-labelledby="cs-result-h">
+              <p class="stage" aria-hidden="true"><i></i>Result</p>
+              <h2 id="cs-result-h">Five colors, five jobs</h2>
+              <ul class="cs-swatches reveal">
+                <li style="--sw:#660000;--si:#B4EDED"><b>660000</b>
+<span>Base red. Backgrounds and elevation only, <em>never text</em>.</span></li>
+                <li style="--sw:#B4EDED;--si:#051313"><b>B4EDED</b>
+<span>Text that always contrasts.</span></li>
+                <li style="--sw:#63D9D9;--si:#051313"><b>63D9D9</b>
+<span>Text glow.</span></li>
+                <li style="--sw:#145353;--si:#B4EDED"><b>145353</b>
+<span>Panels, popups and hovers.</span></li>
+                <li style="--sw:#051313;--si:#B4EDED"><b>051313</b>
+<span>Ink black.</span></li>
+              </ul>
+            </section>
+            <section class="chapter" id="cs-next" data-stage="iterate" aria-labelledby="cs-next-h">
+              <p class="stage" aria-hidden="true"><i></i>Iterate</p>
+              <h2 id="cs-next-h">What changed</h2>
+              <p>Feedback said the all-dark version felt <em>too Matrix</em> and too teal. Now each project page gets <em>its own colors</em>, and these five only carry the shared frame: the top bar, the home page and the menus. The jobs stayed the same, so nothing had to be retested.</p>
+            </section>
+          </div>
+        </div>
+        <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
 <a href="#nitro-guzzler" class="big">Nitro Guzzler →</a></div>
       </div>
     </div>
@@ -2428,12 +2569,9 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>
-document.querySelectorAll('svg.bigword[data-word]').forEach(v=>{const w=v.dataset.word,NS='http://www.w3.org/2000/svg';[['#000','url(#bw-o)'],['url(#atlas-g)',null]].forEach(([f,fl])=>{const t=document.createElementNS(NS,'text');t.setAttribute('x','4');t.setAttribute('y','232');t.setAttribute('textLength','992');t.setAttribute('lengthAdjust','spacingAndGlyphs');t.setAttribute('font-size','300');t.setAttribute('font-weight','800');t.setAttribute('fill',f);if(fl)t.setAttribute('filter',fl);t.textContent=w;v.appendChild(t)})});
-</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Person","@id":"#atlas","name":"Atlas Stewart","jobTitle":"UI + UX Designer (Games)","homeLocation":{"@type":"Place","name":"Redmond, Washington"},"description":"Open to relocate.","email":"mailto:atlasgamedeveloper@gmail.com","telephone":"+1-425-260-8472","sameAs":["https://www.linkedin.com/in/atlas-stewart-3a333a33a","https://linktr.ee/atlasgamedeveloper"],"affiliation":{"@type":"CollegeOrUniversity","name":"DigiPen Institute of Technology"},
+ {"@type":"Person","@id":"#atlas","name":"Atlas Stewart","jobTitle":"UI + UX Designer (Games)","homeLocation":{"@type":"Place","name":"Redmond, Washington"},"description":"Open to relocate. Open to UI + UX internships.","email":"mailto:atlasgamedeveloper@gmail.com","telephone":"+1-425-260-8472","sameAs":["https://www.linkedin.com/in/atlas-stewart-3a333a33a","https://linktr.ee/atlasgamedeveloper"],"affiliation":{"@type":"CollegeOrUniversity","name":"DigiPen Institute of Technology"},
   "award":"Least Dusty Platformer award, Bigmode 2023 Game Jam, for UnDuster (released on Steam)","knowsAbout":["Game UI design","UX design","HUD design","Diegetic UI","Style guides","Unreal Engine Blueprints","Figma","Unity","Maya","Krita"]},
  {"@type":"CreativeWork","name":"Nitro Guzzler","creator":{"@id":"#atlas"},"description":"Redline-inspired racing experience set in a post-apocalypse (Death Valley, 2012) and broadcast on intergalactic TV, built in Unreal Engine 5.5 by a 31-person student team, the Grease Monkeys. Atlas Stewart is Creative Director and UI + UX designer and designed a diegetic main menu: an attract-loop camera director, settings etched onto the car, and compass-style spray-painted menu arrows. Releasing on Steam in December 2026."},
  {"@type":"CreativeWork","name":"Chain of Jewels","creator":{"@id":"#atlas"},"description":"Team project (team of 5): a style guide built from a moodboard, then a complete game UI in Figma (main menu, jewel shop, skill forge, battle)."},

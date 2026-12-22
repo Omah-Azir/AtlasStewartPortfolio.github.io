@@ -1,6 +1,6 @@
 # Atlas Stewart
 
-> Game UI + UX designer at DigiPen Institute of Technology, specializing in UI + UX. Game design instructor for DigiPen Open World. His jam team's game UnDuster (https://store.steampowered.com/app/2753920/UnDuster/) won the Least Dusty Platformer award at the Bigmode 2023 Game Jam and was released on Steam. Creative Director and UI + UX designer on Nitro Guzzler, a 31-person student racing game shipping on Steam in December 2026. Experienced in both Unreal Engine and Unity, with deep Unreal Blueprint experience. Based in Redmond, WA and open to relocate.
+> Game UI + UX designer at DigiPen Institute of Technology, specializing in UI + UX. Game design instructor for DigiPen Open World. His jam team's game UnDuster (https://store.steampowered.com/app/2753920/UnDuster/) won the Least Dusty Platformer award at the Bigmode 2023 Game Jam and was released on Steam. Creative Director and UI + UX designer on Nitro Guzzler, a 31-person student racing game shipping on Steam in December 2026. Experienced in both Unreal Engine and Unity, with deep Unreal Blueprint experience. Based in Redmond, WA, open to relocate and open to UI + UX internships.
 
 All case studies are on one page. Each project opens at its own anchor and lists team size, Atlas's contributions, annotated design images and a short reflection on what went well, what was tricky and how he worked through it.
 
@@ -10,10 +10,17 @@ All case studies are on one page. Each project opens at its own anchor and lists
 - [Chain of Jewels](https://omah-azir.github.io/AtlasStewartPortfolio.github.io/#chain-of-jewels): Team project (team of 5) in a small hybrid class. Atlas made every border and the style guide, then ran style passes (layout, spacing, kerning) over everyone's screens so they read as one UI. A moodboard turned into a style guide and palette, then a complete dark-fantasy game UI in Figma: a shared frame (player state in top corners, navigation in bottom corners), main menu, Jewel Shop, Skill Forge and battle screens.
 - [Enhshahtén:ti](https://omah-azir.github.io/AtlasStewartPortfolio.github.io/#enshahtenti): Solo first-person combat feel and HUD project. Atlas built everything: three levels each of a bow attack (a'én:na) and a crow special (iotiwísto), and three levels of player damage, each with distinct VFX, audio, animation and HUD feedback. Feather crosshair whose three plume sections show each ability level's cooldown. HUD elements planned as Attract, Signal, Update, Resolve. Built in Unreal Engine 5. The case study includes short in-engine clips of the heavy bow draw, enemies draining to white as you take their soul, a kill, and the three crow-special VFX levels. Qualitative audience testing on the pitch and early builds, then playtests; faculty praised the theme and HUD concepting.
 - [MC UI Redesign](https://omah-azir.github.io/AtlasStewartPortfolio.github.io/#minecraft-project): A Minecraft inventory redesign for players who run out of room, made as a UX class final. Atlas was the sole UI + UX designer. It won and was showcased at Mojang during their UI and HUD redesigns.
+- [Brand color system](https://omah-azir.github.io/AtlasStewartPortfolio.github.io/#color-system): Solo. The five-color oxblood and turquoise system the portfolio runs on (660000, B4EDED, 63D9D9, 145353, 051313). Each color has one job, and every color was run through color blindness simulations (ColorHexa) with fails marked in red before it was formatted as a style guide.
+
+## More UI + UX work
+
+- UnDuster (shipped on Steam, Unity, team): sound designer (game feel) and early prototyping. Every player action, in game and in menus, gets a sound cue so input feels responsive; also made the music.
+- NOC-6000 (in progress, Unreal Engine): diegetic holographic HUD for a robot hunter, with a laser rangefinder that cuts into the terrain, a crosshair that widens after a miss and tightens when ready, and modules that fade out when they don't matter.
+- Prison CCTV game (prototype, Unity): played entirely through security cameras, so the UI is the whole game; Watch Dogs-inspired HUD with world-space labels and hover to inspect.
 
 ## About
 
-- [About Atlas](https://omah-azir.github.io/AtlasStewartPortfolio.github.io/#about): Focus on game UI + UX, HUDs, menus and style guides; also level design and team leadership.
+- [About Atlas](https://omah-azir.github.io/AtlasStewartPortfolio.github.io/#about): Focus on game UI + UX, HUDs, menus, style guides and game feel; also team leadership.
 - [Résumé (PDF, always current)](https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing)
 - Software: Figma, Unreal Engine (Blueprints), Unity, Maya, Krita
 
