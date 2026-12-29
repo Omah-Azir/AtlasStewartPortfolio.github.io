@@ -1223,16 +1223,46 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 #case-unduster .clip video,#case-shower-fight .clip video{width:100%;height:auto;display:block;border-radius:6px}
 #case-unduster .chapter>.clip,#case-shower-fight .chapter>.clip{margin:1.2rem 0}
 #case-unduster .clips-2,#case-shower-fight .clips-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin:1.2rem 0}
-.ud-log{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem;max-width:44rem}
-.ud-log li{display:grid;grid-template-columns:auto 1fr;column-gap:.6rem;padding:.6rem .8rem;border-radius:8px;max-width:88%;background:rgba(20,83,83,.35);border:1px solid rgba(99,217,217,.3)}
-.ud-log li.log-me{justify-self:end;background:rgba(102,0,0,.45);border-color:rgba(180,237,237,.35)}
-.ud-log b{font-size:.95rem}
-.ud-log time{font-family:var(--font-mono);font-size:.75rem;opacity:.75;align-self:center}
-.ud-log span{grid-column:1 / -1;line-height:1.45}
 .ud-quotes{list-style:none;margin:1rem 0 .2rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.6rem}
 .ud-quotes li{padding:.9rem 1rem;border-left:4px solid #63D9D9;background:rgba(20,83,83,.3);font-style:italic;font-size:1.1rem}
 .ud-src{font-size:.85rem;opacity:.8;margin:.2rem 0 1.2rem}
 .ud-steam{display:block;width:100%;max-width:646px;height:190px;border:0;border-radius:6px}
+.contact-list .copy{background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:.3rem;width:2.1rem;height:2.1rem;display:grid;place-items:center;color:#63D9D9;filter:drop-shadow(0 0 4px rgba(99,217,217,.75)) drop-shadow(0 0 10px rgba(99,217,217,.35));transition:filter .2s,transform .2s}
+.contact-list .copy svg{width:1.25rem;height:1.25rem}
+.contact-list .copy:hover,.contact-list .copy:focus-visible{color:#B4EDED;filter:drop-shadow(0 0 6px rgba(180,237,237,.95)) drop-shadow(0 0 16px rgba(99,217,217,.6));transform:scale(1.08)}
+@media (max-width:600px){
+.contact-list{padding:.1rem .7rem}
+.contact-list li{flex-wrap:nowrap;gap:.5rem;padding-block:.75rem}
+.contact-list li:hover,.contact-list li:focus-within{padding-left:0}
+.contact-list .k{width:auto;flex:0 0 4.4rem;font-size:.62rem;letter-spacing:.08em}
+.contact-list .v{font-size:clamp(.74rem,3.55vw,1.05rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.contact-list .copy{flex:0 0 auto;width:1.8rem;height:1.8rem;padding:.2rem}
+}
+/* ---------- UnDuster world ---------- */
+:root{--ud-bg:#1A1222;--ud-panel:#251A2F;--ud-tab:#3A2742;--ud-ink:#F6E7CF;--ud-ink2:#D2B896;--ud-rule:#4E3656;--ud-accent:#F2B33D;--sf-bg:#030B05;--sf-panel:#0A1A0D;--sf-tab:#123019;--sf-ink:#C6FFBE;--sf-ink2:#86D27F;--sf-rule:#1F4A26;--sf-accent:#7CFF6B}
+:root[data-project="unduster"]{--desk:#120C18;--sheet:var(--ud-bg);--tab:var(--ud-tab);--panel:var(--ud-panel);--ink:var(--ud-ink);--ink-2:var(--ud-ink2);--rule:var(--ud-rule);--accent:var(--ud-accent);--accent-ink:#1A1222;--font-display:"Pixelify Sans",var(--font-mono);--display-stretch:100%;--display-weight:700;color-scheme:dark}
+.file[data-p="unduster"]{--f-bg:var(--ud-panel);--f-ink:var(--ud-ink);--f-ink2:var(--ud-ink2);--f-acc:var(--ud-accent);--fx-font:"Pixelify Sans",var(--font-mono);--fx-stretch:100%;--fx-weight:700}
+#case-unduster{--n1:#F2B33D;--n2:#E0782E;--n3:#D9356B;--n4:#7FD6C2;--nb:#251A2F;--nt:18%}
+#case-unduster h1,#case-unduster h2,#case-unduster .pts b,#case-unduster figcaption b{font-family:"Pixelify Sans",var(--font-mono);letter-spacing:.01em}
+#case-unduster h2{color:#F2B33D;text-shadow:3px 3px 0 #5A1E2A}
+#case-unduster .ud-logo{display:block;width:min(560px,92%);height:auto;image-rendering:pixelated;margin:.2rem 0 .4rem -1%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+#case-unduster .case-hero{position:relative;isolation:isolate;padding:clamp(1.2rem,3vw,2.2rem);border-radius:8px;overflow:hidden;background:linear-gradient(180deg,rgba(26,18,34,.25),rgba(26,18,34,.92) 70%),url(img/ud-hero.webp) center top/cover no-repeat;border:2px solid #4E3656}
+#case-unduster .case-hero img{image-rendering:pixelated}
+#case-unduster .clip video{border:3px solid #120C18;outline:2px solid #4E3656;border-radius:4px;image-rendering:pixelated}
+#case-unduster .chapter .pts li::marker{color:#F2B33D}
+#case-unduster .ud-quotes li{border-left-color:#F2B33D;background:rgba(242,179,61,.08)}
+#case-unduster .snd[aria-pressed="true"]{background:#D9356B;border-color:#F2B33D}
+/* ---------- Shower Fight world ---------- */
+:root[data-project="shower-fight"]{--desk:#010502;--sheet:var(--sf-bg);--tab:var(--sf-tab);--panel:var(--sf-panel);--ink:var(--sf-ink);--ink-2:var(--sf-ink2);--rule:var(--sf-rule);--accent:var(--sf-accent);--accent-ink:#030B05;--font-display:var(--font-mono);--display-stretch:100%;--display-weight:600;color-scheme:dark}
+.file[data-p="shower-fight"]{--f-bg:var(--sf-panel);--f-ink:var(--sf-ink);--f-ink2:var(--sf-ink2);--f-acc:var(--sf-accent);--fx-font:var(--font-mono);--fx-stretch:100%;--fx-weight:600}
+#case-shower-fight{--n1:#7CFF6B;--n2:#C6FFBE;--n3:#3FAF4A;--n4:#FFD27A;--nb:#0A1A0D;--nt:16%;position:relative}
+#case-shower-fight h1,#case-shower-fight h2{color:#9CFF8E;text-shadow:0 0 10px rgba(124,255,107,.45),0 0 26px rgba(124,255,107,.18);text-transform:uppercase;letter-spacing:.04em}
+#case-shower-fight .case-hero{position:relative;padding:clamp(1.2rem,3vw,2.2rem);border-radius:50% / 14%;background:radial-gradient(ellipse at 50% 45%,rgba(124,255,107,.16),rgba(3,11,5,.0) 62%),#030B05;border:1px solid #1F4A26}
+#case-shower-fight .case-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#case-shower-fight .clip video{border-radius:10px;box-shadow:0 0 0 1px #1F4A26,0 0 24px rgba(124,255,107,.12)}
+#case-shower-fight .chapter .pts li::marker{color:#7CFF6B}
+#case-shower-fight .snd[aria-pressed="true"]{background:#123019;border-color:#7CFF6B;color:#C6FFBE}
+:root[data-project="shower-fight"] .views::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.55) 100%)}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1296,7 +1326,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             <p class="hire-h">Why hire me <span>· Open to UI + UX internships</span></p>
             <ul class="hire-list">
               <li>My <a href="#minecraft-project"><strong>Minecraft inventory redesign</strong></a> won its UX class and was <em>showcased at Mojang</em>.</li>
-              <li>On a <strong>31-person team</strong>, I made all of <a href="#nitro-guzzler"><strong>Nitro Guzzler</strong></a>'s menus: the <em>IA</em>, the <em>UI</em> and the <em>art</em>.</li>
+              <li>On a <strong>31-person team</strong>, I made <a href="#nitro-guzzler"><strong>Nitro Guzzler</strong></a>'s <em>Main Menu</em>: the IA, the UI and the art.</li>
               <li>I build what I design. My menus run on <strong>Unreal Blueprints</strong>, and a new submenu is <em>one row of data</em>, no new code.</li>
               <li>I've shipped. <a href="#unduster"><strong>UnDuster</strong></a> is on Steam, and I designed its sound as <em>game feel</em>. videogamedunkey featured it in three videos.</li>
               <li>I made a <a href="#color-system"><strong>color system</strong></a> tested for <em>color blindness</em>, and this site runs on it.</li>
@@ -1517,16 +1547,16 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
       <ul class="contact-list">
         <li><span class="k">Phone</span>
 <a class="v" id="phone-v" href="tel:+14252608472">(425) 260-8472</a>
-<button class="copy" type="button" data-copy="#phone-v">Copy</button></li>
+<button class="copy" type="button" data-copy="#phone-v" aria-label="Copy phone number"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></li>
         <li><span class="k">Email</span>
 <a class="v" id="email-v" href="mailto:atlasgamedeveloper@gmail.com">atlasgamedeveloper@gmail.com</a>
-<button class="copy" type="button" data-copy="#email-v">Copy</button></li>
+<button class="copy" type="button" data-copy="#email-v" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></li>
         <li><span class="k">LinkedIn</span>
-<a class="v" href="https://www.linkedin.com/in/atlas-stewart-3a333a33a" target="_blank" rel="noopener">linkedin.com/in/atlas-stewart-3a333a33a ↗</a></li>
+<a class="v" href="https://www.linkedin.com/in/atlas-stewart-3a333a33a" target="_blank" rel="noopener">in/atlas-stewart ↗</a></li>
         <li><span class="k">Linktree</span>
 <a class="v" href="https://linktr.ee/atlasgamedeveloper" target="_blank" rel="noopener">linktr.ee/atlasgamedeveloper ↗</a></li>
         <li><span class="k">Résumé</span>
-<a class="v" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener">Current résumé (PDF) ↗</a></li>
+<a class="v" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener">Résumé PDF ↗</a></li>
       </ul>
     </div>
   </section>
@@ -1761,9 +1791,9 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
               <span class="hud-label"><i></i>Main menu · title loop</span>
             </div>
           </div>
-          <p class="eyebrow">Case study · Menus, IA and UI art</p>
+          <p class="eyebrow">Case study · Main Menu, IA and UI art</p>
           <h1 id="ng-title" tabindex="-1">Nitro Guzzler</h1>
-          <p class="lede">A Redline-inspired <em>racing experience</em> set in a post-apocalypse and <em>broadcast on intergalactic TV</em>. I made <em>all of the game's menus</em>: the information architecture, the UI and the UI art.</p>
+          <p class="lede">A Redline-inspired <em>racing experience</em> set in a post-apocalypse and <em>broadcast on intergalactic TV</em>. I made the <em>Main Menu</em>: its information architecture, its UI and all of its UI art. The pause and other in-game menus were a co-effort with another designer, built to my design intent.</p>
           <dl class="glance">
             <div><dt>Role</dt>
 <dd>Creative Director, UI + UX</dd></div>
@@ -1804,7 +1834,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
               <p class="stage" aria-hidden="true"><i></i>My role</p>
               <h2 id="ng-part-h">My contributions</h2>
               <ul class="contrib reveal">
-                <li><a class="contrib-link" href="#ng-compass"><span class="cl-t">Made <strong>every menu</strong> in the game: the <strong>information architecture</strong>, the UI and all of the UI art, drawn in vector graphics.</span>
+                <li><a class="contrib-link" href="#ng-compass"><span class="cl-t">Made the <strong>Main Menu</strong>: the <strong>information architecture</strong>, the UI and all of the UI art, drawn in vector graphics. The pause and in-game menus were a co-effort with another designer.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
                 <li><a class="contrib-link" href="#ng-engine"><span class="cl-t">Designed the main menu and intro as one space, and wrote the game plan and shot list for it.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
@@ -2627,7 +2657,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
         <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
         <header class="case-hero morph-target">
           <p class="eyebrow">Case study · Shipped on Steam</p>
-          <h1 id="ud-title" tabindex="-1">UnDuster</h1>
+          <h1 id="ud-title" tabindex="-1"><img class="ud-logo" src="img/ud-logo.png" width="1128" height="360" alt="UnDuster"></h1>
           <p class="lede">A precision platformer where a maid escapes a cult dungeon with a vacuum. It started at a game jam, won an award there, and shipped on <strong>Steam</strong>. I was in the design room for every step, and I owned how it <em>sounds</em>.</p>
           <dl class="glance">
             <div><dt>Role</dt>
@@ -2644,7 +2674,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           <nav class="toc" aria-label="UnDuster sections"><a href="#ud-problem">The problem</a>
 <a href="#ud-role">My part</a>
 <a href="#ud-sound">Sound as feedback</a>
-<a href="#ud-loop">Feedback loop</a>
+<a href="#ud-loop">Always talking</a>
 <a href="#ud-result">Result</a></nav>
           <div class="chapters">
             <section class="chapter" id="ud-problem" data-stage="problem" aria-labelledby="ud-problem-h">
@@ -2681,37 +2711,14 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             </section>
             <section class="chapter" id="ud-loop" data-stage="iterate" aria-labelledby="ud-loop-h">
               <p class="stage" aria-hidden="true"><i></i>Iterate</p>
-              <h2 id="ud-loop-h">Feedback loop</h2>
-              <p>I like feedback. This is our real audio thread from development, trimmed. Each request turned into a sound or a song in the build.</p>
-              <ol class="ud-log reveal">
-<li class="log-them"><b>B.</b>
-<time>12/28/2023</time>
-<span>if you could just copy this song for our game. i think it matches our game perfectly</span></li>
-<li class="log-me"><b>Atlas</b>
-<time>12/29/2023</time>
-<span>well like i dont wanna just copy it but i can make some similar stuff</span></li>
-<li class="log-them"><b>B.</b>
-<time>1/3/2024</time>
-<span>we decided that the level transitions/level select is going to be an elevator… if you want to make elevator music specifically for that, that could be pretty cool</span></li>
-<li class="log-me"><b>Atlas</b>
-<time>1/3/2024</time>
-<span>i will make some</span></li>
-<li class="log-them"><b>B.</b>
-<time>1/14/2024</time>
-<span>someone noticed the death poof sound!</span></li>
-<li class="log-them"><b>B.</b>
-<time>5/1/2024</time>
-<span>im working on a moving platform that snaps instantly to the end of a track when the player sucks on it… a metal chunk sound, maybe with some grinding metal in it. its all one motion, so no ker-chunk</span></li>
-<li class="log-me"><b>Atlas</b>
-<time>5/1/2024</time>
-<span>shhhRKKKKC. gotchu</span></li>
-<li class="log-them"><b>B.</b>
-<time>5/9/2024</time>
-<span>love it. could you get a ratcheting sound for when its going down? also plz put the sound directly into the unity project and push</span></li>
-<li class="log-me"><b>Atlas</b>
-<time>5/9/2024</time>
-<span>Sure I will do that!</span></li>
-              </ol>
+              <h2 id="ud-loop-h">Always talking</h2>
+              <p>I'm <em>communicative</em>. The team ran sound and music through one open thread the whole way, and a lot of the game came out of it.</p>
+              <ul class="pts">
+                <li>A teammate wanted to lift a song they loved. I made <strong>our own tracks</strong> in that spirit instead.</li>
+                <li>When the level select became an <em>elevator</em>, I wrote elevator music for it.</li>
+                <li>Every request became a sound in the build. I pushed audio straight into the <strong>Unity</strong> project so nothing lost quality on the way.</li>
+                <li>Players noticed the death poof on their own. That's the goal: feedback people feel before they think about it.</li>
+              </ul>
             </section>
             <section class="chapter" id="ud-result" data-stage="result" aria-labelledby="ud-result-h">
               <p class="stage" aria-hidden="true"><i></i>Result</p>
