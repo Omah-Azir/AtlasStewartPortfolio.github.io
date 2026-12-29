@@ -1264,6 +1264,8 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 #case-shower-fight .snd[aria-pressed="true"]{background:#123019;border-color:#7CFF6B;color:#C6FFBE}
 :root[data-project="shower-fight"] .views::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.55) 100%)}
 .sf-credit{font-size:.88rem;opacity:.8;margin-top:1.2rem;max-width:44rem}
+@media (max-width:860px){.case-bar{position:static!important}}
+@media (max-width:560px){.nav .tab{font-size:clamp(.66rem,2.95vw,.8rem)!important;letter-spacing:0!important;min-height:44px;display:inline-flex!important;align-items:center;margin-inline:clamp(.08rem,.55vw,.25rem)!important}}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1328,7 +1330,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             <ul class="hire-list">
               <li>My <a href="#minecraft-project">Minecraft inventory redesign</a> won its UX class and was <em>shown at Mojang</em>.</li>
               <li>On a 31-person team, I made <a href="#nitro-guzzler">Nitro Guzzler</a>'s <em>Main Menu</em>: the IA, the UI and the art.</li>
-              <li>I build what I design. My menus run on Unreal Blueprints, and a new submenu is <em>one row of data</em>, no new code.</li>
+              <li>I build what I design. My menus run on Unreal Blueprints, and adding a submenu takes <em>one row of data</em>.</li>
               <li>I've shipped. <a href="#unduster">UnDuster</a> is on Steam, and I designed its sound as <em>game feel</em>. videogamedunkey featured it in three videos.</li>
               <li>I made a <a href="#color-system">color system</a> tested for <em>color blindness</em>, and this site runs on it.</li>
               <li>I taught game design at DigiPen Open World for a year.</li>
@@ -1350,7 +1352,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             <span class="file-body">
               <span class="chip">Racing menu redesign</span>
               <span class="file-title">Nitro Guzzler</span>
-              <span class="file-line">A Redline-inspired race through the apocalypse, broadcast on intergalactic TV.</span>
+              <span class="file-line">A Redline-inspired race through the apocalypse. I made its Main Menu.</span>
               <span class="file-more">
                 <dl><dt>Role</dt>
 <dd>Creative Director, UI + UX</dd>
@@ -1370,7 +1372,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             <span class="file-body">
               <span class="chip">IA → style → UI</span>
               <span class="file-title">Chain of Jewels</span>
-              <span class="file-line">A moodboard that became a style guide, and then a full dark fantasy game UI.</span>
+              <span class="file-line">A moodboard that became a style guide, then a full game UI.</span>
               <span class="file-more">
                 <dl><dt>Role</dt>
 <dd>UI + UX designer</dd>
@@ -1408,7 +1410,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             <span class="file-body">
               <span class="chip">Shown at Mojang</span>
               <span class="file-title">MC UI Redesign</span>
-              <span class="file-line">An inventory redesign for players who run out of room. It won, and Mojang saw it.</span>
+              <span class="file-line">An inventory redesign that won its class and was shown at Mojang.</span>
               <span class="file-more"><dl><dt>Role</dt>
 <dd>Sole UI + UX designer</dd>
 <dt>Focus</dt>
@@ -1444,7 +1446,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             <span class="file-body">
               <span class="chip">Shipped on Steam</span>
               <span class="file-title">UnDuster</span>
-              <span class="file-line">A vacuum platformer built for flow. I made its sound, music and first character art.</span>
+              <span class="file-line">A vacuum platformer built for flow. I made its sound and music.</span>
               <span class="file-more"><dl><dt>Role</dt>
 <dd>Designer, sound + music</dd>
 <dt>Team</dt>
@@ -1466,7 +1468,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
               <span class="file-more"><dl><dt>Role</dt>
 <dd>Solo</dd>
 <dt>Engine</dt>
-<dd>Unreal Engine 5, C++</dd>
+<dd>Unreal Engine 5</dd>
 <dt>Shown</dt>
 <dd>A slow run and a fast run</dd></dl>
 <span class="open">Open file</span></span>
@@ -1498,7 +1500,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
           <ul class="pts">
             <li>I build in <em>Unreal</em> and <em>Unity</em>. Blueprints are my native language, and I bring them to teams of C++ programmers.</li>
             <li>I've led student teams as a <em>producer</em>.</li>
-            <li>My jam team's game <a href="#unduster">UnDuster</a> won the <em>Least Dusty Platformer</em> award and placed 8th for Fun at the <a href="https://carlton-fade.itch.io/unduster-jam" target="_blank" rel="noopener">Bigmode 2023 Game Jam</a>. It got enough support to release on Steam.</li>
+            <li>My jam team's game <a href="#unduster">UnDuster</a> started at a game jam and is now on Steam.</li>
             <li>I came up through level design, and <em>UI + UX</em> is where I've settled.</li>
             <li>Outside of games I <em>fight in armor</em>, read <em>Plato</em>, and make electronic music in Ableton, where I design my own synth sounds.</li>
             <li>I value <em>failure</em> more than success.<span class="pt-indent">Every failure eliminates an option. Then it's about picking myself up and <em>being better</em>.</span></li>
@@ -1794,7 +1796,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
           </div>
           <p class="eyebrow">Main Menu, IA and UI art</p>
           <h1 id="ng-title" tabindex="-1">Nitro Guzzler</h1>
-          <p class="lede">A Redline-inspired <em>racing experience</em> set in a post-apocalypse and <em>broadcast on intergalactic TV</em>. I made the <em>Main Menu</em>: its information architecture, its UI and all of its UI art. The pause and other in-game menus were a co-effort with another designer, built to my design intent.</p>
+          <p class="lede">A Redline-inspired <em>racing experience</em> set in a post-apocalypse and <em>broadcast on intergalactic TV</em>. I made the <em>Main Menu</em>, from its information architecture to all of its UI art. The pause and other in-game menus were a co-effort with another designer, built to my design intent.</p>
           <dl class="glance">
             <div><dt>Role</dt>
 <dd>Creative Director, UI + UX</dd></div>
@@ -1835,7 +1837,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
               <p class="stage" aria-hidden="true"><i></i>My role</p>
               <h2 id="ng-part-h">My contributions</h2>
               <ul class="contrib reveal">
-                <li><a class="contrib-link" href="#ng-compass"><span class="cl-t">Made the Main Menu: the information architecture, the UI and all of the UI art, drawn in vector graphics. The pause and in-game menus were a co-effort with another designer.</span>
+                <li><a class="contrib-link" href="#ng-compass"><span class="cl-t">Drew all of the Main Menu art in vector graphics. The pause and in-game menus were a co-effort with another designer.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
                 <li><a class="contrib-link" href="#ng-engine"><span class="cl-t">Designed the main menu and intro as one space, and wrote the game plan and shot list for it.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
@@ -1878,7 +1880,7 @@ I recreated the menu to fit the original design intent and style.</li>
 <li class="ie-step" style="--sc:#00FFFF"><div class="ie-tv"><svg class="ie-burst" viewBox="-6 -6 212 142" aria-hidden="true" focusable="false"><polygon points="182.9,65.0 196.8,76.6 186.3,86.4 192.6,101.7 174.9,108.7 170.0,124.3 139.1,115.3 128.7,129.6 107.4,115.8 90.7,129.1 77.3,116.0 52.9,125.6 40.8,115.2 8.0,118.7 22.2,95.8 2.9,89.1 13.5,75.3 -6.4,65.0 14.1,54.7 0.8,40.4 12.3,30.3 16.2,16.1 37.1,11.7 51.7,2.9 77.1,13.4 91.1,3.3 107.7,12.1 129.8,-2.0 139.8,13.8 171.8,4.2 176.0,20.7 196.1,26.9 185.1,43.9 195.7,53.5"/></svg><span class="tv-set"><video src="media/ng-ie-intro.mp4" poster="img/ng-ie-intro.webp" muted loop playsinline preload="none" aria-label="In-engine capture. The Grease Monkeys name written in black tire tracks on the white floor, then the camera drifts over the Nitro Guzzler logo as W-Dawg drives past."></video></span></div>
 <div class="ie-txt"><span class="n">01</span>
 <h3>Intro</h3>
-<p>The team name lands in tire tracks. Then the camera drifts across the logo as W-Dawg tears past. It plays once, and holding a button skips it.</p></div></li>
+<p>The team name lands in tire tracks. Then the camera drifts across the logo as W-Dawg tears past. It plays once, and a click skips it.</p></div></li>
 <li class="ie-link ie-bolt to-r" style="--lc:#FF00FF" aria-hidden="true"><svg class="ie-ico ie-fill" viewBox="-1 -1 26 26" aria-hidden="true" focusable="false"><path d="M13 2l.018 .001l.016 .001l.083 .005l.011 .002h.011l.038 .009l.052 .008l.016 .006l.011 .001l.029 .011l.052 .014l.019 .009l.015 .004l.028 .014l.04 .017l.021 .012l.022 .01l.023 .015l.031 .017l.034 .024l.018 .011l.013 .012l.024 .017l.038 .034l.022 .017l.008 .01l.014 .012l.036 .041l.026 .027l.006 .009c.12 .147 .196 .322 .218 .513l.001 .012l.002 .041l.004 .064v6h5a1 1 0 0 1 .868 1.497l-.06 .091l-8 11c-.568 .783 -1.808 .38 -1.808 -.588v-6h-5a1 1 0 0 1 -.868 -1.497l.06 -.091l8 -11l.01 -.013l.018 -.024l.033 -.038l.018 -.022l.009 -.008l.013 -.014l.04 -.036l.028 -.026l.008 -.006a1 1 0 0 1 .402 -.199l.011 -.001l.027 -.005l.074 -.013l.011 -.001l.041 -.002z"/></svg><span class="ie-lab">Automatic</span></li>
 <li class="ie-step ie-r" style="--sc:#FF00FF"><div class="ie-tv"><svg class="ie-burst" viewBox="-6 -6 212 142" aria-hidden="true" focusable="false"><polygon points="182.9,65.0 196.8,76.6 186.3,86.4 192.6,101.7 174.9,108.7 170.0,124.3 139.1,115.3 128.7,129.6 107.4,115.8 90.7,129.1 77.3,116.0 52.9,125.6 40.8,115.2 8.0,118.7 22.2,95.8 2.9,89.1 13.5,75.3 -6.4,65.0 14.1,54.7 0.8,40.4 12.3,30.3 16.2,16.1 37.1,11.7 51.7,2.9 77.1,13.4 91.1,3.3 107.7,12.1 129.8,-2.0 139.8,13.8 171.8,4.2 176.0,20.7 196.1,26.9 185.1,43.9 195.7,53.5"/></svg><span class="tv-set"><video src="media/ng-ie-ready.mp4" poster="img/ng-ie-ready.webp" muted loop playsinline preload="none" aria-label="In-engine capture. W-Dawg's cyan car circles the Nitro Guzzler logo on the white void."></video></span></div>
 <div class="ie-txt"><span class="n">02</span>
@@ -1940,7 +1942,7 @@ Cyan is W-Dawg, pink is Lo Quei, yellow is Donnie and Momo. Credits get green, a
             <section class="chapter" id="ng-build" data-stage="build" aria-labelledby="ng-build-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Build</p>
               <h2 id="ng-build-h">How it's built in Unreal</h2>
-              <p class="lede">I built the whole menu out of small, simple functions and data, so it scales. A new screen is a new row, not new code.</p>
+              <p class="lede">I built the whole menu out of small, simple functions and data, so it scales. A new screen is one new row of data.</p>
               <ul class="stat-row reveal" aria-label="By the numbers">
                 <li><b>17</b>
 <span>menu buttons</span></li>
@@ -2066,7 +2068,7 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
 <a href="#en-tests">Audience testing</a>
 <a href="#en-part">My part</a>
 <a href="#en-story">My story</a>
-<a href="#en-boards">Player posts</a>
+<a href="#en-boards">Mood boards</a>
 <a href="#en-color">Color</a>
 <a href="#en-review">Review</a></nav>
           <div class="chapters">
@@ -2288,7 +2290,7 @@ The smoke clears and the glow slowly charges back up.</li></ol>
             <section class="chapter" id="en-tests" data-stage="test" aria-labelledby="en-tests-h">
               <p class="stage" aria-hidden="true"><i></i>Test</p>
               <h2 id="en-tests-h">Audience testing</h2>
-              <p>Before and during early production I ran qualitative sessions, closer to the audience testing and polling studios do before they commit to a game. I presented the pitch and early builds to artists, level designers, UX designers and people who'd never played Assassin's Creed or Far Cry, and polled how it felt. More playtests came later, once there was more to play. The aesthetic landed early. Most of the notes were about the HUD.</p>
+              <p>Before and during early production I ran qualitative feedback sessions. I presented the pitch and early builds to artists, level designers, UX designers and people who'd never played Assassin's Creed or Far Cry, and polled how it felt. More playtests came later, once there was more to play. The aesthetic landed early. Most of the notes were about the HUD.</p>
               <ul class="quotes reveal">
                 <li>"It is very you. Which is good because that means you know how it should be."</li>
                 <li>"Ancient dark feel."</li>
@@ -2358,7 +2360,7 @@ What was tricky</h3>
                 <li>The build <em>crashed the morning of grading</em>, and I had to fall back to my older submission.</li>
                 <li>The rest held up on its own, so I still got a good grade.</li>
               </ul>
-              <p>I also got ahead of myself. Every time I finished a system or a section, I gave it an art pass right away, before other areas even worked. I did that on purpose. There's psychology research suggesting that when a project looks good early, you like it more and want to keep working on it. It did keep me motivated. But it spent time the functionality needed.</p>
+              <p>I also got ahead of myself. Every time I finished a system or a section, I gave it an art pass right away, before other areas even worked. I did that on purpose. I'd read that a project that looks good early keeps you wanting to work on it. It did keep me motivated. But it spent time the functionality needed.</p>
             </section>
             <section class="chapter story-sec" id="en-through" aria-labelledby="en-through-h">
               <h3 id="en-through-h"><span class="story-n">03</span>
@@ -2518,7 +2520,7 @@ Plays for hard feats and clutches, and leans on mods because vanilla doesn't hel
             <section class="chapter" id="mc-research" data-stage="research" aria-labelledby="mc-research-h">
               <p class="stage" aria-hidden="true"><i></i>Research</p>
               <h2 id="mc-research-h">Sorting 50 player posts</h2>
-              <p>I sorted about 50 posts by hand. It's a sample I coded myself, not a formal survey, but the themes were clear.</p>
+              <p>I sorted about 50 posts by hand. I coded them myself, so it's a small sample. The themes were still clear.</p>
               <figure class="reveal mc-chart">
                 <img src="img/mc-themes.webp" width="1200" height="616" loading="lazy" alt="Bar chart of inventory feedback themes from about 50 community posts. Inventory clutter and sorting issues lead with about 34 mentions, then hotbar and quick access problems, lack of customization, UI overload on small screens, and positive comments about the simple UI.">
                 <figcaption>Clutter and sorting came up most, then the hotbar. Some posts praised how simple the UI already is, so that had to survive.</figcaption>
@@ -2715,7 +2717,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <h2 id="ud-loop-h">Always talking</h2>
               <p>I'm <em>communicative</em>. The team ran sound and music through one open thread the whole way, and a lot of the game came out of it.</p>
               <ul class="pts">
-                <li>A teammate wanted to lift a song they loved. I made our own tracks in that spirit instead.</li>
+                <li>A teammate wanted to use a song they loved. I wrote our own tracks in that style.</li>
                 <li>When the level select became an <em>elevator</em>, I wrote elevator music for it.</li>
                 <li>Every request became a sound in the build. I pushed audio straight into the Unity project so nothing lost quality on the way.</li>
                 
@@ -2757,7 +2759,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <div><dt>Role</dt>
 <dd>Solo: concept, staging, sound direction, playtests</dd></div>
             <div><dt>Engine</dt>
-<dd>Unreal Engine 5, C++</dd></div>
+<dd>Unreal Engine 5</dd></div>
             <div><dt>Shown</dt>
 <dd>A slow run and a fast run</dd></div>
           </dl>

@@ -1,6 +1,6 @@
 # Atlas Stewart
 
-> Game UI + UX designer at DigiPen Institute of Technology, specializing in UI + UX. Game design instructor for DigiPen Open World. His jam team's game UnDuster (https://store.steampowered.com/app/2753920/UnDuster/) won the Least Dusty Platformer award at the Bigmode 2023 Game Jam and was released on Steam. Creative Director and UI + UX designer on Nitro Guzzler, a 31-person student racing game shipping on Steam in December 2026. Experienced in both Unreal Engine and Unity, with deep Unreal Blueprint experience. Based in Redmond, WA, open to relocate and open to UI + UX internships.
+> Game UI + UX designer studying at DigiPen Institute of Technology. Game design instructor for DigiPen Open World. His jam team's game UnDuster (https://store.steampowered.com/app/2753920/UnDuster/) won the Least Dusty Platformer award at the Bigmode 2023 Game Jam and was released on Steam. Creative Director and UI + UX designer on Nitro Guzzler, a 31-person student racing game shipping on Steam in December 2026. Experienced in both Unreal Engine and Unity, with deep Unreal Blueprint experience. Based in Redmond, WA, open to relocate and open to UI + UX internships.
 
 All case studies are on one page. Each project opens at its own anchor and lists team size, Atlas's contributions, annotated design images and a short reflection on what went well, what was tricky and how he worked through it.
 
