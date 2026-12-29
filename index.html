@@ -1266,6 +1266,10 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 .sf-credit{font-size:.88rem;opacity:.8;margin-top:1.2rem;max-width:44rem}
 @media (max-width:860px){.case-bar{position:static!important}}
 @media (max-width:560px){.nav .tab{font-size:clamp(.66rem,2.95vw,.8rem)!important;letter-spacing:0!important;min-height:44px;display:inline-flex!important;align-items:center;margin-inline:clamp(.08rem,.55vw,.25rem)!important}}
+#case-unduster .ud-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:.6rem;margin:1.2rem 0 .3rem}
+#case-unduster .ud-gallery figure{margin:0}
+#case-unduster .ud-gallery figure:first-child{grid-column:1 / -1}
+#case-unduster .ud-gallery img{display:block;width:100%;height:auto;image-rendering:pixelated;border:3px solid #120C18;outline:2px solid #4E3656;border-radius:4px}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -2686,6 +2690,16 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="lede">Movement games live on <em>flow</em>. Players have to read, react and chain moves without stopping to think.</p>
               <p>The vacuum does two things. A click <em>sucks</em> you toward a point, and holding the other button <em>blows</em> you away from it. The whole team chased one goal: runs smooth enough that players fall into a flow state and start speedrunning. That meant tight controls, levels that ramp up without a wall, and feedback on every move.</p>
               <figure class="clip snd-clip"><video src="media/ud-manor.mp4" poster="img/ud-manor.webp" muted loop playsinline preload="none" aria-label="Trailer footage of the maid chaining vacuum dashes up through the manor's rooms, with the game's music and sound effects."></video><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"></button><figcaption><b>Flow</b> Dash, suck and blow, chained without a stop.</figcaption></figure>
+            <div class="ud-gallery reveal" aria-label="UnDuster screenshots">
+<figure><img src="img/ud-shot-manor.webp" width="1920" height="1080" loading="lazy" alt="The maid vacuuming outside the manor, with a mountain and a teal sky behind."></figure>
+<figure><img src="img/ud-shot-climb.webp" width="1920" height="1080" loading="lazy" alt="Climbing a tall pillar in a dark brick hall lit by wall sconces."></figure>
+<figure><img src="img/ud-shot-window.webp" width="1920" height="1080" loading="lazy" alt="The maid in front of a huge stained glass window of a robed figure."></figure>
+<figure><img src="img/ud-shot-cult.webp" width="1920" height="1080" loading="lazy" alt="A cult mural of a hooded figure above red banners and braziers."></figure>
+<figure><img src="img/ud-shot-blast.webp" width="1920" height="1080" loading="lazy" alt="Blasting dust off a wall in a torch-lit dungeon corridor."></figure>
+<figure><img src="img/ud-shot-drop.webp" width="1920" height="1080" loading="lazy" alt="Dropping down a shaft past a sewer grate, leaving a trail of dust."></figure>
+<figure><img src="img/ud-shot-pipes.webp" width="1920" height="1080" loading="lazy" alt="Running through a dungeon room of pipes, spikes and springs."></figure>
+</div>
+              <p class="ud-src">Screenshots from the Steam page. The pixel art is by the team.</p>
             </section>
             <section class="chapter" id="ud-role" data-stage="role" aria-labelledby="ud-role-h">
               <p class="stage" aria-hidden="true"><i></i>My role</p>
