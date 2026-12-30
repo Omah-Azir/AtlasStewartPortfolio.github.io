@@ -1266,6 +1266,13 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 .sf-credit{font-size:.88rem;opacity:.8;margin-top:1.2rem;max-width:44rem}
 @media (max-width:860px){.case-bar{position:static!important}}
 @media (max-width:560px){.nav .tab{font-size:clamp(.66rem,2.95vw,.8rem)!important;letter-spacing:0!important;min-height:44px;display:inline-flex!important;align-items:center;margin-inline:clamp(.08rem,.55vw,.25rem)!important}}
+.intro .inner{padding-top:clamp(.8rem,2.2vw,1.8rem)!important}
+.intro .lede{font-size:clamp(1rem,.95rem + .25vw,1.15rem)}
+.hire{margin-top:1.1rem}
+@media (min-width:1100px){.intro-grid{grid-template-columns:minmax(0,72rem)!important}
+.intro-copy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+.intro-copy .hire{grid-column:2;grid-row:1 / span 2;margin-top:0}
+.intro-copy>.lede,.intro-copy>.intro-actions{grid-column:1}}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1328,12 +1335,10 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
           <div class="hire">
             <p class="hire-h">Why hire me <span>· Open to UI + UX internships</span></p>
             <ul class="hire-list">
-              <li>My <a href="#minecraft-project">Minecraft inventory redesign</a> won its UX class and was <em>shown at Mojang</em>.</li>
-              <li>On a 31-person team, I made <a href="#nitro-guzzler">Nitro Guzzler</a>'s <em>Main Menu</em>: the IA, the UI and the art.</li>
-              <li>I build what I design. My menus run on Unreal Blueprints, and adding a submenu takes <em>one row of data</em>.</li>
-              <li>I've shipped. <a href="#unduster">UnDuster</a> is on Steam, and I designed its sound as <em>game feel</em>. videogamedunkey featured it in three videos.</li>
-              <li>I made a <a href="#color-system">color system</a> tested for <em>color blindness</em>, and this site runs on it.</li>
-              <li>I taught game design at DigiPen Open World for a year.</li>
+              <li>My <a href="#minecraft-project">Minecraft inventory redesign</a> was one of three, out of about 45, chosen to be shown at <em>Mojang</em>.</li>
+              <li>I made <a href="#nitro-guzzler">Nitro Guzzler</a>'s <em>Main Menu</em> on a 31-person team: the IA, the UI and the art.</li>
+              <li>I build what I design, in <em>Unreal Blueprints</em>.</li>
+              <li>I've shipped a game on Steam, <a href="#unduster">UnDuster</a>.</li>
             </ul>
           </div>
         </div>
@@ -1410,7 +1415,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             <span class="file-body">
               <span class="chip">Shown at Mojang</span>
               <span class="file-title">MC UI Redesign</span>
-              <span class="file-line">An inventory redesign that won its class and was shown at Mojang.</span>
+              <span class="file-line">An inventory redesign chosen to be shown at Mojang.</span>
               <span class="file-more"><dl><dt>Role</dt>
 <dd>Sole UI + UX designer</dd>
 <dt>Focus</dt>
@@ -1843,7 +1848,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
                 <li><a class="contrib-link" href="#ng-build"><span class="cl-t">Built the menu's camera director in Blueprints and wrote an Unreal Engine 5.5 implementation guide for the team.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
-                <li><a class="contrib-link" href="#ng-problem"><span class="cl-t">Dropped my producer and level design roles to take over the UI, and stepped up as Creative Director to hold the team to one standard.</span>
+                <li><a class="contrib-link" href="#ng-problem"><span class="cl-t">Dropped my producer and level design roles to take over the UI. The team named me Creative Director, since I built the team and pitched the original idea.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
                 <li><a class="contrib-link" href="#ng-compass"><span class="cl-t">Locked a concise, final style guide with our art lead.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
@@ -1862,8 +1867,8 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
               <ul class="notes reveal">
                 <li><b>Dropped two roles</b>
 I gave up producing and level design to take on the UI full time.</li>
-                <li><b>Stepped up as Creative Director</b>
-I held everyone to the same standard so the game read as one experience again.</li>
+                <li><b>Named Creative Director</b>
+I built the team and pitched the idea, so the title landed on me. It's in the credits. I used it to hold everyone to one standard.</li>
                 <li><b>One style guide</b>
 I worked closely with our art lead to lock a concise, final style guide.</li>
                 <li><b>Rebuilt from scratch</b>
@@ -2471,7 +2476,7 @@ What I'll carry forward</h3>
         <header class="case-hero morph-target">
           <p class="eyebrow">Inventory redesign · Shown at Mojang</p>
           <h1 id="mc-title" tabindex="-1">MC UI Redesign</h1>
-          <p class="lede">A redesign of the Minecraft inventory screen, made as my final for a UX class. The professor is a lead UI designer at Mojang. The top three projects from each section were shown at Mojang while they were working on their own UI and HUD redesigns. Mine won and was shown there.</p>
+          <p class="lede">A redesign of the Minecraft inventory screen, made as my final for a UX class. The professor is a lead UI designer at Mojang. The top three projects from each section were shown at Mojang while they were working on their own UI and HUD redesigns. Mine was one of three chosen out of about 45.</p>
           <dl class="glance">
             <div><dt>Role</dt>
 <dd>Sole UI + UX designer</dd></div>
@@ -2847,7 +2852,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
  {"@type":"CreativeWork","name":"Nitro Guzzler","creator":{"@id":"#atlas"},"description":"Redline-inspired racing experience set in a post-apocalypse (Death Valley, 2012) and broadcast on intergalactic TV, built in Unreal Engine 5.5 by a 31-person student team, the Grease Monkeys. Atlas Stewart is Creative Director and UI + UX designer and designed a diegetic main menu: an attract-loop camera director, settings etched onto the car, and compass-style spray-painted menu arrows. Releasing on Steam in December 2026."},
  {"@type":"CreativeWork","name":"Chain of Jewels","creator":{"@id":"#atlas"},"description":"Team project (team of 5): a style guide built from a moodboard, then a complete game UI in Figma (main menu, jewel shop, skill forge, battle)."},
  {"@type":"CreativeWork","name":"Enhshahtén:ti","creator":{"@id":"#atlas"},"description":"Solo first-person combat feel and HUD project in Unreal Engine 5. Three levels each of a bow attack (a'én:na) and a crow special attack (iotiwísto), plus three levels of player damage feedback, each with distinct VFX, audio, animation and HUD feedback. Feather crosshair whose three plume sections show each ability level's cooldown. Qualitative audience testing on the pitch and early builds, followed by playtests. Built in Unreal Engine 5. Includes style, weapon and power mood boards, health UI tests over a greybox, and an Animus-inspired UI palette tested against environment colors."},
- {"@type":"CreativeWork","name":"MC UI Redesign","creator":{"@id":"#atlas"},"description":"A Minecraft inventory redesign made as a UX class final. Atlas Stewart was the sole UI + UX designer. It won and was shown at Mojang during their UI and HUD redesigns."}
+ {"@type":"CreativeWork","name":"MC UI Redesign","creator":{"@id":"#atlas"},"description":"A Minecraft inventory redesign made as a UX class final. Atlas Stewart was the sole UI + UX designer. It was one of three projects, out of about 45, chosen to be shown at Mojang during their UI and HUD redesigns."}
 ]}
 </script>
 
