@@ -1282,11 +1282,10 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 .deck .file-more dd{margin:0 0 .45rem!important}
 .deck .file .chip{font-size:.78rem!important;padding:.3rem .65rem!important}
 .deck .file-tab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
-/* home: brand colors; glass diagonals that a slow opacity wave sweeps down */
-:root:not([data-project]) body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 120px,rgba(180,237,237,.16) 120px 121px,rgba(180,237,237,.07) 122px,rgba(99,217,217,.025) 190px,rgba(180,237,237,.12) 196px 197px,transparent 198px 340px);-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 35%,#000 50%,transparent 65%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 35%,#000 50%,transparent 65%,transparent 100%);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:glassWave 9s linear infinite}
+/* home: a wave of 2D particles that swells and shrinks as it flows down the page */
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+:root[data-project] #bgfx{display:none}
 :root:not([data-project]) main{position:relative;z-index:1}
-@keyframes glassWave{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0%;mask-position:0 0%}}
-@media (prefers-reduced-motion:reduce){:root:not([data-project]) body::after{animation:none;opacity:.35}}
 /* hero buttons: soft glow in the brand turquoise */
 :root:not([data-project]) .intro-actions .btn{box-shadow:0 0 0 1px rgba(99,217,217,.5),0 0 14px rgba(99,217,217,.32)}
 :root:not([data-project]) .intro-actions .btn:hover{box-shadow:0 0 0 1px rgba(180,237,237,.75),0 0 22px rgba(99,217,217,.5)}
@@ -1294,6 +1293,18 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 :root:not([data-project]) .deck .file-face{box-shadow:0 0 0 1px rgba(99,217,217,.28),0 14px 36px rgba(5,19,19,.6),0 0 22px rgba(99,217,217,.22)!important}
 :root:not([data-project]) .deck .file:hover .file-face{box-shadow:0 0 0 1px rgba(180,237,237,.55),0 20px 44px rgba(5,19,19,.7),0 0 32px rgba(99,217,217,.4)!important}
 
+/* Cohesive Shader: olive and amber, painted */
+:root{--sh-bg:#0B0C05;--sh-panel:#16180A;--sh-tab:#2C3012;--sh-ink:#ECE8C9;--sh-ink2:#C2BD92;--sh-rule:#3A3E1C;--sh-accent:#E0A33A}
+:root[data-project="shader"]{--desk:#060702;--sheet:var(--sh-bg);--tab:var(--sh-tab);--panel:var(--sh-panel);--ink:var(--sh-ink);--ink-2:var(--sh-ink2);--rule:var(--sh-rule);--accent:var(--sh-accent);--accent-ink:#0B0C05}
+.file[data-p="shader"]{--f-bg:var(--sh-panel);--f-ink:var(--sh-ink);--f-ink2:var(--sh-ink2);--f-acc:var(--sh-accent);--fx-font:var(--font-display);--fx-stretch:100%;--fx-weight:600}
+#case-shader{--n1:#C9C34A;--n2:#ECE8C9;--n3:#7E8A2A;--n4:#E0A33A;--nb:#16180A;--nt:16%}
+#case-shader h1,#case-shader h2{color:#E8D98A;text-shadow:0 0 18px rgba(224,163,58,.25)}
+#case-shader .case-hero{position:relative;padding:clamp(1.2rem,3vw,2.2rem);border-radius:12px;background:linear-gradient(160deg,rgba(201,195,74,.16),rgba(11,12,5,0) 55%),radial-gradient(ellipse at 85% 110%,rgba(224,163,58,.22),transparent 60%),#0B0C05;border:1px solid #3A3E1C}
+#case-shader .clip video,#case-shader .sh-final img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 0 0 1px #3A3E1C,0 10px 30px rgba(0,0,0,.45)}
+#case-shader .chapter>.clip{margin:1.2rem 0}
+#case-shader .clips-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin:1.2rem 0}
+#case-shader .chapter .pts li::marker{color:#E0A33A}
+#case-shader .sh-sub{display:block;font-size:.42em;letter-spacing:.06em;color:#E0A33A;margin-top:.35em}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1483,8 +1494,26 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             </span>
           </span>
         </a>
+        <a role="listitem" class="file" data-p="shader" href="#shader" aria-label="Cohesive Shader and NOC-6000. A shader that pulls mismatched objects into one painted style. Open case study.">
+          <span class="file-tab" aria-hidden="true">07 · Shader</span>
+          <span class="file-face">
+            <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/sh-look.mp4" muted loop playsinline preload="none" poster="img/sh-look.webp"></video></span>
+            <span class="file-body">
+              <span class="chip">Cohesive style</span>
+              <span class="file-title">Cohesive Shader + NOC-6000</span>
+              <span class="file-line">One shader that pulls mismatched objects into one painted look.</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>Solo · Personal</dd>
+<dt>Engine</dt>
+<dd>Unreal Engine 5</dd>
+<dt>Led to</dt>
+<dd>NOC-6000's look</dd></dl>
+<span class="open">Open file</span></span>
+            </span>
+          </span>
+        </a>
         <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
-          <span class="file-tab" aria-hidden="true">07 · Color system</span>
+          <span class="file-tab" aria-hidden="true">08 · Color system</span>
           <span class="file-face">
             <span class="file-media"><img src="img/pf-palette.webp" alt="" width="1200" height="900" loading="lazy" style="object-position:center"></span>
             <span class="file-body">
@@ -2868,6 +2897,76 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
+<a href="#shader" class="big">Cohesive Shader →</a></div>
+      </div>
+    </div>
+  </article>
+  <article class="case" id="case-shader" data-id="shader" aria-labelledby="sh-title" hidden>
+    <div class="wrap">
+      <div class="inner">
+        <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
+        <header class="case-hero morph-target">
+          <p class="eyebrow">Personal · Cohesive shader work</p>
+          <h1 id="sh-title" tabindex="-1">Cohesive Shader
+<span class="sh-sub">+ NOC-6000</span></h1>
+          <p class="lede">I made this shader for a horror setting. It pulls random objects and textures into one painted style. As long as a texture is interesting, the result reads as one look.</p>
+          <dl class="glance">
+            <div><dt>Role</dt>
+<dd>Solo · Personal</dd></div>
+            <div><dt>Engine</dt>
+<dd>Unreal Engine 5</dd></div>
+            <div><dt>Led to</dt>
+<dd>NOC-6000's look</dd></div>
+          </dl>
+        </header>
+        <div class="case-layout">
+          <nav class="toc" aria-label="Cohesive Shader sections"><a href="#sh-problem">The problem</a>
+<a href="#sh-look">How it reads</a>
+<a href="#sh-toggle">Off and on</a>
+<a href="#sh-why">Why it matters</a>
+<a href="#sh-noc">NOC-6000</a></nav>
+          <div class="chapters">
+            <section class="chapter" id="sh-problem" data-stage="problem" aria-labelledby="sh-problem-h">
+              <p class="stage" aria-hidden="true"><i></i>Problem</p>
+              <h2 id="sh-problem-h">The problem</h2>
+              <p class="lede">Make mismatched objects look like they belong to one world.</p>
+              <p>Newer artists and solo developers often can't land a cohesive look. Assets come from different places, and nothing feels like the same game.</p>
+            </section>
+            <section class="chapter" id="sh-look" data-stage="build" aria-labelledby="sh-look-h">
+              <p class="stage" aria-hidden="true"><i></i>Build</p>
+              <h2 id="sh-look-h">How it reads</h2>
+              <ul class="pts">
+                <li>It reacts to light. Waves and layers shift depending on how a surface is lit.</li>
+                <li>It paints objects over, so even flat, simple textures get depth.</li>
+                <li>Simple looks hold up. Even skipping texture color can work.</li>
+              </ul>
+              <div class="clips clips-2 reveal">
+                <figure class="clip"><video src="media/sh-look.mp4" poster="img/sh-look.webp" muted loop playsinline preload="none" aria-label="Walking past grey-box shapes, a checker floor and smoke, all painted in one olive-green style."></video><figcaption><b>One look</b> Grey-box shapes, a checker floor and smoke, all in the same style.</figcaption></figure>
+                <figure class="clip"><video src="media/sh-sparks.mp4" poster="img/sh-sparks.webp" muted loop playsinline preload="none" aria-label="Sparks bursting around a sphere and cone under the shader."></video><figcaption><b>Particles</b> Sparks sit in the same look as everything else.</figcaption></figure>
+              </div>
+            </section>
+            <section class="chapter" id="sh-toggle" data-stage="test" aria-labelledby="sh-toggle-h">
+              <p class="stage" aria-hidden="true"><i></i>Compare</p>
+              <h2 id="sh-toggle-h">Off and on</h2>
+              <div class="clips clips-2 reveal">
+                <figure class="clip"><video src="media/sh-toggle.mp4" poster="img/sh-toggle.webp" muted loop playsinline preload="none" aria-label="The scene in Unreal's plain look with fire and smoke, then the shader switches on."></video><figcaption><b>Off, then on</b> The same scene in Unreal's plain look, then with the shader.</figcaption></figure>
+                <figure class="clip"><video src="media/sh-smoke.mp4" poster="img/sh-smoke.webp" muted loop playsinline preload="none" aria-label="Smoke clouds drifting through the shaded scene as dark painted shapes."></video><figcaption><b>Smoke</b> Stock smoke turns into dark, painted shapes.</figcaption></figure>
+              </div>
+            </section>
+            <section class="chapter" id="sh-why" data-stage="result" aria-labelledby="sh-why-h">
+              <p class="stage" aria-hidden="true"><i></i>Result</p>
+              <h2 id="sh-why-h">Why it matters</h2>
+              <p>Paired with a matching UI theme, one shader like this can give any project a cohesive style. It also stretches immersion on a small budget, since simple models and plain textures still look finished.</p>
+              <figure class="clip sh-final"><img src="img/sh-final.webp" alt="A night sky full of stars over dark hills, painted in amber, red and green by the shader." width="1110" height="752" loading="lazy"><figcaption><b>Where it ended up</b> What the process built up to.</figcaption></figure>
+            </section>
+            <section class="chapter" id="sh-noc" data-stage="result" aria-labelledby="sh-noc-h">
+              <p class="stage" aria-hidden="true"><i></i>Next</p>
+              <h2 id="sh-noc-h">Where it went: NOC-6000</h2>
+              <p>NOC-6000's shader is built on this one. In NOC-6000 you play a robot, so the HUD is a 3D hologram out in the world. The shader works with that in-game UI, so the UI and the environment read as one piece.</p>
+            </section>
+          </div>
+        </div>
+        <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
 <a href="#color-system" class="big">Brand color system →</a></div>
       </div>
     </div>
@@ -3172,6 +3271,24 @@ sm.addEventListener('click',e=>{e.preventDefault();if(hov.matches){pin=!pin;d.op
 <script>
 document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const v=b.parentElement.querySelector('video');const on=v.muted;document.querySelectorAll('.snd[aria-pressed="true"]').forEach(o=>{if(o!==b){o.setAttribute('aria-pressed','false');o.setAttribute('aria-label','Turn sound on');o.parentElement.querySelector('video').muted=true}});v.muted=!on;b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');if(on){v.currentTime=0;v.play().catch(()=>{})}}));
 document.addEventListener('pause',e=>{const v=e.target;if(v.tagName==='VIDEO'&&!v.muted&&v.closest('.snd-clip')){v.muted=true;const b=v.parentElement.querySelector('.snd');if(b){b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Turn sound on')}}},true);
+</script>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<script>
+(()=>{const c=document.getElementById('bgfx');if(!c)return;const x=c.getContext('2d');const root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,D,P=[],raf=0,t0=performance.now();
+function sprite(col){const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,col);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return s}
+const teal=sprite('rgba(99,217,217,.9)'),red=sprite('rgba(190,40,40,.9)');
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+const g=W<700?24:30;P=[];for(let yy=-g;yy<H+g;yy+=g)for(let xx=-g;xx<W+g;xx+=g){P.push({x:xx+(Math.random()-.5)*g*.8,y:yy+(Math.random()-.5)*g*.8,red:Math.random()<.08,j:Math.random()*6.28})}}
+function frame(now){raf=0;if(root.dataset.project||document.hidden)return;const t=(now-t0)/1000;x.clearRect(0,0,W,H);
+const span=H+500,drift=(still?0:t*14);
+for(const p of P){let y=(p.y+drift)%(H+60);if(y<-30)y+=H+60;
+let g=0;if(!still){for(let k=0;k<2;k++){const wy=((t/9+k*.5)%1)*span-250+70*Math.sin(p.x/320+t*.6+k*2);const d=(y-wy)/110;g=Math.max(g,Math.exp(-d*d))}}
+const r=1.6+9*g+.6*Math.sin(t*1.3+p.j),a=.10+.55*g;x.globalAlpha=a;x.drawImage(p.red?red:teal,p.x-r,y-r,r*2,r*2)}
+x.globalAlpha=1;if(!still)raf=requestAnimationFrame(frame)}
+function go(){if(!raf)raf=requestAnimationFrame(frame)}
+size();go();addEventListener('resize',()=>{size();go()});document.addEventListener('visibilitychange',go);
+new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['data-project']});})();
 </script>
 </body>
 </html>

@@ -17,6 +17,7 @@ All case studies are on one page. Each project opens at its own anchor and lists
 
 ## More UI + UX work
 
+- Cohesive Shader + NOC-6000 (personal, Unreal Engine 5): a shader I made for a horror setting that pulls mismatched objects and textures into one painted style. It reacts to light, gives flat textures depth, and pairs with a matching UI theme to give small teams a cohesive look on a small budget. NOC-6000's shader, which works with its diegetic 3D UI, is built on it.
 - NOC-6000 (in progress, Unreal Engine): diegetic holographic HUD for a robot hunter, with a laser rangefinder that cuts into the terrain, a crosshair that widens after a miss and tightens when ready, and modules that fade out when they don't matter.
 - Prison CCTV game (prototype, Unity): played entirely through security cameras, so the UI is the whole game; Watch Dogs-inspired HUD with world-space labels and hover to inspect.
 
