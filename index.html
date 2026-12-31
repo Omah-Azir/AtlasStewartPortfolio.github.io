@@ -484,7 +484,7 @@ figcaption{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.02em;li
 .atlas-bg{height:clamp(7rem,24vw,19rem)}
 .projects .inner,#resume .inner{position:relative;isolation:isolate;padding-top:clamp(3.5rem,11vw,9rem)}
 @media (min-width:1320px){section.projects{width:min(1800px,94vw);margin-inline:calc((100% - min(1800px,94vw))/2)}.projects .inner{max-width:none}}
-@media (min-width:1700px){.deck{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media (min-width:1200px){.deck{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 .pts{margin:0;padding-left:1.1rem;display:grid;gap:.45rem}
 .pts li::marker{color:var(--accent)}
 p strong,li strong{font-weight:700;color:var(--ink)}
@@ -1273,6 +1273,15 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 .intro-copy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
 .intro-copy .hire{grid-column:2;grid-row:1 / span 2;margin-top:0}
 .intro-copy>.lede,.intro-copy>.intro-actions{grid-column:1}}
+#case-nitro-guzzler .ng-ia-wrap{background:#fff;border:3px solid #0B0B0C;border-radius:8px;padding:clamp(.6rem,1.5vw,1.2rem);overflow-x:auto;margin-top:1rem}
+#case-nitro-guzzler .ng-ia{display:block;width:100%;min-width:720px;height:auto;color:#0B0B0C}
+#case-nitro-guzzler .ng-ia text{fill:#0B0B0C}#case-nitro-guzzler .ng-ia text.ia-inv{fill:#fff}
+.en-fx-note{margin:1rem 0 .4rem;opacity:.85}
+@media (min-width:1200px){.deck .file-line{-webkit-line-clamp:unset!important;font-size:1rem!important}
+.deck .file-more dl{grid-template-columns:1fr!important;gap:0!important}
+.deck .file-more dd{margin:0 0 .45rem!important}
+.deck .file .chip{font-size:.78rem!important;padding:.3rem .65rem!important}
+.deck .file-tab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1370,8 +1379,26 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             </span>
           </span>
         </a>
+        <a role="listitem" class="file" data-p="minecraft-project" href="#minecraft-project" aria-label="MC UI Redesign. An inventory redesign, where I was the sole UI + UX designer, that was shown at Mojang. Open case study.">
+          <span class="file-tab" aria-hidden="true">02 · Mojang</span>
+          <span class="file-face">
+            <span class="file-media"><img src="img/mc-ingame.webp" alt="" width="1600" height="900" loading="lazy" style="object-position:center"></span>
+            <span class="file-body">
+              <span class="chip">Shown at Mojang</span>
+              <span class="file-title">MC UI Redesign</span>
+              <span class="file-line">An inventory redesign chosen to be shown at Mojang.</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>Sole UI + UX designer</dd>
+<dt>Focus</dt>
+<dd>Inventory layout</dd>
+<dt>Built</dt>
+<dd>Wireframe, in-game overlay</dd></dl>
+<span class="open">Open file</span></span>
+            </span>
+          </span>
+        </a>
         <a role="listitem" class="file" data-p="chain-of-jewels" href="#chain-of-jewels" aria-label="Chain of Jewels. Style guide built from a moodboard, then a full game UI in Figma. Open case study.">
-          <span class="file-tab" aria-hidden="true">02 · Case study</span>
+          <span class="file-tab" aria-hidden="true">03 · Case study</span>
           <span class="file-face">
             <span class="file-media"><img src="img/coj-main-menu.webp" alt="" width="1600" height="736" loading="lazy"></span>
             <span class="file-body">
@@ -1390,62 +1417,8 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             </span>
           </span>
         </a>
-        <a role="listitem" class="file" data-p="enshahtenti" href="#enshahtenti" aria-label="Enhshahtén:ti. A solo first-person combat feel and HUD project with three levels of two attack modes. Open case study.">
-          <span class="file-tab" aria-hidden="true">03 · Combat feel</span>
-          <span class="file-face">
-            <span class="file-media"><img src="img/en-idle.webp" alt="" width="960" height="540" loading="lazy"><video class="hover-vid" src="media/en-idle.mp4" muted loop playsinline preload="none" poster="img/en-idle.webp"></video></span>
-            <span class="file-body">
-              <span class="chip">Solo bow game feel</span>
-              <span class="file-title">Enhshahtén:ti</span>
-              <span class="file-line">Combat feel and HUD. A bow and a murder of crows, three levels each.</span>
-              <span class="file-more"><dl><dt>Role</dt>
-<dd>Everything</dd>
-<dt>Team</dt>
-<dd>Solo</dd>
-<dt>Engine</dt>
-<dd>Unreal Engine 5</dd></dl>
-<span class="open">Open file</span></span>
-            </span>
-          </span>
-        </a>
-        <a role="listitem" class="file" data-p="minecraft-project" href="#minecraft-project" aria-label="MC UI Redesign. An inventory redesign, where I was the sole UI + UX designer, that was shown at Mojang. Open case study.">
-          <span class="file-tab" aria-hidden="true">04 · MC UI Redesign</span>
-          <span class="file-face">
-            <span class="file-media"><img src="img/mc-ingame.webp" alt="" width="1600" height="900" loading="lazy" style="object-position:center"></span>
-            <span class="file-body">
-              <span class="chip">Shown at Mojang</span>
-              <span class="file-title">MC UI Redesign</span>
-              <span class="file-line">An inventory redesign chosen to be shown at Mojang.</span>
-              <span class="file-more"><dl><dt>Role</dt>
-<dd>Sole UI + UX designer</dd>
-<dt>Focus</dt>
-<dd>Inventory layout</dd>
-<dt>Built</dt>
-<dd>Wireframe, in-game overlay</dd></dl>
-<span class="open">Open file</span></span>
-            </span>
-          </span>
-        </a>
-        <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
-          <span class="file-tab" aria-hidden="true">05 · Color system</span>
-          <span class="file-face">
-            <span class="file-media"><img src="img/pf-palette.webp" alt="" width="1200" height="900" loading="lazy" style="object-position:center"></span>
-            <span class="file-body">
-              <span class="chip">Accessible color</span>
-              <span class="file-title">Brand color system</span>
-              <span class="file-line">Five colors, one job each, tested for color blindness.</span>
-              <span class="file-more"><dl><dt>Role</dt>
-<dd>Solo UI + UX designer</dd>
-<dt>Focus</dt>
-<dd>Contrast, color blindness</dd>
-<dt>Built</dt>
-<dd>Palette, tests, style guide</dd></dl>
-<span class="open">Open file</span></span>
-            </span>
-          </span>
-        </a>
         <a role="listitem" class="file" data-p="unduster" href="#unduster" aria-label="UnDuster. A vacuum platformer on Steam built for flow, where I made the sound, music and first character art. Open case study.">
-          <span class="file-tab" aria-hidden="true">06 · Shipped</span>
+          <span class="file-tab" aria-hidden="true">04 · Shipped</span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/ud-dungeon.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/ud-dungeon.mp4" muted loop playsinline preload="none" poster="img/ud-dungeon.webp"></video></span>
             <span class="file-body">
@@ -1462,8 +1435,26 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             </span>
           </span>
         </a>
+        <a role="listitem" class="file" data-p="enshahtenti" href="#enshahtenti" aria-label="Enhshahtén:ti. A solo first-person combat feel and HUD project with three levels of two attack modes. Open case study.">
+          <span class="file-tab" aria-hidden="true">05 · Combat feel</span>
+          <span class="file-face">
+            <span class="file-media"><img src="img/en-idle.webp" alt="" width="960" height="540" loading="lazy"><video class="hover-vid" src="media/en-idle.mp4" muted loop playsinline preload="none" poster="img/en-idle.webp"></video></span>
+            <span class="file-body">
+              <span class="chip">Solo bow game feel</span>
+              <span class="file-title">Enhshahtén:ti</span>
+              <span class="file-line">Combat feel and HUD. A bow and a murder of crows, three levels each.</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>Everything</dd>
+<dt>Team</dt>
+<dd>Solo</dd>
+<dt>Engine</dt>
+<dd>Unreal Engine 5</dd></dl>
+<span class="open">Open file</span></span>
+            </span>
+          </span>
+        </a>
         <a role="listitem" class="file" data-p="shower-fight" href="#shower-fight" aria-label="Shower Fight. A slasher-style break-in, told through feedback. Open case study.">
-          <span class="file-tab" aria-hidden="true">07 · Feedback arc</span>
+          <span class="file-tab" aria-hidden="true">06 · Feedback arc</span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sf-fight.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sf-fight.mp4" muted loop playsinline preload="none" poster="img/sf-fight.webp"></video></span>
             <span class="file-body">
@@ -1476,6 +1467,24 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 <dd>Unreal Engine 5</dd>
 <dt>Shown</dt>
 <dd>A slow run and a fast run</dd></dl>
+<span class="open">Open file</span></span>
+            </span>
+          </span>
+        </a>
+        <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
+          <span class="file-tab" aria-hidden="true">07 · Color system</span>
+          <span class="file-face">
+            <span class="file-media"><img src="img/pf-palette.webp" alt="" width="1200" height="900" loading="lazy" style="object-position:center"></span>
+            <span class="file-body">
+              <span class="chip">Accessible color</span>
+              <span class="file-title">Brand color system</span>
+              <span class="file-line">Five colors, one job each, tested for color blindness.</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>Solo UI + UX designer</dd>
+<dt>Focus</dt>
+<dd>Contrast, color blindness</dd>
+<dt>Built</dt>
+<dd>Palette, tests, style guide</dd></dl>
 <span class="open">Open file</span></span>
             </span>
           </span>
@@ -1606,7 +1615,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 <dd>Players never relearn where things are, and five people's screens read as one UI.</dd></div></dl>
 <nav class="proc" aria-label="Process"><a href="#coj-frame"><b>Wireframes</b>
 <span>Greybox frame for every screen</span></a>
-<a href="#coj-screens"><b>Prototype</b>
+<a href="#coj-screens"><b>UI screens</b>
 <span>Shop, forge and battle in Figma</span></a></nav></div>
         <div class="case-layout">
           <nav class="toc" aria-label="Chain of Jewels sections"><a href="#coj-part">My part</a>
@@ -1779,7 +1788,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#enshahtenti" class="big">Enhshahtén:ti →</a></div>
+<a href="#unduster" class="big">UnDuster →</a></div>
       </div>
     </div>
   </article>
@@ -1826,12 +1835,15 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
         <div class="why-wrap ng-why"><nav class="proc" aria-label="Process"><a href="#ng-engine"><b>Journey</b>
 <span>Intro to the main menu, step by step in engine</span></a>
 <a href="#ng-compass"><b>Prototype</b>
-<span>Main menu running in engine, each direction explained</span></a></nav></div>
+<span>Main menu running in engine, each direction explained</span></a>
+<a href="#ng-map"><b>Information architecture</b>
+<span>Every screen and path from boot to race</span></a></nav></div>
         <div class="case-layout">
           <nav class="toc" aria-label="Nitro Guzzler sections"><a href="#ng-part">My part</a>
 <a href="#ng-problem">The problem</a>
 <a href="#ng-engine">In engine</a>
 <a href="#ng-compass">Menu art</a>
+<a href="#ng-map">Menu map</a>
 <a href="#ng-build">How it's built</a>
 <a href="#ng-premise">Narrative context</a>
 <a href="#ng-team">Team Dynamics</a>
@@ -1900,6 +1912,12 @@ I recreated the menu to fit the original design intent and style.</li>
 <a class="ie-next" href="#ng-compass" tabindex="-1">Main menu loop ↓</a></li>
 
               </ol>
+            </section>
+            <section class="chapter" id="ng-map" data-stage="solution" aria-labelledby="ng-map-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
+              <p class="stage" aria-hidden="true"><i></i>Information architecture</p>
+              <h2 id="ng-map-h">Menu map</h2>
+              <p>Four options, and every path starts and ends at the Main Menu. Each option wears its racer's color. Credits get lime green, since they sit outside the racers' world.</p>
+              <div class="ng-ia-wrap reveal"><svg class="ng-ia" viewBox="0 0 1100 600" role="img" aria-labelledby="ng-ia-t ng-ia-d" font-family="var(--font-sans, system-ui), sans-serif"><title id="ng-ia-t">Nitro Guzzler Main Menu map</title><desc id="ng-ia-d">Boot goes Intro, Ready loop, Any key, then the Main Menu. The Main Menu branches four ways: Prep Ride leads to Racer Select, the track intro and the race. Pit Crew loops through character sheets. Settings splits into Visual on the hood, Accessibility on the side and Audio in the trunk. Credits becomes the win screen in the same space. Back works the same on every screen.</desc><defs><marker id="iaA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0B0B0C"/></marker></defs><rect x="20" y="40" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="36" y="80" font-size="22" font-weight="700">Intro</text><rect x="20" y="150" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="36" y="190" font-size="22" font-weight="700">Ready loop</text><rect x="20" y="260" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="36" y="300" font-size="22" font-weight="700">Any key</text><path d="M110 104 V146" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><path d="M110 214 V256" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="270" y="232" width="190" height="100" rx="6" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="3"/><text x="286" y="291" font-size="26" font-weight="700" class="ia-inv">Main Menu</text><path d="M200 292 H266" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="30" width="200" height="84" rx="6" fill="#00FFFF" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="80" font-size="24" font-weight="700">Prep Ride</text><path d="M460 282 H500 V72 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="30" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="66" font-size="21" font-weight="500">Racer Select</text><text x="816" y="93" font-size="21" font-weight="500">→ track intro → race</text><path d="M740 72 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="165" width="200" height="84" rx="6" fill="#FF00FF" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="215" font-size="24" font-weight="700">Pit Crew</text><path d="M460 282 H500 V207 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="165" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="201" font-size="21" font-weight="500">Character sheets,</text><text x="816" y="228" font-size="21" font-weight="500">loop to next racer</text><path d="M740 207 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="300" width="200" height="110" rx="6" fill="#FFFF00" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="363" font-size="24" font-weight="700">Settings</text><path d="M460 282 H500 V355 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="300" width="280" height="110" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="335" font-size="21" font-weight="500">Visual · hood</text><text x="816" y="362" font-size="21" font-weight="500">Accessibility · side</text><text x="816" y="389" font-size="21" font-weight="500">Audio · trunk</text><path d="M740 355 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="470" width="200" height="84" rx="6" fill="#00FF00" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="520" font-size="24" font-weight="700">Credits</text><path d="M460 282 H500 V512 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="470" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="506" font-size="21" font-weight="500">Win screen,</text><text x="816" y="533" font-size="21" font-weight="500">same space</text><path d="M740 512 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><text x="20" y="588" font-size="20" font-family="var(--font-mono), monospace">Back works the same on every screen. Each screen knows its parent.</text></svg></div>
             </section>
             <section class="chapter" id="ng-compass" data-stage="solution" aria-labelledby="ng-compass-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Solution</p>
@@ -2019,7 +2037,7 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#chain-of-jewels" class="big">Chain of Jewels →</a></div>
+<a href="#minecraft-project" class="big">MC UI Redesign →</a></div>
       </div>
     </div>
   </article>
@@ -2226,7 +2244,7 @@ Nothing</li></ul></div></div>
               <h3>In engine</h3>
               <div class="clips reveal" aria-label="In-engine gameplay">
                 <figure class="clip"><video src="media/en-bow-draw.mp4" poster="img/en-bow-draw.webp" muted loop playsinline preload="none" aria-label="First-person view in a dark snowy forest. The player draws the heavy bow toward a distant soldier, and the feather crosshair closes around him."></video>
-<figcaption><b>The draw</b> The heavy bow comes up and the feather crosshair closes on the target.</figcaption></figure>
+<figcaption><b>The draw</b> Weight builds in three stages as you hold, and the feather crosshair closes on the target.</figcaption></figure>
                 <figure class="clip"><video src="media/en-soul.mp4" poster="img/en-soul.webp" muted loop playsinline preload="none" aria-label="Bright snowy clearing. A soldier walks toward the player, then turns pale and outlined as hits drain him, while the crosshair stays locked on."></video>
 <figcaption><b>Taking their soul</b> Each hit drains the soldier toward white, so damage reads on the enemy itself.</figcaption></figure>
                 <figure class="clip"><video src="media/en-kill.mp4" poster="img/en-kill.webp" muted loop playsinline preload="none" aria-label="A soldier, already pale, takes a final arrow, collapses into a white heap and fades."></video>
@@ -2234,6 +2252,7 @@ Nothing</li></ul></div></div>
               </div>
               <p>Getting hurt is cold. You're freezing, slipping deeper into the coma. A heavy hit doesn't shake the camera at all. It just goes white, rings, and fades into chanting.</p>
                           <h3>Crow special VFX</h3>
+              <p class="en-fx-note">The three crow effects, shown in the editor.</p>
               <div class="clips clips-3 reveal" aria-label="Crow special VFX, three levels">
                 <figure class="clip"><video src="media/en-crows-light.mp4" poster="img/en-crows-light.webp" muted loop playsinline preload="none" aria-label="Light crow VFX: a small swirl of wind and a few dark feathers circling low to the ground."></video>
 <figcaption><b>Level 1</b> No slash. The crows harass the target, an annoying debuff.</figcaption></figure>
@@ -2464,7 +2483,7 @@ What I'll carry forward</h3>
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#minecraft-project" class="big">MC UI Redesign →</a></div>
+<a href="#shower-fight" class="big">Shower Fight →</a></div>
       </div>
     </div>
   </article>
@@ -2558,7 +2577,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               </figure></div>
             </section>
             <section class="chapter" id="mc-live" data-stage="test" aria-labelledby="mc-live-h">
-              <p class="stage" aria-hidden="true"><i></i>Test</p>
+              <p class="stage" aria-hidden="true"><i></i>In context</p>
               <h2 id="mc-live-h">Wireframe over the live game</h2>
               <p>I turned down the opacity of the inventory and the HUD on purpose. You can still see the world while your menu is open, so a creeper can't sneak up on you while you sort. The look and sizing stay close to Minecraft's own assets, so it still reads as Minecraft.</p>
               <figure class="reveal">
@@ -2578,7 +2597,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#color-system" class="big">Brand color system →</a></div>
+<a href="#chain-of-jewels" class="big">Chain of Jewels →</a></div>
       </div>
     </div>
   </article>
@@ -2655,7 +2674,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#unduster" class="big">UnDuster →</a></div>
+<a href="#nitro-guzzler" class="big">Nitro Guzzler →</a></div>
       </div>
     </div>
   </article>
@@ -2749,7 +2768,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#shower-fight" class="big">Shower Fight →</a></div>
+<a href="#enshahtenti" class="big">Enhshahtén:ti →</a></div>
       </div>
     </div>
   </article>
@@ -2837,7 +2856,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#nitro-guzzler" class="big">Nitro Guzzler →</a></div>
+<a href="#color-system" class="big">Brand color system →</a></div>
       </div>
     </div>
   </article>
