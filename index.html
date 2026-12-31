@@ -1282,6 +1282,19 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
 .deck .file-more dd{margin:0 0 .45rem!important}
 .deck .file .chip{font-size:.78rem!important;padding:.3rem .65rem!important}
 .deck .file-tab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+/* home: burgundy checkerboard that flows downward */
+:root:not([data-project]){background:#140304}
+:root:not([data-project]) body{background:transparent}
+:root:not([data-project])::before{content:"";position:fixed;left:0;right:0;top:-96px;height:calc(100vh + 192px);z-index:-1;pointer-events:none;background:repeating-conic-gradient(#2e080b 0 25%,#1b0406 0 50%) 0 0/96px 96px;animation:amScroll 7s linear infinite;will-change:transform}
+:root:not([data-project]) body::after{content:"";position:fixed;left:0;right:0;top:0;height:100vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(160,14,30,.42) 50%,transparent 100%);animation:amBand 6s ease-in-out infinite;will-change:transform,opacity}
+:root:not([data-project])::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 30%,rgba(12,1,2,.15) 0%,rgba(12,1,2,.78) 100%),linear-gradient(180deg,rgba(12,1,2,.55),rgba(12,1,2,0) 30%,rgba(12,1,2,0) 70%,rgba(12,1,2,.4))}
+@keyframes amScroll{from{transform:translateY(0)}to{transform:translateY(96px)}}
+@keyframes amBand{0%{transform:translateY(-70%);opacity:0}25%{opacity:.9}75%{opacity:.9}100%{transform:translateY(80%);opacity:0}}
+@media (prefers-reduced-motion:reduce){:root:not([data-project])::before,:root:not([data-project]) body::after{animation:none}}
+/* hero buttons glow */
+.intro-actions .btn{box-shadow:0 0 0 1px rgba(99,217,217,.55),0 0 14px rgba(99,217,217,.45),0 0 34px rgba(99,217,217,.18);animation:btnGlow 3.2s ease-in-out infinite alternate}
+@keyframes btnGlow{from{box-shadow:0 0 0 1px rgba(99,217,217,.45),0 0 10px rgba(99,217,217,.3),0 0 24px rgba(99,217,217,.12)}to{box-shadow:0 0 0 1px rgba(99,217,217,.7),0 0 18px rgba(99,217,217,.55),0 0 42px rgba(99,217,217,.25)}}
+@media (prefers-reduced-motion:reduce){.intro-actions .btn{animation:none}}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1338,7 +1351,7 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
           <p class="lede">I design <em>UI + UX</em> for games. That means user experience, user interface, game feel, HUDs and information architecture. I'm all about the <em>process</em>. I start in <em>greybox</em>, then <em>iterate</em>, and repeat.</p>
           <div class="intro-actions">
             <a class="btn" href="#projects">See my work ↓</a>
-            <a class="btn ghost" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a>
+            <a class="btn ghost" href="#resume">Résumé ↓</a>
             <a class="btn ghost" href="#contact">Contact</a>
           </div>
           <div class="hire">
@@ -1453,14 +1466,14 @@ html{font-size:clamp(100%,0.86rem + 0.42vw,125%)}
             </span>
           </span>
         </a>
-        <a role="listitem" class="file" data-p="shower-fight" href="#shower-fight" aria-label="Shower Fight. A slasher-style break-in, told through feedback. Open case study.">
+        <a role="listitem" class="file" data-p="shower-fight" href="#shower-fight" aria-label="Shower Fight. A brutal close-quarters fight in a cramped bathroom, built on one button. Open case study.">
           <span class="file-tab" aria-hidden="true">06 · Feedback arc</span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sf-fight.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sf-fight.mp4" muted loop playsinline preload="none" poster="img/sf-fight.webp"></video></span>
             <span class="file-body">
               <span class="chip">Feedback arc</span>
               <span class="file-title">Shower Fight</span>
-              <span class="file-line">A slasher-style break-in, told through feedback.</span>
+              <span class="file-line">A brutal close-quarters fight, built on one button.</span>
               <span class="file-more"><dl><dt>Role</dt>
 <dd>Solo · UX Game Feel</dd>
 <dt>Engine</dt>
@@ -2777,9 +2790,9 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
       <div class="inner">
         <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
         <header class="case-hero morph-target">
-          <p class="eyebrow">Feedback arc · Slasher-style break-in</p>
+          <p class="eyebrow">Feedback arc · Close-quarters fight</p>
           <h1 id="sf-title" tabindex="-1">Shower Fight</h1>
-          <p class="lede">A zombie breaks into the bathroom and you fight it off up close. There's almost no gameplay. Every beat is one press, and the whole piece is about how the feedback builds.</p>
+          <p class="lede">You break into a zombie's bathroom. It's a gritty, cramped apartment bathroom, and the fight is close and brutal, but graphically restrained. Every beat is one press of one button.</p>
           <dl class="glance">
             <div><dt>Role</dt>
 <dd>Solo · UX Game Feel</dd></div>
@@ -2799,7 +2812,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <section class="chapter" id="sf-problem" data-stage="problem" aria-labelledby="sf-problem-h">
               <p class="stage" aria-hidden="true"><i></i>Problem</p>
               <h2 id="sf-problem-h">The brief</h2>
-              <p class="lede">Build a medium-length arc of feedback for a theoretical game, with simple controls and no real gameplay.</p>
+              <p class="lede">Build a fight whose pace keeps rising, in three acts, with tension that climbs smoothly from pressing one button.</p>
               <ul class="pts">
                 <li>The setup has to tempt you into acting with small feedback, then spike when you do.</li>
                 <li>Three or more development phases, each adding a new kind of feedback.</li>
@@ -2811,7 +2824,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <section class="chapter" id="sf-arc" data-stage="build" aria-labelledby="sf-arc-h">
               <p class="stage" aria-hidden="true"><i></i>Build</p>
               <h2 id="sf-arc-h">The arc</h2>
-              <p>My rule was <em>"every interaction is a press."</em> Space or a click plays the next beat. Mash and it plays quick and choppy. Play it casually and it takes about a minute. There's no way to lose. He can only push back.</p>
+              <p>My rule was <em>"every interaction is a press."</em> Space or a click plays the next beat, from the setup through the struggle to the last hit. Mash and it plays quick and choppy. Play it casually and it takes about a minute. There's no way to lose. He can only push back.</p>
               <div class="clips clips-2 reveal">
                 <figure class="clip snd-clip"><video src="media/sf-wake.mp4" poster="img/sf-wake.webp" muted loop playsinline preload="none" aria-label="The opening: a dark, grimy green bathroom with the player's hand in frame."></video><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"></button><figcaption><b>Setup</b> Quiet and grimy. Small cues tempt the first press.</figcaption></figure>
                 <figure class="clip snd-clip"><video src="media/sf-reach.mp4" poster="img/sf-reach.webp" muted loop playsinline preload="none" aria-label="A struggle beat with the small HIM versus YOU bar at the bottom of the screen."></video><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"></button><figcaption><b>Struggle</b> Each press pushes the bar toward YOU. He drains it back and surges in red.</figcaption></figure>
