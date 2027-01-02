@@ -1541,6 +1541,35 @@ figcaption b,p strong,li strong{font-weight:500!important}
 /* slow rain at the bottom of the page */
 #rainfx{position:absolute;left:0;width:100%;height:100vh;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
 :root[data-project] #rainfx{display:none}
+/* card details: bigger and readable; Open file smaller and tighter */
+.deck .file-more dt{font-size:max(11.5px,min(.72rem,4.2cqi))!important}
+.deck .file-more dd{font-size:max(14px,min(1rem,5.8cqi))!important;white-space:normal!important;overflow:visible!important;line-height:1.3}
+.deck .file-more dl{gap:.45rem .55rem!important;padding:.7rem .7rem!important;margin-bottom:.35rem!important}
+.deck .file .open{font-size:.78rem!important;letter-spacing:.14em!important;margin:.15rem 0 0!important;padding:0!important}
+.deck .file-body{padding-bottom:.9rem!important}
+/* every pill's top edge fades out; the words sit on the solid bottom */
+.btn:not(.close){--pb:color-mix(in srgb,var(--sheet,#0a1a1a) 92%,var(--accent));border-color:transparent!important;color:var(--ink)!important;background:linear-gradient(180deg,transparent 0%,var(--pb) 42%) padding-box,linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--accent) 90%,transparent) 70%) border-box!important;box-shadow:0 8px 18px -10px color-mix(in srgb,var(--accent) 70%,transparent)!important}
+.btn:not(.close):hover{--pb:color-mix(in srgb,var(--sheet,#0a1a1a) 78%,var(--accent))}
+.deck .file .chip{--pb:color-mix(in srgb,var(--rim,#63D9D9) 30%,var(--f-bg,#0b1a1a));border-color:transparent!important;background:linear-gradient(180deg,transparent 0%,var(--pb) 42%) padding-box,linear-gradient(180deg,transparent,var(--rim,#63D9D9) 70%) border-box!important}
+.deck .file[data-p="nitro-guzzler"] .chip,.deck .file[data-p="minecraft-project"] .chip{--pb:color-mix(in srgb,var(--rim) 35%,#fff)}
+/* NG menu: picked option glows its color, panel header beside the keys, color + words span below */
+.vx-wrap[data-on="prep"]{--cur:var(--c-prep)}.vx-wrap[data-on="settings"]{--cur:var(--c-settings)}.vx-wrap[data-on="pit"]{--cur:var(--c-pit)}.vx-wrap[data-on="credits"]{--cur:var(--c-credits)}
+#case-nitro-guzzler .vx-side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:.8rem 1rem!important;padding:1rem;border-radius:var(--r-t) var(--r-t) var(--r-b) var(--r-b);background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--cur) 28%,transparent),transparent 70%);box-shadow:0 0 40px -10px var(--cur);transition:background .3s,box-shadow .3s}
+#case-nitro-guzzler .vx-key{border-color:transparent!important;background:transparent!important}
+#case-nitro-guzzler .vx-key[aria-pressed="true"]{box-shadow:0 0 0 0 transparent;filter:drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 22px var(--c))}
+#case-nitro-guzzler .cp-head{align-self:center}
+#case-nitro-guzzler .cp-head h3{margin:0;font-size:1.6rem}
+#case-nitro-guzzler .cp-who{margin:.1rem 0 0;font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+#case-nitro-guzzler .cp-body{grid-column:1/-1;background:color-mix(in srgb,#fff 55%,transparent)!important;border:0!important;box-shadow:none!important;padding:.9rem 1.1rem!important}
+#case-nitro-guzzler .cp-body .vx-color{display:flex;align-items:center;gap:.5rem;margin:0;font-family:var(--font-mono);font-size:1rem!important;letter-spacing:.06em}
+#case-nitro-guzzler .cp-body .vx-color::before{content:"";width:1.4rem;height:1.4rem;border-radius:6px 6px 10px 10px;background:var(--cur);box-shadow:0 0 12px var(--cur)}
+/* NG section list: black splotches with the color stamped on, a glowing pill rides to where you are */
+#case-nitro-guzzler .toc{position:sticky;isolation:isolate}
+#case-nitro-guzzler .toc a{position:relative;border-left:0!important;color:var(--tc,#00FFFF)!important;font-weight:700;letter-spacing:.06em;padding:.45rem .8rem!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M8 14 C 20 2, 60 8, 90 4 C 120 0, 170 6, 192 10 C 200 22, 196 40, 190 50 C 160 58, 120 54, 80 58 C 50 60, 20 56, 6 48 C 0 36, 2 24, 8 14 Z M196 30 l4 -3 l-2 6 Z M2 40 l-2 4 l5 -1 Z' fill='%23000'/%3E%3Ccircle cx='186' cy='6' r='3' fill='%23000'/%3E%3Ccircle cx='12' cy='56' r='2.5' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat;border-radius:0!important;text-shadow:0 0 1px var(--tc)}
+#case-nitro-guzzler .toc .toc-car{position:absolute;left:-6px;right:-6px;height:var(--car-h,34px);top:0;transform:translateY(var(--car-y,0px));border-radius:50%;background:var(--car-c,#00FFFF);filter:blur(10px);opacity:.7;z-index:-1;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,height .3s;pointer-events:none}
+#case-nitro-guzzler .toc a[aria-current="true"]{transform:scale(1.04)}
+/* the left drawer tab never sits on top of the section list */
+@media (min-width:1100px){#views .case .case-layout{padding-left:52px}}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1601,7 +1630,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
             <a class="btn ghost" href="#contact">Contact<span class="type-caret" aria-hidden="true"></span></a>
           </div>
           <div class="hire">
-            <p class="hire-h">Why hire me <span>· Open to UI + UX internships</span></p>
+            <p class="hire-h">Why hire me:<span> Open to internships</span></p>
             <ul class="hire-list">
               <li>My <a href="#minecraft-project">Minecraft inventory redesign</a> was one of three, out of about 45, chosen to be shown at <em>Mojang</em>.</li>
               <li>I made <a href="#nitro-guzzler">Nitro Guzzler</a>'s <em>Main Menu</em> on a 31-person team: the IA, the UI and the art.</li>
@@ -1715,7 +1744,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
         <a role="listitem" class="file" data-p="noc-6000" href="#noc-6000" aria-label="NOC-6000. A robot's HUD as a hologram out in the world. Open case study.">
           <span class="file-tab" aria-hidden="true"><span class="ft-t">NOC-6000</span></span>
           <span class="file-face">
-            <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/noc-intro.mp4" muted loop playsinline preload="none" poster="img/noc-intro.webp"></video></span>
+            <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/noc-hover.mp4" muted loop playsinline preload="none" poster="img/noc-hover.webp"></video></span>
             <span class="file-body">
               <span class="chip">Diegetic HUD</span>
               <span class="file-title">NOC-6000</span>
@@ -2151,7 +2180,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
 <a href="#ng-map"><b>Information architecture</b>
 <span>Every screen and path from boot to race</span></a></nav></div>
         <div class="case-layout">
-          <nav class="toc" aria-label="Nitro Guzzler sections"><a href="#ng-part">My part</a>
+          <nav class="toc" aria-label="Nitro Guzzler sections"><span class="toc-car" aria-hidden="true"></span><a href="#ng-part">My part</a>
 <a href="#ng-problem">The problem</a>
 <a href="#ng-engine">In engine</a>
 <a href="#ng-compass">Menu art</a>
@@ -2262,9 +2291,10 @@ I recreated the menu to fit the original design intent and style.</li>
                     <button type="button" class="vx-key" data-dir="pit" aria-pressed="false"><i></i>Pit Crew</button>
                     <button type="button" class="vx-key" data-dir="credits" aria-pressed="false"><i></i>Credits</button>
                   </div>
-                  <div class="compass-panel" id="compass-panel" aria-live="polite">
-                    <h3 id="cp-name">Prep Ride</h3>
-                    <p class="vx-color" id="cp-std">W-Dawg's cyan · 00FFFF</p>
+                  <div class="cp-head"><h3 id="cp-name">Prep Ride</h3>
+<p class="cp-who" id="cp-who">W-Dawg</p></div>
+                  <div class="compass-panel cp-body" id="compass-panel" aria-live="polite">
+                    <p class="vx-color" id="cp-std">Cyan · 00FFFF</p>
                     <p id="cp-text">A splash panel with high scores, a highlight clip, the game name and team name. Then Racer Select, a flat holographic overlay with the racer's face, info, track record and a bit of lore. Then two flash transitions, one into the track intro and one into the race start.</p>
                   </div>
                 </div>
@@ -3536,10 +3566,10 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
 
   /* ---------- Nitro Guzzler vector menu ---------- */
   const dests = {
-    prep:["W-Dawg's cyan · 00FFFF",'Prep Ride','A splash panel with high scores, a highlight clip, the game name and team name. Then Racer Select, a flat holographic overlay with the racer\'s face, info, track record and a bit of lore. Then two flash transitions, one into the track intro and one into the race start.'],
-    settings:["Donnie and Momo's yellow",'Settings','Settings live right on W-Dawg\'s car. Visual is on the hood, Accessibility is on the side and Audio is in the open trunk.'],
-    pit:["Lo Quei's pink",'Pit Crew','A looping character sheet. Each racer does something in the white world while panels cover territory, origin, relations and a lore tidbit. A big arrow names the next racer.'],
-    credits:['Lime green, outside the racers\' world','Credits','The team credits. After a win, a duplicate of this area in the same spot becomes the win screen.']
+    prep:["Cyan · 00FFFF",'Prep Ride','W-Dawg','A splash panel with high scores, a highlight clip, the game name and team name. Then Racer Select, a flat holographic overlay with the racer\'s face, info, track record and a bit of lore. Then two flash transitions, one into the track intro and one into the race start.'],
+    settings:["Yellow",'Settings','Donnie and Momo','Settings live right on W-Dawg\'s car. Visual is on the hood, Accessibility is on the side and Audio is in the open trunk.'],
+    pit:["Pink",'Pit Crew','Lo Quei','A looping character sheet. Each racer does something in the white world while panels cover territory, origin, relations and a lore tidbit. A big arrow names the next racer.'],
+    credits:['Lime green, outside the racers\' world','Credits','The team','The team credits. After a win, a duplicate of this area in the same spot becomes the win screen.']
   };
   const vxStage = document.querySelector('.vx-stage');
   const vxPick = k => {
@@ -3549,7 +3579,8 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
     const d = dests[k];
     document.getElementById('cp-std').textContent = d[0];
     document.getElementById('cp-name').textContent = d[1];
-    document.getElementById('cp-text').textContent = d[2];
+    document.getElementById('cp-who').textContent = d[2];
+    document.getElementById('cp-text').textContent = d[3];
   };
   document.querySelectorAll('.vx-hit,.vx-key').forEach(b => ['pointerenter','focus','click'].forEach(ev => b.addEventListener(ev, () => vxPick(b.dataset.dir))));
 
@@ -3740,5 +3771,6 @@ place();fill();if(still){vis=true;last=performance.now();frame(last)}
 addEventListener('resize',()=>{place();fill();go()});addEventListener('load',()=>{place()});
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(c);new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['data-project']});
 if(window.ResizeObserver)new ResizeObserver(()=>place()).observe(document.body);})();</script>
+<script>(()=>{const toc=document.querySelector('#case-nitro-guzzler .toc');if(!toc)return;const car=toc.querySelector('.toc-car');const move=()=>{const a=toc.querySelector('a[aria-current="true"]')||toc.querySelector('a');if(!a)return;car.style.setProperty('--car-y',a.offsetTop+'px');car.style.setProperty('--car-h',a.offsetHeight+'px');car.style.setProperty('--car-c',getComputedStyle(a).color)};new MutationObserver(move).observe(toc,{attributes:true,subtree:true,attributeFilter:['aria-current']});addEventListener('resize',move);setTimeout(move,300);})();</script>
 </body>
 </html>
