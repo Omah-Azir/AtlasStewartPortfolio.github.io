@@ -1706,11 +1706,36 @@ figcaption b,p strong,li strong{font-weight:500!important}
 .deck .file[data-p="color-system"]:hover .cs-hover-img,.deck .file[data-p="color-system"]:focus-visible .cs-hover-img{opacity:1}
 /* Minecraft: plain dirt under a dark vignette, no light overlay */
 :root[data-project="minecraft-project"] .views{background:radial-gradient(ellipse 70% 80% at 50% 45%,rgba(0,0,0,.25) 30%,rgba(8,5,2,.9) 100%) fixed,url("img/mc-grass.webp") 0 0/320px auto repeat-x,url("img/mc-dirt.webp") 0 130px/320px 320px repeat,#5b3d26!important;background-attachment:fixed,local,local!important}
-.deck .file[data-p="kebag"] :is(.file-tab,.file-title){font-family:'Over There',var(--font-display)!important;font-style:normal!important}
+.deck .file[data-p="kebag"] :is(.file-tab,.file-title){font-family:'Rye',var(--font-display)!important;font-style:normal!important}
+#case-kebag h1{font-family:'Rye',var(--font-display)!important;letter-spacing:.04em}
 :root[data-project="minecraft-project"] #case-minecraft-project :is(h1,h2,h3,.lede,.chapter>p,.eyebrow,.stage,.toc a,.case-hero p){color:#F6F2E6!important;text-shadow:0 2px 0 #1a1008,0 0 10px rgba(0,0,0,.8)}
 :root[data-project="minecraft-project"] #case-minecraft-project .glance{background:rgba(20,12,6,.72)!important}
 :root[data-project="minecraft-project"] #case-minecraft-project .glance :is(dt,dd){color:#F6F2E6!important}
 .deck .file[data-p="color-system"]:hover .file-body>*,.deck .file[data-p="color-system"]:focus-visible .file-body>*{opacity:0!important;visibility:hidden!important}
+@font-face{font-family:'Rye';src:url('fonts/rye.woff2') format('woff2');font-display:swap}
+/* Minecraft card: grass then dirt all the way down, light text */
+.deck .file[data-p="minecraft-project"] .file-face{background:#4a321f!important}
+.deck .file[data-p="minecraft-project"] .file-body{background:linear-gradient(rgba(20,12,6,.45),rgba(20,12,6,.6)) 0 52px/100% 100% no-repeat,url("img/mc-grass.webp") 0 0/200px 52px repeat-x,url("img/mc-dirt.webp") 0 52px/200px 200px repeat!important;image-rendering:pixelated}
+.deck .file[data-p="minecraft-project"] .file-body *{image-rendering:auto}
+.deck .file[data-p="minecraft-project"] .file-line{color:#F6F2E6!important;text-shadow:0 2px 0 #1a1008}
+.deck .file[data-p="minecraft-project"] .file-more dl{background:rgba(20,12,6,.72)!important}
+.deck .file[data-p="minecraft-project"] .file-more :is(dt,dd){color:#F6F2E6!important}
+.deck .file[data-p="minecraft-project"] .open{color:#8EE06A!important}
+/* NG: each section framed by one big stacked splotch; content sits on top in white framed panels */
+#views #case-nitro-guzzler .chapters>.chapter,#views #case-nitro-guzzler .chapters>.chapter:nth-child(n),#views #case-nitro-guzzler .chapters>.chapter[data-stage]{box-shadow:none!important;border:0!important;background:
+  url("img/ng-splat.webp") -8% -12%/62% auto no-repeat,
+  url("img/ng-splat.webp") 108% 112%/62% auto no-repeat,
+  url("img/ng-splat.webp") 105% -14%/55% auto no-repeat,
+  url("img/ng-splat.webp") -6% 110%/55% auto no-repeat,
+  url("img/ng-splat.webp") 50% -60px/60% auto no-repeat,
+  url("img/ng-splat.webp") 50% calc(100% + 60px)/60% auto no-repeat,
+  url("img/ng-splat.webp") -180px 0/460px auto repeat-y,
+  url("img/ng-splat.webp") calc(100% + 180px) 160px/460px auto repeat-y,
+  linear-gradient(#0a0a0c,#0a0a0c) center/88% calc(100% - 110px) no-repeat,
+  transparent!important;padding:3rem 3rem 3rem 3.4rem!important}
+#case-nitro-guzzler .chapter>:is(p,ul,ol,.notes,.clips,.vx-wrap,.ng-iav,.ie-flow,.ia-flow,.hype,.facts,.team,.story,.contrib,figure,div):not(.stage){position:relative;z-index:1;background:#fff;border:3px solid #0B0B0C;border-radius:6px 6px 14px 14px;box-shadow:6px 6px 0 var(--c-r);padding:1rem 1.2rem}
+#case-nitro-guzzler .chapter>p.small{padding:.5rem .9rem}
+#case-nitro-guzzler .chapter>h2{position:relative;z-index:1}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -2069,7 +2094,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
     </div>
   </section>
   <aside class="wrap motto-wrap"><div class="inner"><p class="motto"><span>The</span> <span>man</span> <span>on</span> <span>top</span> <span>of</span> <span>the</span> <span>mountain</span> <span>was</span> <span>not</span> <span>born</span> <span>there.</span></p></div></aside>
-  <footer class="wrap"><div class="inner">© 2027 Atlas Stewart<span class="font-credits"> · Card fonts: Over There by Imagex, block by nigauri, Abduction2002 by Jakob Fischer (pizzadude.dk), Cynatar by Leo Supply, Amhara by Ingo Zimmermann (ingoFonts), Beech by Yuji Oshimoto (04.jp.org), Acidic by Surface Design Group, Kremlin by Vic Fieger, LEDLIGHT by Billy Argel. Used for personal, non-commercial use.</span></div></footer>
+  <footer class="wrap"><div class="inner">© 2027 Atlas Stewart<span class="font-credits"> · Card fonts: Over There by Imagex, Rye by Nicole Fally, block by nigauri, Abduction2002 by Jakob Fischer (pizzadude.dk), Cynatar by Leo Supply, Amhara by Ingo Zimmermann (ingoFonts), Beech by Yuji Oshimoto (04.jp.org), Acidic by Surface Design Group, Kremlin by Vic Fieger, LEDLIGHT by Billy Argel. Used for personal, non-commercial use.</span></div></footer>
 </main>
 
 <!-- ======== Case studies: full content lives in the HTML so people, screen readers and AI tools can all read it ======== -->
