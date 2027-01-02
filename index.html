@@ -1511,6 +1511,16 @@ figcaption b,p strong,li strong{font-weight:500!important}
 @media (min-width:1100px){.deck>.file{width:calc((100% - 36px)/3)!important}}
 @media (min-width:1280px){.deck>.file{width:calc((100% - 54px)/4)!important}}
 @media (min-width:1760px){.deck>.file{width:calc((100% - 72px)/5)!important}}
+/* content grids: two across; a lone last item spans the row and gets bigger text */
+@media (min-width:760px){
+#views :is(.clips,.fl-grid,.tldr,.boards),.more-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#views :is(.clips,.fl-grid,.tldr,.boards)>:last-child:nth-child(odd),.more-list>:last-child:nth-child(odd){grid-column:1/-1}
+#views .clips>figure:last-child:nth-child(odd) figcaption{font-size:1.15em;max-width:60ch}
+#views :is(.fl-grid,.tldr)>:last-child:nth-child(odd) :is(p,li){font-size:1.12em}
+.more-list>:last-child:nth-child(odd) p{font-size:1.12em}
+#views .tldr.has-bgvid>:last-child:nth-child(even){grid-column:1/-1}
+#views .tldr.has-bgvid>:last-child:nth-child(even) p{font-size:1.12em}
+}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1891,7 +1901,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
 <div><dt>My role</dt>
 <dd>UI + UX designer. I made the style guide and every border, and ran the style passes.</dd></div>
 <div><dt>Decision</dt>
-<dd>Before any art, I locked one frame for every screen. Player info sits in the top corners, navigation in the bottom corners, and the middle belongs to the screen's job. Then I ran passes for layout, spacing and kerning.</dd></div>
+<dd>One shared frame for every screen, then passes for layout, spacing and kerning.</dd></div>
 <div><dt>Evidence</dt>
 <dd><a href="#coj-frame">Greybox against art pass</a> · <a href="#coj-screens">Shop, forge and battle with drawovers</a></dd></div>
 <div><dt>Outcome</dt>
@@ -2138,15 +2148,11 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
               <p class="stage" aria-hidden="true"><i></i>My role</p>
               <h2 id="ng-part-h">My contributions</h2>
               <ul class="contrib reveal">
-                <li><a class="contrib-link" href="#ng-compass"><span class="cl-t">Drew all of the Main Menu art in vector graphics. The pause and in-game menus were a co-effort with another designer.</span>
+                <li><a class="contrib-link" href="#ng-compass"><span class="cl-t">Drew all of the Main Menu art in vector graphics.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
                 <li><a class="contrib-link" href="#ng-engine"><span class="cl-t">Designed the main menu and intro as one space, and wrote the game plan and shot list for it.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
                 <li><a class="contrib-link" href="#ng-build"><span class="cl-t">Built the menu's camera director in Blueprints and wrote an Unreal Engine 5.5 implementation guide for the team.</span>
-<span class="cl-go" aria-hidden="true">See it →</span></a></li>
-                <li><a class="contrib-link" href="#ng-problem"><span class="cl-t">Dropped my producer and level design roles to take over the UI. The team named me Creative Director, since I built the team and pitched the original idea.</span>
-<span class="cl-go" aria-hidden="true">See it →</span></a></li>
-                <li><a class="contrib-link" href="#ng-compass"><span class="cl-t">Locked a concise, final style guide with our art lead.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
               </ul>
             </section>
@@ -2175,7 +2181,7 @@ I recreated the menu to fit the original design intent and style.</li>
               <p class="stage" aria-hidden="true"><i></i>Solution</p>
               <h2 id="ng-engine-h">The first minute, in engine</h2>
               <p class="lede">I wanted the menu to feel like you're already in the game, so I borrowed from the <em>Batman Arkham</em> menus. The camera cycles through shots on its own and shows you the racers before your first race.</p>
-              <p>My part was bringing the player into the story. The intro is the first thing anyone sees, so it had to show the game's <em>attitude</em> right away. My goal was to get our core design pillars across before the first race.</p>
+              <p>The intro is the first thing anyone sees, so it had to show the game's <em>attitude</em> right away.</p>
               <p>Each clip sits on top of the step it shows. The arrows are the transitions, labeled with what moves you along.</p>
               <ol class="ie reveal" aria-label="The first minute, step by step">
 <li class="ie-step" style="--sc:#00FFFF"><div class="ie-tv"><svg class="ie-burst" viewBox="-6 -6 212 142" aria-hidden="true" focusable="false"><polygon points="182.9,65.0 196.8,76.6 186.3,86.4 192.6,101.7 174.9,108.7 170.0,124.3 139.1,115.3 128.7,129.6 107.4,115.8 90.7,129.1 77.3,116.0 52.9,125.6 40.8,115.2 8.0,118.7 22.2,95.8 2.9,89.1 13.5,75.3 -6.4,65.0 14.1,54.7 0.8,40.4 12.3,30.3 16.2,16.1 37.1,11.7 51.7,2.9 77.1,13.4 91.1,3.3 107.7,12.1 129.8,-2.0 139.8,13.8 171.8,4.2 176.0,20.7 196.1,26.9 185.1,43.9 195.7,53.5"/></svg><span class="tv-set"><video src="media/ng-ie-intro.mp4" poster="img/ng-ie-intro.webp" muted loop playsinline preload="none" aria-label="In-engine capture. The Grease Monkeys name written in black tire tracks on the white floor, then the camera drifts over the Nitro Guzzler logo as W-Dawg drives past."></video></span></div>
@@ -2200,16 +2206,16 @@ I recreated the menu to fit the original design intent and style.</li>
             <section class="chapter" id="ng-map" data-stage="solution" aria-labelledby="ng-map-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Information architecture</p>
               <h2 id="ng-map-h">Menu map</h2>
-              <p>Four options, and every path starts and ends at the Main Menu. Each option wears its racer's color. Credits get lime green, since they sit outside the racers' world.</p>
+              <p>Four options, and every path starts and ends at the Main Menu.</p>
               <div class="ng-ia-wrap reveal"><svg class="ng-ia" viewBox="0 0 1100 600" role="img" aria-labelledby="ng-ia-t ng-ia-d" font-family="var(--font-sans, system-ui), sans-serif"><title id="ng-ia-t">Nitro Guzzler Main Menu map</title><desc id="ng-ia-d">Boot goes Intro, Ready loop, Any key, then the Main Menu. The Main Menu branches four ways: Prep Ride leads to Racer Select, the track intro and the race. Pit Crew loops through character sheets. Settings splits into Visual on the hood, Accessibility on the side and Audio in the trunk. Credits becomes the win screen in the same space. Back works the same on every screen.</desc><defs><marker id="iaA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0B0B0C"/></marker></defs><rect x="20" y="40" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="36" y="80" font-size="22" font-weight="700">Intro</text><rect x="20" y="150" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="36" y="190" font-size="22" font-weight="700">Ready loop</text><rect x="20" y="260" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="36" y="300" font-size="22" font-weight="700">Any key</text><path d="M110 104 V146" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><path d="M110 214 V256" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="270" y="232" width="190" height="100" rx="6" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="3"/><text x="286" y="291" font-size="26" font-weight="700" class="ia-inv">Main Menu</text><path d="M200 292 H266" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="30" width="200" height="84" rx="6" fill="#00FFFF" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="80" font-size="24" font-weight="700">Prep Ride</text><path d="M460 282 H500 V72 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="30" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="66" font-size="21" font-weight="500">Racer Select</text><text x="816" y="93" font-size="21" font-weight="500">→ track intro → race</text><path d="M740 72 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="165" width="200" height="84" rx="6" fill="#FF00FF" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="215" font-size="24" font-weight="700">Pit Crew</text><path d="M460 282 H500 V207 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="165" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="201" font-size="21" font-weight="500">Character sheets,</text><text x="816" y="228" font-size="21" font-weight="500">loop to next racer</text><path d="M740 207 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="300" width="200" height="110" rx="6" fill="#FFFF00" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="363" font-size="24" font-weight="700">Settings</text><path d="M460 282 H500 V355 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="300" width="280" height="110" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="335" font-size="21" font-weight="500">Visual · hood</text><text x="816" y="362" font-size="21" font-weight="500">Accessibility · side</text><text x="816" y="389" font-size="21" font-weight="500">Audio · trunk</text><path d="M740 355 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="470" width="200" height="84" rx="6" fill="#00FF00" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="520" font-size="24" font-weight="700">Credits</text><path d="M460 282 H500 V512 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="470" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="506" font-size="21" font-weight="500">Win screen,</text><text x="816" y="533" font-size="21" font-weight="500">same space</text><path d="M740 512 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><text x="20" y="588" font-size="20" font-family="var(--font-mono), monospace">Back works the same on every screen. Each screen knows its parent.</text></svg></div>
             </section>
                         <section class="chapter" id="ng-plan" data-stage="solution" aria-labelledby="ng-plan-h">
               <p class="stage" aria-hidden="true"><i></i>Plan</p>
               <h2 id="ng-plan-h">Planning the 3D menu</h2>
               <p>Before building it in engine, I clicked through the whole 3D menu as a flat prototype. Settings live on the car itself: visual settings on the hood, audio in the open trunk and accessibility on the side.</p>
-              <div class="clips clips-3 reveal"><figure class="clip"><video src="media/ng-plan-settings.mp4" poster="img/ng-plan-settings.webp" muted loop playsinline preload="none" aria-label="Flat prototype of the main menu. Picking a settings group spins the car: visual settings land on the hood, audio in the open trunk, accessibility on the side."></video><figcaption><b>Settings on the car</b> Hood, trunk and side, one turn of the car each.</figcaption></figure>
-<figure class="clip"><video src="media/ng-plan-crew.mp4" poster="img/ng-plan-crew.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Pit Crew. Each racer gets a card with their face, name, origin, relation and a lore tidbit, with an arrow to the next racer."></video><figcaption><b>Pit Crew</b> One card per racer: face, name, origin and a bit of lore.</figcaption></figure>
-<figure class="clip"><video src="media/ng-plan-ride.mp4" poster="img/ng-plan-ride.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Prep Ride. The car for W-Dawg slides in beside the racer info with a confirm button."></video><figcaption><b>Prep Ride</b> Pick a racer, see their car, confirm.</figcaption></figure></div>
+              <div class="clips clips-3 reveal"><figure class="clip"><video src="media/ng-plan-settings.mp4" poster="img/ng-plan-settings.webp" muted loop playsinline preload="none" aria-label="Flat prototype of the main menu. Picking a settings group spins the car: visual settings land on the hood, audio in the open trunk, accessibility on the side."></video><figcaption><b>Settings on the car</b> One turn of the car per settings group.</figcaption></figure>
+<figure class="clip"><video src="media/ng-plan-crew.mp4" poster="img/ng-plan-crew.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Pit Crew. Each racer gets a card with their face, name, origin, relation and a lore tidbit, with an arrow to the next racer."></video><figcaption><b>Pit Crew</b> One card per racer, with an arrow to the next.</figcaption></figure>
+<figure class="clip"><video src="media/ng-plan-ride.mp4" poster="img/ng-plan-ride.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Prep Ride. The car for W-Dawg slides in beside the racer info with a confirm button."></video><figcaption><b>Prep Ride</b> The flat version of Racer Select.</figcaption></figure></div>
             </section>
             <section class="chapter" id="ng-compass" data-stage="solution" aria-labelledby="ng-compass-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Solution</p>
@@ -2261,7 +2267,7 @@ Cyan is W-Dawg, pink is Lo Quei, yellow is Donnie and Momo. Credits get green, a
             <section class="chapter" id="ng-build" data-stage="build" aria-labelledby="ng-build-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Build</p>
               <h2 id="ng-build-h">How it's built in Unreal</h2>
-              <p class="lede">I built the whole menu out of small, simple functions and data, so it scales. A new screen is one new row of data.</p>
+              <p class="lede">I built the whole menu out of small, simple functions and data, so it scales.</p>
               <ul class="stat-row reveal" aria-label="By the numbers">
                 <li><b>17</b>
 <span>menu buttons</span></li>
@@ -2363,8 +2369,6 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
 <dd>Make it feel like a finished game. Hit reactions, camera shake, VFX, sound and the HUD all had to feel shipped, across three levels of every attack and three levels of getting hit.</dd></div>
 <div><dt>Problem</dt>
 <dd>Testers couldn't see through the crosshair to the target. The arrow count read like any shooter's ammo, and getting hit blended into the snow.</dd></div>
-<div><dt>My role</dt>
-<dd>Everything. Solo, in Unreal Engine 5.</dd></div>
 <div><dt>Decision</dt>
 <dd>I treated each level as its own feel pass, with its own hit reaction, camera shake, VFX and sound. Then I sorted testers' notes into what I could act on and what was too much for the time. The biggest change was the crosshair. The feather fan became the cooldown too, one plume per ability level. Sound got priority over polish.</dd></div>
 <div><dt>Evidence</dt>
@@ -2397,7 +2401,7 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
               <h2 id="en-short-h">Sneak Peek</h2>
               <div class="tldr reveal has-bgvid"><video class="bgvid" src="media/en-bow-draw.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
                 <div class="tl"><span class="tl-k">What I built</span>
-<p>Two attack modes, a bow and a murder of crows, with three levels each. Plus three levels of getting hit. Solo in Unreal Engine 5, from VFX and UI to animation, audio and code.</p>
+<p>Two attack modes, a bow and a murder of crows, with three levels each. Plus three levels of getting hit, from VFX and UI to animation, audio and code.</p>
 <a href="#en-feel">See the levels ↓</a></div>
                 <div class="tl"><span class="tl-k">How I thought about it</span>
 <p>The HUD shows how you feel. There are no bars. The crosshair is a feather fan, and its plumes are the cooldowns.</p>
@@ -2638,8 +2642,8 @@ Nothing</li></ul></div></div>
               <p class="stage" aria-hidden="true"><i></i>Plan</p>
               <h2 id="en-flow-h">HUD feedback in four beats</h2>
               <p>I planned each HUD element as four beats. Something grabs your attention, something signals the change, the change happens, and it settles.</p>
-              <div class="clips clips-2 reveal"><figure class="clip"><video src="media/en-bow-draw.mp4" poster="img/en-bow-draw.webp" muted loop playsinline preload="none" aria-label="Drawing the bow and looking around the snowy forest, the feather crosshair in the middle and arrowheads bottom left."></video><figcaption><b>Arrows and cooldown</b> The flint heads bottom left, the plumes on the crosshair.</figcaption></figure>
-<figure class="clip"><video src="media/en-kill.mp4" poster="img/en-kill.webp" muted loop playsinline preload="none" aria-label="An enemy is hit and fills with a glowing white overlay."></video><figcaption><b>Enemy health</b> Drawn on the body as they get hit.</figcaption></figure></div>
+              <div class="clips clips-2 reveal"><figure class="clip"><video src="media/en-bow-draw.mp4" poster="img/en-bow-draw.webp" muted loop playsinline preload="none" aria-label="Drawing the bow and looking around the snowy forest, the feather crosshair in the middle and arrowheads bottom left."></video><figcaption><b>In game</b> Aiming the bow, with the arrowheads and plumes live.</figcaption></figure>
+<figure class="clip"><video src="media/en-kill.mp4" poster="img/en-kill.webp" muted loop playsinline preload="none" aria-label="An enemy is hit and fills with a glowing white overlay."></video><figcaption><b>In game</b> An enemy filling with white as it takes hits.</figcaption></figure></div>
               <div class="fl-grid reveal"><div class="fl"><h3>Health</h3>
 <p class="fl-sub">Soul fluid in a container, top left</p>
 <ol class="fl-steps"><li><span class="fl-k">Attract</span>
