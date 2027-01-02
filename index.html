@@ -1487,6 +1487,30 @@ figcaption b,p strong,li strong{font-weight:500!important}
 .deck .file-media{border-radius:calc(var(--r-t) - 3px) calc(var(--r-t) - 3px) 0 0!important}
 .deck .file-tab{border-radius:var(--r-t) var(--r-t) 0 0!important}
 .font-credits{opacity:.6;font-size:.8em}
+/* header plate: its top dissolves away and the title rises out of it */
+.deck .file-tab{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;padding-top:.2rem!important;margin-top:1.6rem!important}
+.deck .file-tab::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-t) var(--r-t) 0 0;border:1px solid color-mix(in srgb,var(--rim,#63D9D9) 60%,transparent);border-bottom:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 52%,rgba(255,255,255,.06)),linear-gradient(135deg,color-mix(in srgb,var(--rim,#63D9D9) 34%,rgba(4,18,18,.55)),color-mix(in srgb,var(--rim2,#63D9D9) 26%,rgba(4,18,18,.7)));
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);
+  box-shadow:inset 0 -8px 16px -10px rgba(0,0,0,.5),0 0 22px -6px color-mix(in srgb,var(--rim,#63D9D9) 60%,transparent);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 28%,#000 75%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 28%,#000 75%)}
+.deck .file-tab::after{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 70%);mask-image:linear-gradient(180deg,transparent 0%,#000 70%)}
+.deck .file-tab .ft-t{transform:translateY(-42%);text-shadow:0 0 18px color-mix(in srgb,var(--rim,#63D9D9) 70%,transparent),0 2px 3px rgba(0,0,0,.7)!important}
+/* filled tags */
+.deck .file .chip{background:color-mix(in srgb,var(--rim,#63D9D9) 30%,var(--f-bg,#0b1a1a))!important;color:color-mix(in srgb,var(--rim,#fff) 25%,#fff)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.deck .file[data-p="nitro-guzzler"] .chip,.deck .file[data-p="minecraft-project"] .chip{background:color-mix(in srgb,var(--rim) 30%,#fff)!important;color:#1a1a1a!important}
+/* bigger NOC title, roomier Nitro Guzzler title, IPES long name */
+.deck .file[data-p="noc-6000"] .file-title{font-size:1.75em!important;line-height:1.1}
+.deck .file[data-p="nitro-guzzler"] .file-title{letter-spacing:.05em!important;line-height:1.35!important;margin:.35rem 0 .45rem!important}
+.deck .file[data-p="ipes"] .file-title{font-size:.95em!important;line-height:1.25!important}
+/* no stretched empty boxes in More work */
+.more-list{align-items:start}
+/* cards wrap and the last row centers instead of leaving a hole */
+@media (min-width:640px){.deck{display:flex!important;flex-wrap:wrap;justify-content:center;column-gap:18px!important}
+.deck>.file{width:calc((100% - 18px)/2)!important}}
+@media (min-width:1100px){.deck>.file{width:calc((100% - 36px)/3)!important}}
+@media (min-width:1280px){.deck>.file{width:calc((100% - 54px)/4)!important}}
+@media (min-width:1760px){.deck>.file{width:calc((100% - 72px)/5)!important}}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1641,12 +1665,12 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="ipes" href="#ipes" aria-label="IPES, Intergalactic Prison Enforcement Simulator. Run a space prison through its cameras. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">IPES</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">I.P.E.S.</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/ipes-moods.webp" alt="" width="1600" height="921" loading="lazy"></span>
             <span class="file-body">
               <span class="chip">Idea board → greybox → style guide</span>
-              <span class="file-title">IPES</span>
+              <span class="file-title">Intergalactic Prison Enforcement Simulator</span>
               <span class="file-line">Run a space prison through its cameras, as its onboard AI.</span>
               <span class="file-more"><dl><dt>Role</dt>
 <dd>Game design, in-game UI</dd>
