@@ -1687,6 +1687,13 @@ figcaption b,p strong,li strong{font-weight:500!important}
 .deck .file[data-p="color-system"] .cs-hover{z-index:5;border-radius:inherit;padding:.4rem 0}
 .deck .file[data-p="color-system"] .cs-row b{font-size:.78rem}.deck .file[data-p="color-system"] .cs-row em{font-size:.9rem}
 .deck .file[data-p="color-system"] .cs-row{grid-template-columns:2.4rem 1fr;padding:0 .9rem}.deck .file[data-p="color-system"] .cs-row i{width:2.4rem;height:2.4rem}
+/* résumé: buttons appear over the page on hover; bigger page */
+#resume .about-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr)!important}
+#resume .resume-view{position:relative;display:block}
+#resume .resume-btns{position:absolute;inset:0;display:flex!important;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;background:rgba(5,19,19,.6)!important;opacity:0;transition:opacity .25s;border-radius:inherit}
+#resume .resume-view:hover .resume-btns,#resume .resume-view:focus-within .resume-btns{opacity:1}
+@media (hover:none){#resume .resume-btns{opacity:1;background:linear-gradient(transparent 60%,rgba(5,19,19,.7));align-items:flex-end;padding-bottom:1rem}}
+.more-list>:only-child{grid-column:auto!important}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1955,10 +1962,6 @@ figcaption b,p strong,li strong{font-weight:500!important}
 <span class="more-role">All UI art, the main menu, some environment art · Brackeys Game Jam 2025.2</span>
 <span class="more-vids"><video src="media/kebag-menu.mp4" poster="img/kebag-menu.webp" muted loop playsinline preload="none" aria-label="Kebag main menu: Play, Credits and Quit plates beside a jellyfish and the Kebag logo card."></video><video src="media/kebag-play.mp4" poster="img/kebag-play.webp" muted loop playsinline preload="none" aria-label="Kebag gameplay: a diver swims through a coral maze with the oxygen bar, timer and radar HUD."></video></span>
 <p>A delivery diver runs kebabs through a maze-like ocean. Deeper houses tip more, but oxygen, health and torch battery run out faster. Made with a team spread across the Middle East, Europe and America.</p></li>
-          <li class="more-item"><span class="more-tag wip">All jams</span>
-<b class="more-t"><a href="https://xerxeshex.itch.io/" target="_blank" rel="noopener">My itch.io page ↗</a></b>
-<span class="more-role">Game jams</span>
-<p>Everything I've made at game jams, in one place.</p></li>
         </ul>
       </div>
     </div>
@@ -1979,10 +1982,9 @@ figcaption b,p strong,li strong{font-weight:500!important}
         </div>
         <aside class="resume reveal" aria-labelledby="resume-title">
           <h3 id="resume-title" class="sr-only">My résumé</h3>
-          <p class="resume-actions"><a class="btn" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener">Open PDF ↗</a>
-<a class="btn ghost" href="https://drive.google.com/uc?export=download&id=1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4" rel="noopener">Download PDF ↓</a></p>
-          <a class="resume-view" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open my résumé PDF in a new tab"><img class="resume-img" src="img/resume-preview.webp" width="900" height="1164" loading="lazy" alt="Atlas Stewart's résumé: UI + UX Designer. Design experience on Nitro Guzzler, Chain of Jewels, Repente and UnDuster, teaching at DigiPen Open World, education, awards and skills."><span class="resume-cover" aria-hidden="true"><span class="open-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Open résumé</span></span></span>
-          </a>
+          <div class="resume-view">
+<img class="resume-img" src="img/resume-preview.webp" width="900" height="1164" loading="lazy" alt="Atlas Stewart's résumé: UI + UX Designer. Design experience on Nitro Guzzler, Chain of Jewels, Repente and UnDuster, teaching at DigiPen Open World, education, awards and skills."><span class="resume-cover resume-btns"><a class="btn" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener">Open PDF ↗</a>
+<a class="btn ghost" href="https://drive.google.com/uc?export=download&id=1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4" rel="noopener">Download PDF ↓</a></span></div>
         </aside>
       </div>
 
@@ -2031,6 +2033,8 @@ figcaption b,p strong,li strong{font-weight:500!important}
 <a class="v" href="https://linktr.ee/atlasgamedeveloper" target="_blank" rel="noopener">linktr.ee/atlasgamedeveloper ↗</a></li>
         <li><span class="k">Résumé</span>
 <a class="v" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener">Résumé PDF ↗</a></li>
+<li><span class="k">Itch.io</span>
+<a class="v" href="https://xerxeshex.itch.io/" target="_blank" rel="noopener">xerxeshex.itch.io · game jams ↗</a></li>
       </ul>
     </div>
   </section>
