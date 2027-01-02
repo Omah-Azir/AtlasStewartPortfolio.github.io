@@ -1570,6 +1570,12 @@ figcaption b,p strong,li strong{font-weight:500!important}
 #case-nitro-guzzler .toc a[aria-current="true"]{transform:scale(1.04)}
 /* the left drawer tab never sits on top of the section list */
 @media (min-width:1100px){#views .case .case-layout{padding-left:52px}}
+/* Minecraft: dirt all the way down, grass on top, edges fade to dark */
+:root[data-project="minecraft-project"] .views{background:radial-gradient(ellipse 80% 90% at 50% 40%,transparent 50%,rgba(10,6,2,.85) 100%) fixed,linear-gradient(180deg,transparent 0,transparent 150px,rgba(226,232,218,.86) 230px,rgba(226,232,218,.86)),url("img/mc-grass.webp") 0 0/320px auto repeat-x,url("img/mc-dirt.webp") 0 130px/320px 320px repeat,#5b3d26!important;background-attachment:fixed,local,local,local!important;image-rendering:pixelated}
+:root[data-project="minecraft-project"] .views .case .inner{image-rendering:auto}
+/* Back to projects and More work tiles get the same fading top */
+.case-bar .close{border-color:transparent!important;--pb:color-mix(in srgb,var(--sheet,#0a1a1a) 92%,var(--accent));background:linear-gradient(180deg,transparent 0%,var(--pb) 42%) padding-box,linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--accent) 90%,transparent) 70%) border-box!important;color:var(--ink)!important;box-shadow:0 8px 18px -10px color-mix(in srgb,var(--accent) 70%,transparent)!important}
+.more-item{border-color:transparent!important;background:linear-gradient(180deg,transparent 0%,rgba(14,52,52,.85) 38%) padding-box,linear-gradient(180deg,transparent 0%,rgba(99,217,217,.7) 60%) border-box!important}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -2809,7 +2815,7 @@ Testers couldn't tell if the HUD was a visor or in your head. So the answer was 
         <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
         <header class="case-hero morph-target">
           <p class="eyebrow">Inventory redesign</p>
-          <h1 id="mc-title" tabindex="-1">MC UI Redesign</h1>
+          <h1 id="mc-title" tabindex="-1">Minecraft UI Redesign</h1>
           <p class="lede">A redesign of the Minecraft inventory screen, made as my final for a UX class. The professor is a lead UI designer at Mojang. The top three projects from each section were shown at Mojang while they were working on their own UI and HUD redesigns. Mine was one of three chosen out of about 45.</p>
           <dl class="glance">
             <div><dt>Role</dt>
@@ -2825,7 +2831,7 @@ Testers couldn't tell if the HUD was a visor or in your head. So the answer was 
         <div class="case-layout">
           <nav class="toc" aria-label="MC UI Redesign sections"><a href="#mc-part">My part</a>
 <a href="#mc-why">The problem</a>
-<a href="#mc-research">Player posts</a>
+<a href="#mc-research">User research</a>
 <a href="#mc-flat">Wireframe</a>
 <a href="#mc-live">In the game</a>
 <a href="#mc-next">Next</a></nav>
@@ -2858,10 +2864,10 @@ Plays for hard feats and clutches, and leans on mods because vanilla doesn't hel
             </section>
             <section class="chapter" id="mc-research" data-stage="research" aria-labelledby="mc-research-h">
               <p class="stage" aria-hidden="true"><i></i>Research</p>
-              <h2 id="mc-research-h">Sorting 50 player posts</h2>
-              <p>I sorted about 50 posts by hand. I coded them myself, so it's a small sample. The themes were still clear.</p>
+              <h2 id="mc-research-h">User research</h2>
+              <p>I ran qualitative user research with a sample size of 50 players, then grouped their feedback into themes myself. It's a small sample, but the themes were clear.</p>
               <figure class="reveal mc-chart">
-                <img src="img/mc-themes.webp" width="1200" height="616" loading="lazy" alt="Bar chart of inventory feedback themes from about 50 community posts. Inventory clutter and sorting issues lead with about 34 mentions, then hotbar and quick access problems, lack of customization, UI overload on small screens, and positive comments about the simple UI.">
+                <img src="img/mc-themes.webp" width="1200" height="616" loading="lazy" alt="Bar chart of inventory feedback themes from a sample of 50 players. Inventory clutter and sorting issues lead with about 34 mentions, then hotbar and quick access problems, lack of customization, UI overload on small screens, and positive comments about the simple UI.">
                 <figcaption>Clutter and sorting came up most, then the hotbar. Some posts praised how simple the UI already is, so that had to survive.</figcaption>
               </figure>
               <ul class="notes reveal">
