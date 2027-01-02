@@ -1576,6 +1576,36 @@ figcaption b,p strong,li strong{font-weight:500!important}
 /* Back to projects and More work tiles get the same fading top */
 .case-bar .close{border-color:transparent!important;--pb:color-mix(in srgb,var(--sheet,#0a1a1a) 92%,var(--accent));background:linear-gradient(180deg,transparent 0%,var(--pb) 42%) padding-box,linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--accent) 90%,transparent) 70%) border-box!important;color:var(--ink)!important;box-shadow:0 8px 18px -10px color-mix(in srgb,var(--accent) 70%,transparent)!important}
 .more-item{border-color:transparent!important;background:linear-gradient(180deg,transparent 0%,rgba(14,52,52,.85) 38%) padding-box,linear-gradient(180deg,transparent 0%,rgba(99,217,217,.7) 60%) border-box!important}
+/* CoJ story: 01 and 02 full width, 03 and 04 side by side */
+#views .story{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1rem}
+#case-chain-of-jewels .story>li:nth-child(-n+2){grid-column:1/-1}
+#case-ipes .story>li:last-child{grid-column:1/-1}
+@media (max-width:760px){#views .story{grid-template-columns:1fr!important}}
+/* minimap roadmap: arrows between the steps */
+.mm-road{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1.4rem!important}
+.mm-road .ia-mini{position:relative}
+.mm-road .ia-mini:not(:last-child)::after{content:"→";position:absolute;right:-1.15rem;top:40%;color:var(--accent);font-size:1.1rem}
+.ia-mini figcaption{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.3rem;color:var(--ink-2)}
+.ia-strip{grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important}
+/* software tiles: same text and icons, far less padding */
+.tool-grid.sw{gap:8px!important;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr))!important}
+.tool-grid.sw .tool{aspect-ratio:auto!important;display:flex!important;align-items:center;justify-content:flex-start;text-align:left;padding:.4rem .6rem!important;gap:.55rem!important}
+.tool-grid.sw .tool svg{flex:none;width:2rem!important;height:2rem!important}
+.tool-grid.sw .tool b{overflow-wrap:normal;word-break:normal;font-size:1rem!important;line-height:1.2}
+.tool-grid.sw .tool{padding:.4rem .5rem!important;gap:.45rem!important}
+.sw-g .tool-grid.sw{margin-top:.5rem!important}
+.sw-g{padding-block:.2rem!important}
+.sw-g .tool-grid.sw{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* hazard tape under NOC's tag */
+.wip-tape{position:relative;display:flex;align-items:center;justify-content:center;height:1.9rem;margin:.35rem 0 .1rem;border-radius:var(--r-t) var(--r-t) var(--r-b) var(--r-b);overflow:hidden;
+ background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%),repeating-linear-gradient(-45deg,rgba(255,206,0,.85) 0 14px,rgba(10,10,10,.8) 14px 28px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 14px -4px rgba(255,206,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.wip-tape b{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#111;background:rgba(255,214,0,.92);padding:.15rem .6rem;border-radius:4px;font-weight:700}
+/* Minecraft card: grass and dirt behind the words */
+.deck .file[data-p="minecraft-project"] .file-body{background:linear-gradient(180deg,transparent 0,transparent 34px,rgba(226,232,218,.88) 78px),url("img/mc-grass.webp") 0 0/200px auto repeat-x,url("img/mc-dirt.webp") 0 70px/200px 200px repeat!important;image-rendering:pixelated}
+.deck .file[data-p="minecraft-project"] .file-body>*{image-rendering:auto}
+.deck .file[data-p="noc-6000"] .file-tab .ft-t{letter-spacing:.42em!important}
+.deck .file[data-p="ipes"] .file-title{font-size:1.6em!important;letter-spacing:.12em!important}
+.deck .file[data-p="ipes"] .file-tab .ft-t{white-space:normal!important;line-height:1.1;letter-spacing:.1em;font-size:clamp(1rem,.8rem + .5vw,1.3rem);transform:translateY(-18%)}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1730,12 +1760,12 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="ipes" href="#ipes" aria-label="IPES, Intergalactic Prison Enforcement Simulator. Run a space prison through its cameras. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">I.P.E.S.</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Intergalactic Prison Enforcement Simulator</span></span>
           <span class="file-face">
-            <span class="file-media" aria-hidden="true"><img src="img/ipes-moods.webp" alt="" width="1600" height="921" loading="lazy"></span>
+            <span class="file-media" aria-hidden="true"><img src="img/ipes-final.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/ipes-hover.mp4" muted loop playsinline preload="none" poster="img/ipes-hover.webp"></video></span>
             <span class="file-body">
               <span class="chip">Idea board → greybox → style guide</span>
-              <span class="file-title">Intergalactic Prison Enforcement Simulator</span>
+              <span class="file-title">I.P.E.S.</span>
               <span class="file-line">Run a space prison through its cameras, as its onboard AI.</span>
               <span class="file-more"><dl><dt>Role</dt>
 <dd>Game design, in-game UI</dd>
@@ -1753,14 +1783,13 @@ figcaption b,p strong,li strong{font-weight:500!important}
             <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/noc-hover.mp4" muted loop playsinline preload="none" poster="img/noc-hover.webp"></video></span>
             <span class="file-body">
               <span class="chip">Diegetic HUD</span>
+<span class="wip-tape" aria-label="In progress"><b>In progress</b></span>
               <span class="file-title">NOC-6000</span>
               <span class="file-line">A robot's HUD as a hologram out in the world.</span>
               <span class="file-more"><dl><dt>Role</dt>
 <dd>HUD design + build</dd>
 <dt>Engine</dt>
-<dd>Unreal Engine 5</dd>
-<dt>Status</dt>
-<dd>In progress</dd></dl>
+<dd>Unreal Engine 5</dd></dl>
 <span class="open">Open file</span></span>
             </span>
           </span>
@@ -1774,7 +1803,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
               <span class="file-title">Enhshahtén:ti</span>
               <span class="file-line">Combat feel and HUD. A bow and a murder of crows, three levels each.</span>
               <span class="file-more"><dl><dt>Role</dt>
-<dd>Everything</dd>
+<dd>Solo · UX + Game Feel</dd>
 <dt>Team</dt>
 <dd>Solo</dd>
 <dt>Engine</dt>
@@ -1810,7 +1839,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
               <span class="file-title">Cohesive Shader</span>
               <span class="file-line">Pulls mismatched objects into one painted style.</span>
               <span class="file-more"><dl><dt>Role</dt>
-<dd>Solo · Personal</dd>
+<dd>Solo · VFX work</dd>
 <dt>Engine</dt>
 <dd>Unreal Engine 5</dd>
 <dt>Led to</dt>
@@ -2411,7 +2440,7 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
           <p class="lede">It plays in first person. You're in a coma, trapped inside a corporate chip, reliving your ancestor's fight against French invaders on Mohawk land in the winter of 1666. You have a bow and a murder of crows you've trained to hunt with. On your own land you're calm and at home, a predator. The invaders are cold, scared and unsure what to do.</p>
           <dl class="glance">
             <div><dt>Role</dt>
-<dd>Everything</dd></div>
+<dd>Solo · UX + Game Feel</dd></div>
             <div><dt>Team</dt>
 <dd>Solo</dd></div>
             <div><dt>Engine</dt>
@@ -3100,10 +3129,10 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
       <div class="inner">
         <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
         <header class="case-hero morph-target">
-          <p class="eyebrow">Game jam · Surveillance UI</p>
+          <p class="eyebrow">Game jam · Diegetic surveillance UI</p>
           <h1 id="ip-title" tabindex="-1">IPES
 <span class="sub">Intergalactic Prison Enforcement Simulator</span></h1>
-          <p class="lede">You're the onboard AI of a space prison.</p>
+          <p class="lede">You're the onboard AI of a space prison. Every piece of UI is the computer reading its prisoners: the camera frame, the profile card, the mood over a head.</p>
           <dl class="glance">
             <div><dt>Role</dt>
 <dd>Game design, in-game UI, programming, audio</dd></div>
@@ -3117,10 +3146,11 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
         </header>
         <div class="case-layout">
           <nav class="toc" aria-label="Sections"><a href="#ip-idea">The pitch</a>
-<a href="#ip-layout">Layout</a>
-<a href="#ip-refs">References</a>
+<a href="#ip-final">The final UI</a>
+<a href="#ip-layout">Idea to UI</a>
 <a href="#ip-calls">Design calls</a>
 <a href="#ip-aliens">Style guide</a>
+<a href="#ip-reflect">Reflection</a>
 <a href="#ip-team">Credits</a></nav>
           <div class="chapters">
             <section class="chapter" id="ip-idea" data-stage="x" aria-labelledby="ip-idea-h">
@@ -3130,38 +3160,40 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p>You can't split yourself across tasks. You're one system working with the ship: you read criminal profiles, watch each inmate's mood, send guards when two inmates want to kill each other, and lock doors to save the likely victim. You flip through odd camera angles, and picking the right one fast is the skill. The shift ends on a countdown, and the score is how many inmates are still alive.</p>
               <p><a class="btn ghost" href="https://xerxeshex.itch.io/ipes" target="_blank" rel="noopener">Play IPES on itch.io ↗</a></p>
             </section>
+            <section class="chapter" id="ip-final" data-stage="x" aria-labelledby="ip-final-h">
+              <p class="stage" aria-hidden="true"><i></i>Result</p>
+              <h2 id="ip-final-h">The final UI</h2>
+              <div class="clips clips-2 reveal"><figure class="clip"><video src="media/ipes-boot.mp4" poster="img/ipes-boot.webp" muted loop playsinline preload="none" aria-label="The boot: Booting up cameras, a camera feed flickers on, Initializing OS loads, then the IPES title screen with Start and Clock Out."></video><figcaption><b>Boot</b> The AI wakes up: cameras, OS, then the title.</figcaption></figure>
+<figure class="clip"><video src="media/ipes-cams.mp4" poster="img/ipes-cams.webp" muted loop playsinline preload="none" aria-label="In game: flipping between cameras, hovering inmates to pull up their profile cards, with the schedule on the left, the clocks top right and the minimap in the corner."></video><figcaption><b>On shift</b> Flipping cameras and reading inmates.</figcaption></figure></div>
+            </section>
             <section class="chapter" id="ip-layout" data-stage="x" aria-labelledby="ip-layout-h">
               <p class="stage" aria-hidden="true"><i></i>Wireframe</p>
-              <h2 id="ip-layout-h">What the player needs at a glance</h2>
+              <h2 id="ip-layout-h">From idea board to final UI</h2>
               <p>I started from the list of what you have to know without looking for it: camera number, room name, time of day, the schedule, a minimap, and the two abilities with their cooldowns.</p>
 <div class="ia-flow">
 <div class="ia-step"><figure class="ia-media"><img src="img/ipes-rough.webp" alt="Rough layout board with sticky notes for camera number, scrolling time and schedule, room name, camera feed, minimap and guard ability." width="1168" height="702" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>Rough</h3>
 <p>Just the pieces, and roughly where each one lives around the camera feed.</p></div></div></div>
 <div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-greybox.webp" alt="Greybox layout with the camera feed in the center, schedule blocks down the left, minimap top right, prisoner info and guard button bottom right." width="1277" height="775" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Greybox</h3>
 <p>The schedule scrolls down the left: the last block, the current one, and the next one faded. Click an inmate and their profile locks into the corner, with an outline on them in the feed. The ability buttons grey out and go see-through while they cool down.</p></div></div></div>
+<div class="ia-step"><figure class="ia-media"><img src="img/ipes-final.webp" alt="Final in-game UI: CAM 24 top left, the schedule down the left, clocks top right, the round minimap in the corner, and Bex Radion's profile card with a Dispatch Harassment button." width="1280" height="720" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">03</span><h3>Final</h3>
+<p>The camera label, the clocks, the minimap and the profile card all sit where the greybox put them, now in the station's blue.</p></div></div></div>
 </div>
-            </section>
-            <section class="chapter" id="ip-refs" data-stage="x" aria-labelledby="ip-refs-h">
-              <p class="stage" aria-hidden="true"><i></i>Research</p>
-              <h2 id="ip-refs-h">Borrowing from real cameras</h2>
-              <p>I pulled from <em>Watch Dogs</em>' profiler, real CCTV software and <em>Five Nights at Freddy's</em> camera map, and circled what to take: the timestamp, the camera label, the map in the corner and the profile popup.</p>
-              <figure class="clip wide"><img src="img/ipes-refs.webp" alt="Mood board of surveillance interfaces with red circles around the camera label, timestamp, corner minimap and a floating profile popup." width="1374" height="610" loading="lazy"><figcaption><b>Mood board</b> What I circled.</figcaption></figure>
-              <div class="clips clips-2 reveal"><figure class="clip"><img src="img/ipes-bio.webp" alt="Sketch of an inmate bio card with a portrait, name, info and crime, above a camera frame reading 10:00 PM, Prison, with an Action panel." width="605" height="670" loading="lazy"><figcaption><b>Sketches</b> The bio card: name, info, crime. The frame: time, room, actions.</figcaption></figure>
-<figure class="clip"><img src="img/ipes-minimap-sketch.webp" alt="Sketches of a camera view and a cutaway minimap with small figures in each room." width="590" height="126" loading="lazy"><figcaption><b>Minimap sketches</b> Rooms as boxes, inmates as little figures.</figcaption></figure></div>
             </section>
             <section class="chapter" id="ip-calls" data-stage="x" aria-labelledby="ip-calls-h">
               <p class="stage" aria-hidden="true"><i></i>Decisions</p>
               <h2 id="ip-calls-h">Design calls</h2>
 <div class="ia-flow">
-<div class="ia-step"><figure class="ia-media"><img src="img/ipes-map.webp" alt="Top-down minimap of the ring-shaped station, with the rooms you can't use darkened." width="540" height="540" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>A minimap with rooms you can't use</h3>
-<p>The darkened rooms are places you can't enter yet: meeting rooms, release rooms, holding cells, a guard room to break into. They make the station feel lived in and leave room for more game later. For now they do one job: guards respawn there.</p></div></div></div>
-<div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-moods.webp" alt="Unity scene of orange inmates in a hall, with hand-drawn angry and happy faces floating above their heads." width="1600" height="921" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Moods over their heads</h3>
+<div class="ia-step"><figure class="ia-media"><img src="img/ipes-refs.webp" alt="Mood board of surveillance interfaces with red circles around the camera label, timestamp, corner minimap and a floating profile popup." width="1374" height="610" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>The mood board was the style guide</h3>
+<p>I pulled from <em>Watch Dogs</em>' profiler, real CCTV software and <em>Five Nights at Freddy's</em> camera map, and circled what to take: the timestamp, the camera label, the corner map and the profile popup.</p></div></div></div>
+<div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-mm-4.webp" alt="The final round minimap in game: the ring station from above." width="692" height="764" loading="lazy"></figure><div class="ia-side"><div class="ia-strip mm-road"><figure class="ia-mini"><img src="img/ipes-mm-1.webp" alt="Sketch of a single camera room with a figure in it." width="528" height="354" loading="lazy"><figcaption>Room sketch</figcaption></figure><figure class="ia-mini"><img src="img/ipes-mm-2.webp" alt="Sketch of a cutaway of several rooms with small figures." width="750" height="462" loading="lazy"><figcaption>Cutaway</figcaption></figure><figure class="ia-mini"><img src="img/ipes-mm-3.webp" alt="Top-down greybox of the ring-shaped station." width="540" height="540" loading="lazy"><figcaption>Greybox</figcaption></figure></div><div class="ia-text"><span class="ia-k">02</span><h3>A minimap with rooms you can't use</h3>
+<p>It went from a room sketch, to a cutaway, to the station from above, to the round map in game. The darkened rooms are places you can't enter yet: meeting rooms, release rooms, holding cells, a guard room to break into. They make the station feel lived in and leave room for more game later. For now they do one job: guards respawn there.</p></div></div></div>
+<div class="ia-step"><figure class="ia-media"><img src="img/ipes-moods.webp" alt="Unity scene of orange inmates in a hall, with hand-drawn angry and happy faces floating above their heads." width="1600" height="921" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">03</span><h3>Moods over their heads</h3>
 <p>When two inmates bump into each other, a mood pops up over their heads. The first bump decides if they like each other, and each bump after pushes further that way, until it ends in an escape or a murder. The bubble spawns where they met and trails after them, so you can read how it went without following them.</p></div></div></div>
-<div class="ia-step"><figure class="ia-media"><img src="img/ipes-card-4.webp" alt="In-game inmate profile: ID 15, David Carter, crime: Galactic Credit Embezzlement, with a blue camera tint." width="326" height="327" loading="lazy"></figure><div class="ia-side"><div class="ia-strip"><figure class="ia-mini"><img src="img/ipes-card-1.webp" alt="Greybox profile card with placeholder text." width="330" height="283" loading="lazy"></figure><figure class="ia-mini"><img src="img/ipes-card-2.webp" alt="Profile card with a bold Crime label." width="313" height="280" loading="lazy"></figure><figure class="ia-mini"><img src="img/ipes-card-3.webp" alt="Profile card placed in the world with real text." width="313" height="338" loading="lazy"></figure></div><div class="ia-text"><span class="ia-k">03</span><h3>The profile card</h3>
-<p>Hover an inmate and their card floats over them in the world: photo, ID, name and crime. Click to lock it into the corner. It started as grey boxes and placeholder text, then took on the camera look.</p></div></div></div>
-<div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-level.webp" alt="Floor plan sketches of cell blocks, courtyard, mess hall and library." width="892" height="750" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">04</span><h3>The station</h3>
+<div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-card-4.webp" alt="In-game inmate profile: ID 15, David Carter, crime: Galactic Credit Embezzlement, with a blue camera tint." width="326" height="327" loading="lazy"></figure><div class="ia-side"><div class="ia-strip"><figure class="ia-mini"><img src="img/ipes-card-0.webp" alt="Sketch of the bio card: portrait, name, info lines and crime." width="650" height="460" loading="lazy"><figcaption>Sketch</figcaption></figure><figure class="ia-mini"><img src="img/ipes-card-1.webp" alt="Greybox profile card with placeholder text." width="330" height="283" loading="lazy"></figure><figure class="ia-mini"><img src="img/ipes-card-2.webp" alt="Profile card with a bold Crime label." width="313" height="280" loading="lazy"></figure><figure class="ia-mini"><img src="img/ipes-card-3.webp" alt="Profile card placed in the world with real text." width="313" height="338" loading="lazy"></figure></div><div class="ia-text"><span class="ia-k">04</span><h3>The profile card</h3>
+<p>Hover an inmate and their card floats over them in the world: photo, ID, name and crime. Click to lock it into the corner. It started as a sketch, then grey boxes and placeholder text, then took on the camera look.</p></div></div></div>
+<div class="ia-step"><figure class="ia-media"><img src="img/ipes-level.webp" alt="Floor plan sketches of cell blocks, courtyard, mess hall and library." width="892" height="750" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">05</span><h3>The station</h3>
 <p>Cell blocks A and B around the courtyard, the mess hall, security and the library, inside one ring.</p></div></div></div>
-<div class="ia-step"><figure class="ia-media"><img src="img/ipes-notes.webp" alt="Sticky notes: ability names Lockdown for cell doors and Target for guard harassment, with notes explaining the names and the minimap." width="480" height="629" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">05</span><h3>Two abilities, one reason to wait</h3>
+<div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-notes.webp" alt="Sticky notes: ability names Lockdown for cell doors and Target for guard harassment, with notes explaining the names and the minimap." width="480" height="629" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">06</span><h3>Two abilities, one reason to wait</h3>
 <p>The abilities are <em>Lockdown</em> for the cell doors and <em>Target</em> for a guard search. The guards search an inmate because you told them to. If they find nothing, they get mad at you, which gives the cooldown a reason in the story.</p></div></div></div>
 </div>
             </section>
@@ -3171,6 +3203,18 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p>I set rules so the artist could make a lot of inmates fast: one humanoid body, with different heads and arms. Guards and inmates wear different outfits, and every inmate shows one of four moods.</p>
               <div class="clips clips-2 reveal"><figure class="clip"><img src="img/ipes-emotes.webp" alt="Four speech-bubble faces for angry, neutral, annoyed and happy, beside sketches of an alien inmate in an orange jumpsuit, a guard and the space jail." width="585" height="400" loading="lazy"><figcaption><b>Moods</b> Angry, neutral, annoyed, happy.</figcaption></figure>
 <figure class="clip"><img src="img/ipes-aliens.webp" alt="Character reference board: alien heads, the jumpsuit and guard outfits, and collected reference for the inmates." width="850" height="690" loading="lazy"><figcaption><b>Character refs</b></figcaption></figure></div>
+            </section>
+            <section class="chapter" id="ip-reflect" data-stage="x" aria-labelledby="ip-reflect-h">
+              <p class="stage" aria-hidden="true"><i></i>Reflect</p>
+              <h2 id="ip-reflect-h">What I learned</h2>
+              <ol class="story reveal">
+                <li class="story-card"><b>What went well</b>
+<p>The small systems lined up. The system clock matches the clock in the top right and the in-game clock that tracks tasks. Each day the prisoners gather in different areas and bump into each other, which starts confrontations. It was a fun little sandbox.</p></li>
+                <li class="story-card"><b>What was tricky</b>
+<p>We leaned too hard on our artists for the environment and characters, right in the middle of the semester, when their load was bigger than we planned for. The sandbox never got fully rendered.</p></li>
+                <li class="story-card"><b>What I'll carry forward</b>
+<p>Committing to a full UI process on a game jam timeline may not fit the schedule. Next time I'll scope the UI to what the art can support.</p></li>
+              </ol>
             </section>
             <section class="chapter" id="ip-team" data-stage="x" aria-labelledby="ip-team-h">
               <p class="stage" aria-hidden="true"><i></i>Team</p>
@@ -3214,6 +3258,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <h2 id="no-intro-h">Intro and main menu</h2>
               <p>The studio cards play, then the menu panels lower in on their cables.</p>
               <div class="clips clips-2 reveal"><figure class="clip"><video src="media/noc-intro.mp4" poster="img/noc-intro.webp" muted loop playsinline preload="none" aria-label="A hanging light bulb lights up to read Bright Light Studios, then Blackened Production Company, then grey panels lower on cables and stack into the menu."></video><figcaption><b>Intro</b> The full intro, sped up.</figcaption></figure>
+<figure class="clip"><video src="media/noc-lower.mp4" poster="img/noc-lower.webp" muted loop playsinline preload="none" aria-label="Grey menu panels lower on cables and stack into the menu."></video><figcaption><b>Panels lower</b> The menu hangs on cables.</figcaption></figure>
 <figure class="clip"><video src="media/noc-menu.mp4" poster="img/noc-menu.webp" muted loop playsinline preload="none" aria-label="The hanging menu: Play, Settings, Credits and Exit. Settings opens out of the Play bar, and Exit asks to confirm."></video><figcaption><b>Menu</b> Settings opens out of the Play bar. Exit asks first.</figcaption></figure></div>
             </section>
             <section class="chapter" id="no-refs" data-stage="x" aria-labelledby="no-refs-h">
@@ -3374,7 +3419,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           <p class="lede">I made this shader for a horror setting. It pulls random objects and textures into one painted style. As long as a texture is interesting, the result reads as one look.</p>
           <dl class="glance">
             <div><dt>Role</dt>
-<dd>Solo · Personal</dd></div>
+<dd>Solo · VFX work</dd></div>
             <div><dt>Engine</dt>
 <dd>Unreal Engine 5</dd></div>
             <div><dt>Led to</dt>
@@ -3761,7 +3806,7 @@ new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['data-pr
 </script>
 <script>(()=>{const t=document.getElementById('tabs');if(!t)return;const set=()=>{if(!document.documentElement.classList.contains('case-open'))document.documentElement.style.setProperty('--tabs-h',t.offsetHeight+'px')};set();addEventListener('resize',set);if(window.ResizeObserver)new ResizeObserver(set).observe(t)})();</script>
 <script>(()=>{const go=()=>document.querySelectorAll('.deck .file').forEach(f=>{const t=f.querySelector('.file-title'),h=f.querySelector('.file-tab');if(!t||!h)return;const c=getComputedStyle(t);['fontFamily','fontStyle','fontStretch'].forEach(k=>h.style[k]=c[k]);h.style.letterSpacing=c.letterSpacing});document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go();})();</script>
-<script>(()=>{const fit=()=>document.querySelectorAll('.deck .file-tab .ft-t').forEach(t=>{const box=t.parentElement;const avail=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)*2;if(avail<=0)return;t.style.fontSize='40px';const w=t.scrollWidth;let fs=40*avail*0.94/w;fs=Math.max(14,Math.min(fs,46));t.style.fontSize=fs+'px'});const run=()=>requestAnimationFrame(fit);(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(run);addEventListener('resize',run);if(window.ResizeObserver){const d=document.querySelector('.deck');d&&new ResizeObserver(run).observe(d)}})();</script>
+<script>(()=>{const fit=()=>document.querySelectorAll('.deck .file:not([data-p="ipes"]) .file-tab .ft-t').forEach(t=>{const box=t.parentElement;const avail=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)*2;if(avail<=0)return;t.style.fontSize='40px';const w=t.scrollWidth;let fs=40*avail*0.94/w;fs=Math.max(14,Math.min(fs,46));t.style.fontSize=fs+'px'});const run=()=>requestAnimationFrame(fit);(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(run);addEventListener('resize',run);if(window.ResizeObserver){const d=document.querySelector('.deck');d&&new ResizeObserver(run).observe(d)}})();</script>
 <script>(()=>{const root=document.documentElement;let t=0;const upd=()=>{t=0;root.style.setProperty('--scrollY',scrollY+'px')};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd)},{passive:true});upd();
 const c=document.getElementById('rainfx');if(!c)return;const x=c.getContext('2d');const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,D,P=[],raf=0,vis=false,last=performance.now();
 function place(){const b=document.body;c.style.top=(b.scrollHeight-innerHeight)+'px';D=Math.min(devicePixelRatio||1,1.5);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
