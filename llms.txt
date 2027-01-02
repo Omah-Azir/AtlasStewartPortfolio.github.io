@@ -1,6 +1,6 @@
 # Atlas Stewart
 
-> Game UI + UX designer studying at DigiPen Institute of Technology. Game design instructor for DigiPen Open World. His jam team's game UnDuster (https://store.steampowered.com/app/2753920/UnDuster/) won the Least Dusty Platformer award at the Bigmode 2023 Game Jam and was released on Steam. Creative Director and UI + UX designer on Nitro Guzzler, a 31-person student racing game shipping on Steam in December 2026. Experienced in both Unreal Engine and Unity, with deep Unreal Blueprint experience. Based in Redmond, WA, open to relocate and open to UI + UX internships.
+> Game UI + UX designer studying at DigiPen Institute of Technology. Game design instructor for DigiPen Open World. His jam team's game UnDuster (https://store.steampowered.com/app/2753920/UnDuster/) won the Least Dusty Platformer award at the Bigmode 2023 Game Jam and was released on Steam. Creative Director and UI + UX designer on Nitro Guzzler, a 31-person student racing game that is finished, with its Steam release on hold. Experienced in both Unreal Engine and Unity, with deep Unreal Blueprint experience. Based in Redmond, WA, open to relocate and open to UI + UX internships.
 
 All case studies are on one page. Each project opens at its own anchor and lists team size, Atlas's contributions, annotated design images and a short reflection on what went well, what was tricky and how he worked through it.
 
@@ -21,7 +21,7 @@ All case studies are on one page. Each project opens at its own anchor and lists
 - NOC-6000 (in progress, Unreal Engine 5): a robot's HUD built as a hologram split into modules out in the 3D world. Intro and main menu, mood boards, module-by-module HUD sketches, and a map pop-up that trades your view for the big picture.
 - Kebag (Brackeys Game Jam 2025.2): game design and tilemap art on a team spread across the Middle East, Europe and America. https://latifholic.itch.io/kebag
 - All game jams: https://xerxeshex.itch.io/
-- Cohesive Shader + NOC-6000 (personal, Unreal Engine 5): a shader I made for a horror setting that pulls mismatched objects and textures into one painted style. It reacts to light, gives flat textures depth, and pairs with a matching UI theme to give small teams a cohesive look on a small budget. NOC-6000's shader, which works with its diegetic 3D UI, is built on it.
+- Cohesive Shader (personal, Unreal Engine 5): a shader I made for a horror setting that pulls mismatched objects and textures into one painted style. It reacts to light, gives flat textures depth, and pairs with a matching UI theme to give small teams a cohesive look on a small budget. NOC-6000's shader, which works with its diegetic 3D UI, is built on it.
 
 ## About
 

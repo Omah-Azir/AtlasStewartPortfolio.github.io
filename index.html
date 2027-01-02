@@ -485,7 +485,7 @@ figcaption{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.02em;li
 .projects .inner,#resume .inner{position:relative;isolation:isolate;padding-top:clamp(3.5rem,11vw,9rem)}
 @media (min-width:1320px){section.projects{width:min(1800px,94vw);margin-inline:calc((100% - min(1800px,94vw))/2)}.projects .inner{max-width:none}}
 @media (min-width:1280px){.deck{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-@media (min-width:1600px){.deck{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media (min-width:1760px){.deck{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 .pts{margin:0;padding-left:1.1rem;display:grid;gap:.45rem}
 .pts li::marker{color:var(--accent)}
 p strong,li strong{font-weight:700;color:var(--ink)}
@@ -1340,7 +1340,7 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
 .deck .file-body{container-type:inline-size}
 .deck .file-more dl{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;gap:.3rem .45rem!important;align-items:baseline}
 .deck .file-more dt{margin:0!important;white-space:nowrap;font-size:max(10.5px,min(.62rem,3.6cqi))!important;letter-spacing:.08em!important}
-.deck .file-more dd{margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(.82rem,5.1cqi)!important}
+.deck .file-more dd{margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:max(12px,min(.82rem,5cqi))!important}
 /* IPES: CCTV red and green over static */
 :root{--ip-bg:#0D0B0B;--ip-panel:#171212;--ip-tab:#2B1917;--ip-ink:#F2EAE7;--ip-ink2:#C8B8B3;--ip-rule:#3B2624;--ip-accent:#FF4A3D}
 :root[data-project="ipes"]{--desk:#070606;--sheet:var(--ip-bg);--tab:var(--ip-tab);--panel:var(--ip-panel);--ink:var(--ip-ink);--ink-2:var(--ip-ink2);--rule:var(--ip-rule);--accent:var(--ip-accent);--accent-ink:#0D0B0B}
@@ -1414,6 +1414,30 @@ html.case-open body{padding-top:var(--tabs-h,76px)}
 figcaption b,p strong,li strong{font-weight:500!important}
 .ia-flow{overflow-x:clip}
 @media (min-width:1100px){.case-bar .close{padding:.55rem 1rem!important;font-size:.9rem!important}}
+/* the reasoning box and process links sit in a drawer on the left, open on hover */
+@media (min-width:1100px){
+#views .case .why-wrap{position:fixed;left:0;top:calc(var(--tabs-h,76px) + 96px);z-index:70;display:block!important;width:min(460px,86vw);max-height:calc(100vh - var(--tabs-h,76px) - 130px);overflow:auto;margin:0!important;padding:1rem 3.4rem 1rem 1.1rem;box-sizing:border-box;background:var(--sheet,#111);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-left:0;border-radius:0 14px 14px 0;box-shadow:0 16px 40px -18px rgba(0,0,0,.6),0 0 24px -10px color-mix(in srgb,var(--accent) 60%,transparent);transform:translateX(calc(-100% + 40px));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#views .case .why-wrap:hover,#views .case .why-wrap:focus-within{transform:none}
+#views .case .why-wrap::after{content:"At a glance";position:absolute;right:0;top:0;bottom:0;width:40px;display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink,#000);background:var(--accent);pointer-events:none}
+#views .case .why-wrap .why,#views .case .why-wrap .proc{display:grid!important;grid-template-columns:1fr!important;gap:.6rem}
+#views .case .why-wrap .proc{margin-top:.8rem!important}
+#views .case .why-wrap .why>div{display:block!important;padding:.55rem .8rem!important}
+#views .case .why-wrap .why dt{margin-bottom:.2rem}
+#views .case .why-wrap .why dd{margin:0;font-size:.92rem;line-height:1.45}
+#views .case .why-wrap .proc a{padding:.5rem .7rem!important}
+}
+/* the role / team / tools block sits in an inset well on each card */
+.deck .file-more dl{margin:.2rem -.35rem .7rem!important;padding:.55rem .55rem;gap:.3rem .4rem!important;border-radius:10px;background:color-mix(in srgb,var(--rim2,#000) 22%,rgba(0,0,0,.35));box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 -1px 0 color-mix(in srgb,var(--rim,#fff) 35%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--rim,#fff) 18%,transparent)}
+.deck .file[data-p="nitro-guzzler"] .file-more dl,.deck .file[data-p="minecraft-project"] .file-more dl{background:color-mix(in srgb,var(--rim2,#000) 16%,rgba(255,255,255,.55));box-shadow:inset 0 2px 6px rgba(0,0,0,.22),inset 0 -1px 0 color-mix(in srgb,var(--rim,#fff) 50%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--rim,#000) 30%,transparent)}
+.deck .file-more dt{color:color-mix(in srgb,var(--rim,currentColor) 70%,var(--f-ink,#fff))!important}
+/* footage behind the words */
+.has-bgvid{position:relative;overflow:hidden;isolation:isolate}
+.has-bgvid .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.22;filter:saturate(.8)}
+.side-vid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}
+.side-vid .side-vid-clip{order:2;position:sticky;top:5.5rem;margin:0}
+.side-vid .side-vid-clip video{width:100%;height:auto;display:block;border-radius:8px}
+@media (max-width:860px){.side-vid{grid-template-columns:1fr}.side-vid .side-vid-clip{order:0;position:static}}
+@media (prefers-reduced-motion:reduce){.has-bgvid .bgvid{display:none}}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1560,7 +1584,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
               <span class="file-more"><dl><dt>Role</dt>
 <dd>UX Sound Design + Composer</dd>
 <dt>Team</dt>
-<dd>5 · Developed Vacuum Solutions</dd>
+<dd>5 designers</dd>
 <dt>Engine</dt>
 <dd>Unity</dd></dl>
 <span class="open">Open file</span></span>
@@ -1570,7 +1594,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
         <a role="listitem" class="file" data-p="ipes" href="#ipes" aria-label="IPES, Intergalactic Prison Enforcement Simulator. Run a space prison through its cameras. Open case study.">
           <span class="file-tab" aria-hidden="true">05 · Game jam</span>
           <span class="file-face">
-            <span class="file-media" aria-hidden="true"><img src="img/ipes-credits.webp" alt="" width="1600" height="897" loading="lazy"></span>
+            <span class="file-media" aria-hidden="true"><img src="img/ipes-moods.webp" alt="" width="1600" height="921" loading="lazy"></span>
             <span class="file-body">
               <span class="chip">Surveillance UI</span>
               <span class="file-title">IPES</span>
@@ -1588,7 +1612,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
         <a role="listitem" class="file" data-p="noc-6000" href="#noc-6000" aria-label="NOC-6000. A robot's HUD as a hologram out in the world. Open case study.">
           <span class="file-tab" aria-hidden="true">06 · Diegetic HUD</span>
           <span class="file-face">
-            <span class="file-media" aria-hidden="true"><img src="img/noc-hud.webp" alt="" width="1920" height="1080" loading="lazy"><video class="hover-vid" src="media/noc-intro.mp4" muted loop playsinline preload="none" poster="img/noc-intro.webp"></video></span>
+            <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/noc-intro.mp4" muted loop playsinline preload="none" poster="img/noc-intro.webp"></video></span>
             <span class="file-body">
               <span class="chip">In progress</span>
               <span class="file-title">NOC-6000</span>
@@ -1639,13 +1663,13 @@ figcaption b,p strong,li strong{font-weight:500!important}
             </span>
           </span>
         </a>
-        <a role="listitem" class="file" data-p="shader" href="#shader" aria-label="Cohesive Shader and NOC-6000. A shader that pulls mismatched objects into one painted style. Open case study.">
+        <a role="listitem" class="file" data-p="shader" href="#shader" aria-label="Cohesive Shader. A shader that pulls mismatched objects into one painted style. Open case study.">
           <span class="file-tab" aria-hidden="true">09 · Shader</span>
           <span class="file-face">
-            <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/sh-look.mp4" muted loop playsinline preload="none" poster="img/sh-look.webp"></video></span>
+            <span class="file-media" aria-hidden="true"><img src="img/sh-closeup.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sh-look.mp4" muted loop playsinline preload="none" poster="img/sh-look.webp"></video></span>
             <span class="file-body">
               <span class="chip">Cohesive style</span>
-              <span class="file-title">Cohesive Shader + NOC-6000</span>
+              <span class="file-title">Cohesive Shader</span>
               <span class="file-line">One shader that pulls mismatched objects into one painted look.</span>
               <span class="file-more"><dl><dt>Role</dt>
 <dd>Solo · Personal</dd>
@@ -1660,7 +1684,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
         <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
           <span class="file-tab" aria-hidden="true">10 · Color system</span>
           <span class="file-face">
-            <span class="file-media"><img src="img/pf-palette.webp" alt="" width="1200" height="900" loading="lazy" style="object-position:center"></span>
+            <span class="file-media"><img src="img/cs-3d-concept.webp" alt="" width="1600" height="781" loading="lazy" style="object-position:center"></span>
             <span class="file-body">
               <span class="chip">Accessible color</span>
               <span class="file-title">Brand color system</span>
@@ -2006,8 +2030,8 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
 <dd>Unreal Engine 5.5</dd></div>
           </dl>
           <ul class="hype" aria-label="Quick stats">
-            <li class="hype-steam"><b>Steam</b>
-<span>December 2026</span></li>
+            <li class="hype-steam"><b>Finished</b>
+<span>Steam release on hold</span></li>
             <li><b>All</b>
 <span>UI art drawn by me, in vector</span></li>
           </ul>
@@ -2298,7 +2322,7 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
             <section class="chapter" id="en-short" data-stage="overview" aria-labelledby="en-short-h">
               <p class="stage" aria-hidden="true"><i></i>Overview</p>
               <h2 id="en-short-h">Sneak Peek</h2>
-              <div class="tldr reveal">
+              <div class="tldr reveal has-bgvid"><video class="bgvid" src="media/en-idle.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
                 <div class="tl"><span class="tl-k">What I built</span>
 <p>Two attack modes, a bow and a murder of crows, with three levels each. Plus three levels of getting hit. Solo in Unreal Engine 5, from VFX and UI to animation, audio and code.</p>
 <a href="#en-feel">See the levels ↓</a></div>
@@ -2541,6 +2565,8 @@ Nothing</li></ul></div></div>
               <p class="stage" aria-hidden="true"><i></i>Plan</p>
               <h2 id="en-flow-h">HUD feedback in four beats</h2>
               <p>I planned each HUD element as four beats. Something grabs your attention, something signals the change, the change happens, and it settles.</p>
+              <div class="clips clips-2 reveal"><figure class="clip"><video src="media/en-bow-draw.mp4" poster="img/en-bow-draw.webp" muted loop playsinline preload="none" aria-label="Drawing the bow and looking around the snowy forest, the feather crosshair in the middle and arrowheads bottom left."></video><figcaption><b>Arrows and cooldown</b> The flint heads bottom left, the plumes on the crosshair.</figcaption></figure>
+<figure class="clip"><video src="media/en-kill.mp4" poster="img/en-kill.webp" muted loop playsinline preload="none" aria-label="An enemy is hit and fills with a glowing white overlay."></video><figcaption><b>Enemy health</b> Drawn on the body as they get hit.</figcaption></figure></div>
               <div class="fl-grid reveal"><div class="fl"><h3>Health</h3>
 <p class="fl-sub">Soul fluid in a container, top left</p>
 <ol class="fl-steps"><li><span class="fl-k">Attract</span>
@@ -3168,6 +3194,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <section class="chapter" id="sf-layers" data-stage="build" aria-labelledby="sf-layers-h">
               <p class="stage" aria-hidden="true"><i></i>Build</p>
               <h2 id="sf-layers-h">Feedback layers</h2>
+              <div class="side-vid"><figure class="clip side-vid-clip"><video src="media/sf-fight.mp4" poster="img/sf-fight.webp" muted loop playsinline preload="none" aria-label="Close hits with camera kicks, screen blood and the room breaking apart."></video><figcaption><b>All the layers at once</b> Post-process, screen blood, camera kicks and a room that breaks.</figcaption></figure>
               <ul class="pts">
                 <li>The look is a grimy green post-process with pixelation and dithering, like a PS1 game crossed with Saw. I kept the blood black so it stays censored and stylized.</li>
                 <li>Blood splatter on the screen jumps to full on each hit, then settles to half so you can still see. Wiping your eyes clears it. That wipe is its own beat, like in Stalker.</li>
@@ -3176,6 +3203,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
                 <li>About 124 sound files with <em>no audio holes</em>. Hits are layered from an impact, a deep thump and a stinger. Heartbeat and breathing rise with tension, a ring follows the big hits, and every big beat gets a stinger.</li>
                 <li>The only UI is the HIM vs YOU bar and a prompt to wipe your eyes. I made the bar smaller and lower because it was overpowering the scene.</li>
               </ul>
+              </div>
             </section>
             <section class="chapter" id="sf-tests" data-stage="test" aria-labelledby="sf-tests-h">
               <p class="stage" aria-hidden="true"><i></i>Testing</p>
@@ -3211,9 +3239,8 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
       <div class="inner">
         <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
         <header class="case-hero morph-target">
-          <p class="eyebrow">Personal · Cohesive shader work</p>
-          <h1 id="sh-title" tabindex="-1">Cohesive Shader
-<span class="sh-sub">+ NOC-6000</span></h1>
+          <p class="eyebrow">Personal · Shader work</p>
+          <h1 id="sh-title" tabindex="-1">Cohesive Shader</h1>
           <p class="lede">I made this shader for a horror setting. It pulls random objects and textures into one painted style. As long as a texture is interesting, the result reads as one look.</p>
           <dl class="glance">
             <div><dt>Role</dt>
@@ -3285,7 +3312,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
 {"@context":"https://schema.org","@graph":[
  {"@type":"Person","@id":"#atlas","name":"Atlas Stewart","jobTitle":"UI + UX Designer (Games)","homeLocation":{"@type":"Place","name":"Redmond, Washington"},"description":"Open to relocate. Open to UI + UX internships.","email":"mailto:atlasgamedeveloper@gmail.com","telephone":"+1-425-260-8472","sameAs":["https://www.linkedin.com/in/atlas-stewart-3a333a33a","https://linktr.ee/atlasgamedeveloper"],"affiliation":{"@type":"CollegeOrUniversity","name":"DigiPen Institute of Technology"},
   "award":"Least Dusty Platformer award, Bigmode 2023 Game Jam, for UnDuster (released on Steam)","knowsAbout":["Game UI design","UX design","HUD design","Diegetic UI","Style guides","Unreal Engine Blueprints","Figma","Unity","Maya","Krita"]},
- {"@type":"CreativeWork","name":"Nitro Guzzler","creator":{"@id":"#atlas"},"description":"Redline-inspired racing experience set in a post-apocalypse (Death Valley, 2012) and broadcast on intergalactic TV, built in Unreal Engine 5.5 by a 31-person student team, the Grease Monkeys. Atlas Stewart is Creative Director and UI + UX designer and designed a diegetic main menu: an attract-loop camera director, settings etched onto the car, and compass-style spray-painted menu arrows. Releasing on Steam in December 2026."},
+ {"@type":"CreativeWork","name":"Nitro Guzzler","creator":{"@id":"#atlas"},"description":"Redline-inspired racing experience set in a post-apocalypse (Death Valley, 2012) and broadcast on intergalactic TV, built in Unreal Engine 5.5 by a 31-person student team, the Grease Monkeys. Atlas Stewart is Creative Director and UI + UX designer and designed a diegetic main menu: an attract-loop camera director, settings etched onto the car, and compass-style spray-painted menu arrows. The game is finished; its Steam release is on hold."},
  {"@type":"CreativeWork","name":"Chain of Jewels","creator":{"@id":"#atlas"},"description":"Team project (team of 5): a style guide built from a moodboard, then a complete game UI in Figma (main menu, jewel shop, skill forge, battle)."},
  {"@type":"CreativeWork","name":"Enhshahtén:ti","creator":{"@id":"#atlas"},"description":"Solo first-person combat feel and HUD project in Unreal Engine 5. Three levels each of a bow attack (a'én:na) and a crow special attack (iotiwísto), plus three levels of player damage feedback, each with distinct VFX, audio, animation and HUD feedback. Feather crosshair whose three plume sections show each ability level's cooldown. Qualitative audience testing on the pitch and early builds, followed by playtests. Built in Unreal Engine 5. Includes style, weapon and power mood boards, health UI tests over a greybox, and an Animus-inspired UI palette tested against environment colors."},
  {"@type":"CreativeWork","name":"MC UI Redesign","creator":{"@id":"#atlas"},"description":"A Minecraft inventory redesign made as a UX class final. Atlas Stewart was the sole UI + UX designer. It was one of three projects, out of about 45, chosen to be shown at Mojang during their UI and HUD redesigns."}
