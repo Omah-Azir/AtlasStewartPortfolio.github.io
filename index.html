@@ -1255,7 +1255,7 @@ html{font-size:clamp(106%,0.9rem + 0.55vw,140%)}
 :root[data-project="shower-fight"]{--desk:#010502;--sheet:var(--sf-bg);--tab:var(--sf-tab);--panel:var(--sf-panel);--ink:var(--sf-ink);--ink-2:var(--sf-ink2);--rule:var(--sf-rule);--accent:var(--sf-accent);--accent-ink:#030B05;--font-display:var(--font-mono);--display-stretch:100%;--display-weight:600;color-scheme:dark}
 .file[data-p="shower-fight"]{--f-bg:var(--sf-panel);--f-ink:var(--sf-ink);--f-ink2:var(--sf-ink2);--f-acc:var(--sf-accent);--fx-font:var(--font-mono);--fx-stretch:100%;--fx-weight:600}
 #case-shower-fight{--n1:#7CFF6B;--n2:#C6FFBE;--n3:#3FAF4A;--n4:#FFD27A;--nb:#0A1A0D;--nt:16%;position:relative}
-#case-shower-fight h1,#case-shower-fight h2{color:#9CFF8E;text-shadow:0 0 10px rgba(124,255,107,.45),0 0 26px rgba(124,255,107,.18);text-transform:uppercase;letter-spacing:.04em}
+#case-shower-fight h1,#case-shower-fight h2{text-transform:none!important;color:#9CFF8E;text-shadow:0 0 10px rgba(124,255,107,.45),0 0 26px rgba(124,255,107,.18);text-transform:uppercase;letter-spacing:.04em}
 #case-shower-fight .case-hero{position:relative;padding:clamp(1.2rem,3vw,2.2rem);border-radius:50% / 14%;background:radial-gradient(ellipse at 50% 45%,rgba(124,255,107,.16),rgba(3,11,5,.0) 62%),#030B05;border:1px solid #1F4A26}
 #case-shower-fight .case-hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 #case-shower-fight .clip video{border-radius:10px;box-shadow:0 0 0 1px #1F4A26,0 0 24px rgba(124,255,107,.12)}
@@ -1880,7 +1880,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
     <a class="tab tab-name" href="#about">Atlas Stewart <small>UI + UX Design</small></a>
     <div class="status bar-status">
       <p class="now reloc"><span class="pin-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
-<span>Redmond, WA · <b>Open to relocate</b></span></p>
+<span>Redmond, WA · <b>Open to relocation</b></span></p>
     </div>
     <nav class="nav" aria-label="Primary">
       <a class="tab" href="#about" data-sec="about">About</a>
@@ -1897,7 +1897,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
     <div class="inner">
       <div class="status">
         <p class="now reloc"><span class="pin-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
-<span>Redmond, WA · <b>Open to relocate</b></span></p>
+<span>Redmond, WA · <b>Open to relocation</b></span></p>
       </div>
       <div class="intro-grid">
         <div class="intro-copy">
@@ -1908,12 +1908,11 @@ figcaption b,p strong,li strong{font-weight:500!important}
             <a class="btn ghost" href="#contact">Contact<span class="type-caret" aria-hidden="true"></span></a>
           </div>
           <div class="hire">
-            <p class="hire-h">Why hire me:<span> Open to internships</span></p>
+            <p class="hire-h">Why hire me</p>
             <ul class="hire-list">
               <li>My <a href="#minecraft-project">Minecraft inventory redesign</a> was one of three, out of about 45, chosen to be shown at <em>Mojang</em>.</li>
-              <li>I made <a href="#nitro-guzzler">Nitro Guzzler</a>'s <em>Main Menu</em> on a 31-person team: the IA, the UI and the art.</li>
-              <li>I build what I design, in any engine, and I pick up new tools fast.</li>
-              <li>I've shipped a game on Steam, <a href="#unduster">UnDuster</a>.</li>
+              <li>I pitched <a href="#nitro-guzzler">Nitro Guzzler</a> and built its team. On that 31-person team I made the <em>Main Menu</em>, from the IA to the UI and the art.</li>
+              <li>I shipped <a href="#unduster">UnDuster</a> on Steam as its sound designer and composer.</li>
             </ul>
           </div>
         </div>
@@ -1925,24 +1924,6 @@ figcaption b,p strong,li strong{font-weight:500!important}
     <div class="inner">
       <h2 id="projects-title" class="sr-only">Projects</h2>
       <div class="deck" role="list">
-        <a role="listitem" class="file" data-p="enshahtenti" href="#enshahtenti" aria-label="Enhshahtén:ti. A solo first-person combat feel and HUD project with three levels of two attack modes. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Enhshahtén<span class="colon">:</span>ti</span></span>
-          <span class="file-face">
-            <span class="file-media"><img src="img/en-idle.webp" alt="" width="960" height="540" loading="lazy"><video class="hover-vid" src="media/en-hover.mp4" muted loop playsinline preload="none" poster="img/en-idle.webp"></video></span>
-            <span class="file-body">
-              <span class="chip">2 weapons × 3 levels of attack</span>
-              <span class="file-title">Enhshahtén:ti</span>
-              <span class="file-line">Combat feel and HUD. A bow and a murder of crows, three levels each.</span>
-              <span class="file-more"><dl><dt>Role</dt>
-<dd>Solo · UX + Game Feel</dd>
-<dt>Team</dt>
-<dd>Solo</dd>
-<dt>Engine</dt>
-<dd>Unreal Engine 5</dd></dl>
-<span class="open">Open file</span></span>
-            </span>
-          </span>
-        </a>
         <a role="listitem" class="file" data-p="nitro-guzzler" href="#nitro-guzzler" aria-label="Nitro Guzzler. I'm Creative Director and UI + UX designer on this 31-person racing experience. Open case study.">
           <span class="file-tab" aria-hidden="true"><span class="ft-t">Nitro Guzzler</span></span>
           <span class="file-face">
@@ -1957,9 +1938,27 @@ figcaption b,p strong,li strong{font-weight:500!important}
 <dt>Team</dt>
 <dd>31 · the Grease Monkeys</dd>
 <dt>Tools</dt>
-<dd>UE 5.5, Blueprints, UMG</dd></dl>
+<dd>Unreal Engine 5.5, Blueprints, UMG</dd></dl>
                 <span class="open">Open file</span>
               </span>
+            </span>
+          </span>
+        </a>
+        <a role="listitem" class="file" data-p="enshahtenti" href="#enshahtenti" aria-label="Enhshahtén:ti. A solo first-person combat feel and HUD project with three levels of two attack modes. Open case study.">
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Enhshahtén<span class="colon">:</span>ti</span></span>
+          <span class="file-face">
+            <span class="file-media"><img src="img/en-idle.webp" alt="" width="960" height="540" loading="lazy"><video class="hover-vid" src="media/en-hover.mp4" muted loop playsinline preload="none" poster="img/en-idle.webp"></video></span>
+            <span class="file-body">
+              <span class="chip">2 attack modes × 3 levels</span>
+              <span class="file-title">Enhshahtén:ti</span>
+              <span class="file-line">Combat feel and HUD for an ancestor's fight against French invaders on Mohawk land. A bow and a murder of crows.</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>Solo · UX + Game Feel</dd>
+<dt>Team</dt>
+<dd>Solo</dd>
+<dt>Engine</dt>
+<dd>Unreal Engine 5</dd></dl>
+<span class="open">Open file</span></span>
             </span>
           </span>
         </a>
@@ -1968,7 +1967,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           <span class="file-face">
             <span class="file-media"><img src="img/mc-ingame.webp" alt="" width="1600" height="900" loading="lazy" style="object-position:center"></span>
             <span class="file-body">
-              <span class="chip">Mojang winning submission</span>
+              <span class="chip">Shown at Mojang</span>
               <span class="file-title">Minecraft UI Redesign</span>
               <span class="file-line">An inventory redesign, one of three chosen out of about 45.</span>
               <span class="file-more"><dl><dt>Role</dt>
@@ -2006,11 +2005,11 @@ figcaption b,p strong,li strong{font-weight:500!important}
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/ipes-final.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/ipes-hover.mp4" muted loop playsinline preload="none" poster="img/ipes-hover.webp"></video></span>
             <span class="file-body">
-              <span class="chip">Idea board → greybox → style guide</span>
+              <span class="chip">Idea board → greybox → final UI</span>
               <span class="file-title">I.P.E.S.</span>
               <span class="file-line">Run a space prison through its cameras, as its onboard AI.</span>
               <span class="file-more"><dl><dt>Role</dt>
-<dd>Game design, in-game UI</dd>
+<dd>In-game UI, game design, programming, audio</dd>
 <dt>Team</dt>
 <dd>5 · game jam</dd>
 <dt>Engine</dt>
@@ -2019,7 +2018,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
             </span>
           </span>
         </a>
-        <a role="listitem" class="file" data-p="unduster" href="#unduster" aria-label="UnDuster. A vacuum platformer on Steam built for flow, where I did UX sound design and composed the music. Open case study.">
+        <a role="listitem" class="file" data-p="unduster" href="#unduster" aria-label="UnDuster. A vacuum platformer on Steam built for flow, where I did the sound design and composed the music. Open case study.">
           <span class="file-tab" aria-hidden="true"><span class="ft-t">UnDuster</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/ud-dungeon.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/ud-dungeon.mp4" muted loop playsinline preload="none" poster="img/ud-dungeon.webp"></video></span>
@@ -2028,9 +2027,9 @@ figcaption b,p strong,li strong{font-weight:500!important}
               <span class="file-title">UnDuster</span>
               <span class="file-line">A vacuum platformer built for flow.</span>
               <span class="file-more"><dl><dt>Role</dt>
-<dd>UX Sound Design + Composer</dd>
+<dd>Sound Design + Composer</dd>
 <dt>Team</dt>
-<dd>5 designers</dd>
+<dd>5 · Developed Vacuum Solutions</dd>
 <dt>Engine</dt>
 <dd>Unity</dd></dl>
 <span class="open">Open file</span></span>
@@ -2050,7 +2049,25 @@ figcaption b,p strong,li strong{font-weight:500!important}
 <dt>Team</dt>
 <dd>Brackeys Game Jam 2025.2</dd>
 <dt>Tools</dt>
-<dd>Figma, engine</dd></dl>
+<dd>Figma</dd></dl>
+<span class="open">Open file</span></span>
+            </span>
+          </span>
+        </a>
+        <a role="listitem" class="file" data-p="shower-fight" href="#shower-fight" aria-label="Shower Fight. A brutal close-quarters fight in a cramped bathroom, built on one button. Open case study.">
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Shower Fight</span></span>
+          <span class="file-face">
+            <span class="file-media" aria-hidden="true"><img src="img/sf-fight.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sf-fight.mp4" muted loop playsinline preload="none" poster="img/sf-fight.webp"></video></span>
+            <span class="file-body">
+              <span class="chip">Three acts, one button</span>
+              <span class="file-title">Shower Fight</span>
+              <span class="file-line">A brutal close-quarters fight in a cramped bathroom.</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>Director · UX + Game Feel</dd>
+<dt>Engine</dt>
+<dd>Unreal Engine 5</dd>
+<dt>Shown</dt>
+<dd>A slow run and a fast run</dd></dl>
 <span class="open">Open file</span></span>
             </span>
           </span>
@@ -2067,24 +2084,6 @@ figcaption b,p strong,li strong{font-weight:500!important}
 <dd>HUD design + build</dd>
 <dt>Engine</dt>
 <dd>Unreal Engine 5</dd></dl>
-<span class="open">Open file</span></span>
-            </span>
-          </span>
-        </a>
-        <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Color System</span></span>
-          <span class="file-face">
-            <span class="file-media"><img src="img/cs-3d-concept.webp" alt="" width="1600" height="781" loading="lazy" style="object-position:center"><img class="cs-hover-img" src="img/cs-uses.webp" alt="" width="856" height="1227" loading="lazy"></span>
-            <span class="file-body">
-              <span class="chip">Accessibility</span>
-              <span class="file-title">Brand color system</span>
-              <span class="file-line">Five colors, one job each, tested for color blindness.</span>
-              <span class="file-more"><dl><dt>Role</dt>
-<dd>Solo UI + UX designer</dd>
-<dt>Focus</dt>
-<dd>Contrast</dd>
-<dt>Built</dt>
-<dd>Palette, tests, style guide</dd></dl>
 <span class="open">Open file</span></span>
             </span>
           </span>
@@ -2107,30 +2106,26 @@ figcaption b,p strong,li strong{font-weight:500!important}
             </span>
           </span>
         </a>
-        <a role="listitem" class="file" data-p="shower-fight" href="#shower-fight" aria-label="Shower Fight. A brutal close-quarters fight in a cramped bathroom, built on one button. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Shower Fight</span></span>
+        <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Color System</span></span>
           <span class="file-face">
-            <span class="file-media" aria-hidden="true"><img src="img/sf-fight.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sf-fight.mp4" muted loop playsinline preload="none" poster="img/sf-fight.webp"></video></span>
+            <span class="file-media"><img src="img/cs-3d-concept.webp" alt="" width="1600" height="781" loading="lazy" style="object-position:center"><img class="cs-hover-img" src="img/cs-uses.webp" alt="" width="856" height="1227" loading="lazy"></span>
             <span class="file-body">
-              <span class="chip">Three acts, one button</span>
-              <span class="file-title">Shower Fight</span>
-              <span class="file-line">A brutal close-quarters fight in a cramped bathroom.</span>
+              <span class="chip">Accessibility</span>
+              <span class="file-title">Brand color system</span>
+              <span class="file-line">Five colors, one job each, tested for color blindness.</span>
               <span class="file-more"><dl><dt>Role</dt>
-<dd>Solo · UX + Game Feel</dd>
-<dt>Engine</dt>
-<dd>Unreal Engine 5</dd>
-<dt>Shown</dt>
-<dd>A slow run and a fast run</dd></dl>
+<dd>Solo UI + UX designer</dd>
+<dt>Focus</dt>
+<dd>Contrast, color blindness</dd>
+<dt>Built</dt>
+<dd>Palette, tests, style guide</dd></dl>
 <span class="open">Open file</span></span>
             </span>
           </span>
         </a>
       </div>
-    <div class="more-work">
-        <h3 class="more-h">More UI + UX work</h3>
-        <ul class="more-list">
-        </ul>
-      </div>
+    
     </div>
   </section>
 
@@ -2238,7 +2233,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
 <div><dt>Evidence</dt>
 <dd><a href="#coj-frame">Greybox against art pass</a> · <a href="#coj-screens">Shop, forge and battle with drawovers</a></dd></div>
 <div><dt>Outcome</dt>
-<dd>Players never relearn where things are, and five people's screens read as one UI.</dd></div></dl>
+<dd>Five people's screens read as one UI.</dd></div></dl>
 <nav class="proc" aria-label="Process"><a href="#coj-frame"><b>Wireframes</b>
 <span>Greybox frame for every screen</span></a>
 <a href="#coj-screens"><b>UI screens</b>
@@ -2303,7 +2298,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
             <section class="chapter" id="coj-frame" data-stage="plan" aria-labelledby="coj-frame-h">
               <p class="stage" aria-hidden="true"><i></i>Plan</p>
               <h2 id="coj-frame-h">One frame for every screen</h2>
-              <p>Before any art, I locked one frame for every screen. Player info sits in the top corners. Navigation sits in the bottom corners. The middle is for whatever that screen is about. So players never have to relearn where things are.</p>
+              <p>Before any art, I locked one frame for every screen. Player info sits in the top corners. Navigation sits in the bottom corners. The middle is for whatever that screen is about. That way players never have to relearn where things are.</p>
               <div class="reveal" style="display:grid;gap:.5rem">
                 <div class="compare" id="compare">
                   <img src="img/coj-main-menu.webp" width="1600" height="736" loading="lazy" alt="Main menu art pass inside the shared frame.">
@@ -2402,13 +2397,13 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
               <h2 id="coj-story-h">My story</h2>
               <ol class="story reveal">
                 <li class="story-card"><b>What went well</b>
-<p>It came together, and we got a great grade on it. It was all in Figma, and I learned a ton.</p></li>
+<p>It came together, and I learned a ton in Figma.</p></li>
                 <li class="story-card"><b>What was tricky</b>
 <p>It was a small class in a hybrid setup, and we picked teams from whoever was there.</p></li>
                 <li class="story-card"><b>How I worked through it</b>
 <p>I put my head down and got to the work, down to small details like layout and kerning. Those details are what make separate screens feel like one game.</p></li>
                 <li class="story-card"><b>What I'll carry forward</b>
-<p>It was my first real look at team dynamics. I also learned when to stop waiting on people and just do it.</p></li>
+<p>It was my first real look at team dynamics. I also learned when to step in and pick up the work.</p></li>
               </ol>
             </section>
           </div>
@@ -2436,7 +2431,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
           </div>
           <p class="eyebrow">Main Menu, IA and UI art</p>
           <h1 id="ng-title" tabindex="-1">Nitro Guzzler</h1>
-          <p class="lede">A Redline-inspired <em>racing experience</em> set in a post-apocalypse and <em>broadcast on intergalactic TV</em>. I made the <em>Main Menu</em>. The pause and other in-game menus were a co-effort with another designer, built to my design intent.</p>
+          <p class="lede">A Redline-inspired <em>racing experience</em> set in a post-apocalypse and <em>broadcast on intergalactic TV</em>. I pitched the idea, built the team and made the <em>Main Menu</em>. The pause and other in-game menus were a co-effort with another designer, built to my design intent.</p>
           <dl class="glance">
             <div><dt>Role</dt>
 <dd>Creative Director, UI + UX</dd></div>
@@ -2447,9 +2442,9 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
           </dl>
           <ul class="hype" aria-label="Quick stats">
             <li class="hype-steam"><b>Finished</b>
-<span>Steam release on hold</span></li>
+<span>game, Steam release on hold</span></li>
             <li><b>All</b>
-<span>UI art, drawn by hand</span></li>
+<span>Main Menu art, drawn by hand</span></li>
           </ul>
           <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </header>
@@ -2487,7 +2482,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
             <section class="chapter" id="ng-problem" data-stage="problem" aria-labelledby="ng-problem-h"><span class="ng-blot v2" aria-hidden="true"></span><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Problem</p>
               <h2 id="ng-problem-h">The Problem</h2>
-              <p class="lede">The original menu was flat, static and hard to read. It was a blended camera over normal 2D UI, set in a graffiti font that was hard to read. At the time I was a level designer and one of the producers.</p>
+              <p class="lede">The original menu was a blended camera over flat, static 2D UI, set in a graffiti font that was hard to read. At the time I was a level designer and one of the producers.</p>
               <div class="clips clips-2 reveal"><figure class="clip"><video src="media/ng-old-v0.mp4" poster="img/ng-old-v0.webp" muted loop playsinline preload="none" aria-label="Footage from December 2025 of the first Nitro Guzzler menu. Flat graffiti-font buttons sit over a looping purple background, then a click swaps to a flat Settings list."></video>
 <figcaption><b>Dec 2025</b> The first menu: a flat 2D list over a looping background.</figcaption></figure>
 <figure class="clip"><video src="media/ng-old-v1.mp4" poster="img/ng-old-v1.webp" muted loop playsinline preload="none" aria-label="Footage from April 2026 of the menu Atlas replaced. A 2D list of options sits over a blended camera shot of parked cars, then slides away to a Character Select screen."></video>
@@ -2498,7 +2493,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
                 <li><b>Dropped two roles</b>
 I gave up producing and level design to take on the UI full time.</li>
                 <li><b>Named Creative Director</b>
-I built the team and pitched the idea. It's in the credits. I used it to hold everyone to one standard.</li>
+It's in the credits. I used the title to hold everyone to one standard.</li>
                 <li><b>One style guide</b>
 I worked closely with our art lead to lock a concise, final style guide.</li>
                 <li><b>Rebuilt from scratch</b>
@@ -2620,7 +2615,7 @@ Cyan 00FFFF is W-Dawg, magenta FF00FF is Lo Quei, yellow FFFF00 is Donnie and Mo
               </ul>
               <p class="ng-res"><b>Result</b></p>
               <ul class="why-pts ng-res-pts"><li>A fully functional menu for mouse, keyboard and controller.</li>
-<li>With the foundation built, adding a new submenu is just one row of data and a material instance. No new code.</li></ul>
+<li>Adding a new submenu takes one row of data and a material instance, with no new code.</li></ul>
             </section>
             <section class="chapter" id="ng-premise" data-stage="context" aria-labelledby="ng-premise-h"><span class="ng-blot v8" aria-hidden="true"></span><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <details class="ng-fold"><summary><span class="stage" aria-hidden="true"><i></i>Context</span>
@@ -2661,7 +2656,7 @@ You play W-Dawg. Crash and the broadcast rewinds the whole world, because a wrec
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#minecraft-project" class="big">Minecraft UI Redesign →</a></div>
+<a href="#enshahtenti" class="big">Enhshahtén:ti →</a></div>
       </div>
     </div>
   </article>
@@ -2696,7 +2691,7 @@ You play W-Dawg. Crash and the broadcast rewinds the whole world, because a wrec
 <div><dt>Evidence</dt>
 <dd><a href="#en-tests">Audience testing notes</a> · <a href="#en-hud">HUD wireframes with drawovers</a> · <a href="#en-feel">In-engine clips</a></dd></div>
 <div><dt>Outcome</dt>
-<dd>All three levels of both attacks had their own sound, VFX and art, and the TA called out the audio. The HUD's functionality came last. That's the scope lesson.</dd></div></dl>
+<dd>All three levels of both attacks had their own sound, VFX and art, and the TA called out the audio. The HUD's functionality came last, and that was my scope lesson.</dd></div></dl>
 <nav class="proc" aria-label="Process"><a href="#en-flow"><b>Journey</b>
 <span>How each HUD change plays out, in four beats</span></a>
 <a href="#en-hud"><b>Wireframes</b>
@@ -3005,7 +3000,7 @@ The smoke clears and the glow slowly charges back up.</li></ol>
             <section class="chapter" id="en-tests" data-stage="test" aria-labelledby="en-tests-h">
               <p class="stage" aria-hidden="true"><i></i>Test</p>
               <h2 id="en-tests-h">Audience testing</h2>
-              <p>Before and during early production I ran qualitative feedback sessions. I presented the pitch and early builds to artists, level designers, UX designers and people who'd never played Assassin's Creed or Far Cry, and polled how it felt. More playtests came later, once there was more to play. The aesthetic landed early. Most of the notes were about the HUD.</p>
+              <p>Before and during early production I ran qualitative feedback sessions. I presented the pitch and early builds to artists, level designers, UX designers and people who'd never played Assassin's Creed or Far Cry, and asked how it felt. More playtests came later, once there was more to play. The aesthetic landed early. Most of the notes were about the HUD.</p>
               <ul class="quotes reveal">
                 <li>"Ancient dark feel."</li>
                 <li>"Very blue! Dreamy!"</li>
@@ -3025,7 +3020,7 @@ For the heavy shot, pull the FOV back as you draw and snap it forward on release
                 <li><b>Sound first</b>
 "Biggest sound for the bow is that dead air whoosh thunk next to your ear." Crow calls blend into the arrow's whistle.</li>
                 <li><b>Lean into the clash</b>
-Testers couldn't tell if the HUD was a visor or in your head. So the answer was to blur that line even more. Mix the fog with static.</li>
+Testers couldn't tell if the HUD was a visor or in your head. So my answer was to blur that line even more and mix the fog with static.</li>
               </ul>
             </section>
             <section class="chapter" id="en-review" data-stage="result" aria-labelledby="en-review-h">
@@ -3062,7 +3057,7 @@ Testers couldn't tell if the HUD was a visor or in your head. So the answer was 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#nitro-guzzler" class="big">Nitro Guzzler →</a></div>
+<a href="#minecraft-project" class="big">Minecraft UI Redesign →</a></div>
       </div>
     </div>
   </article>
@@ -3074,16 +3069,16 @@ Testers couldn't tell if the HUD was a visor or in your head. So the answer was 
         <header class="case-hero morph-target">
           <p class="eyebrow">Inventory redesign</p>
           <h1 id="mc-title" tabindex="-1">Minecraft UI Redesign</h1>
-          <p class="lede">A redesign of the Minecraft inventory screen, made as my final for a UX class. The professor is a lead UI designer at Mojang. The top three projects from each section were shown at Mojang while they were working on their own UI and HUD redesigns. Mine was one of three chosen out of about 45.</p>
+          <p class="lede">A redesign of the Minecraft inventory screen, made as my final for a UX class. The professor is a lead UI designer at Mojang. The top three projects from each section were shown at Mojang while the studio was working on its own UI and HUD redesigns. Mine was one of three chosen out of about 45.</p>
           <dl class="glance">
             <div><dt>Role</dt>
 <dd>Sole UI + UX designer</dd></div>
             <div><dt>Focus</dt>
-<dd>Inventory layout</dd></div>
+<dd>Inventory layout, sorting</dd></div>
             <div><dt>Built</dt>
 <dd>Flat wireframe, in-game overlay</dd></div>
             <div><dt>Result</dt>
-<dd>Won, shown at Mojang</dd></div>
+<dd>Shown at Mojang</dd></div>
           </dl>
         </header>
         <div class="case-layout">
@@ -3123,7 +3118,7 @@ Plays for hard feats and clutches, and leans on mods because vanilla doesn't hel
             <section class="chapter" id="mc-research" data-stage="research" aria-labelledby="mc-research-h">
               <p class="stage" aria-hidden="true"><i></i>Research</p>
               <h2 id="mc-research-h">User research</h2>
-              <p>I ran qualitative user research with a sample size of 50 players, then grouped their feedback into themes myself. It's a small sample, but the themes were clear.</p>
+              <p>I read about 50 community posts from players, then grouped their feedback into themes myself.</p>
               <figure class="reveal mc-chart">
                 <img src="img/mc-themes.webp" width="1200" height="616" loading="lazy" alt="Bar chart of inventory feedback themes from a sample of 50 players. Inventory clutter and sorting issues lead with about 34 mentions, then hotbar and quick access problems, lack of customization, UI overload on small screens, and positive comments about the simple UI.">
                 <figcaption>Clutter and sorting came up most, then the hotbar. Some posts praised how simple the UI already is, so that had to survive.</figcaption>
@@ -3151,7 +3146,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
                   <li data-box="4,67,37,31" data-at="12,40"><b>Auto-replace</b> The four diamond slots hold backup gear, linked to hotbar slots 1 to 4. When a tool breaks, the next one drops in. Mining, it saves time. In combat, it can save your life.</li>
                   <li data-box="87,84,7,7" data-at="50,60"><b>Two hotbars</b> This button or a hotkey swaps between two hotbars, and the hotbar shows which one is up.</li>
                 </ol>
-                <figcaption><span>The flat wireframe with my notes. The panel sits closer together, fits more slots and keeps the 1 to 9 hotbar the same size.</span>
+                <figcaption><span>The flat wireframe with my notes. The slots sit closer together, so the panel fits more, and the 1 to 9 hotbar stays the same size.</span>
 <button class="draw-toggle" type="button" aria-pressed="true" aria-label="Hide notes"></button></figcaption>
               </figure></div>
             </section>
@@ -3170,7 +3165,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <h2 id="mc-next-h">Next</h2>
               <ul class="pts">
                 <li>Playtest new spots for the buttons, more inventory slots, and an even more compact version.</li>
-                <li>Reveal it to a bigger group than the playtesters to get more data.</li>
+                <li>Show it to a bigger group to get more data.</li>
                 <li>Polish whatever wins up to the Minecraft standard.</li>
               </ul>
             </section>
@@ -3249,13 +3244,13 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <section class="chapter" id="cs-next" data-stage="iterate" aria-labelledby="cs-next-h">
               <p class="stage" aria-hidden="true"><i></i>Iterate</p>
               <h2 id="cs-next-h">What changed</h2>
-              <p>Feedback said the all-dark version felt <em>too Matrix</em> and too teal. Now each project page gets <em>its own colors</em>, and these five only carry the shared frame: the top bar, the home page and the menus. The jobs stayed the same, so nothing had to be retested.</p>
+              <p>Feedback said the all-dark version felt <em>too Matrix</em> and too teal. Now each project page gets <em>its own colors</em>, and these five only carry the shared frame: the top bar, the home page and the menus.</p>
 
             </section>
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#shader" class="big">Cohesive Shader →</a></div>
+<a href="#nitro-guzzler" class="big">Nitro Guzzler →</a></div>
       </div>
     </div>
   </article>
@@ -3269,7 +3264,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           <p class="lede">A precision platformer where a maid escapes a cult dungeon with a vacuum. It started at a game jam, won an award there, and shipped on Steam. I was in the design room for every step, and I owned how it <em>sounds</em>.</p>
           <dl class="glance">
             <div><dt>Role</dt>
-<dd>UX Sound Design + Composer</dd></div>
+<dd>Sound Design + Composer</dd></div>
             <div><dt>Team</dt>
 <dd>5 · Developed Vacuum Solutions</dd></div>
             <div><dt>Engine</dt>
@@ -3297,7 +3292,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <section class="chapter" id="ud-role" data-stage="role" aria-labelledby="ud-role-h">
               <p class="stage" aria-hidden="true"><i></i>My role</p>
               <h2 id="ud-role-h">My part</h2>
-              <p>We were all designers. Some of us also coded, some did art and some built levels. Every big decision went through the design room, and I was there for all of them.</p>
+              <p>We were all designers. Some of us also coded, some did art and some built levels. Every big decision went through the design room.</p>
               <ul class="pts">
                 <li>I made every sound effect and every track. My friend Caleb Warren helped on some of the songs.</li>
                 <li>For the jam build I made the first main character art and animations.</li>
@@ -3320,7 +3315,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <figure class="clip ud-play"><video src="media/ud-playthrough.mp4" poster="img/ud-playthrough.webp" controls playsinline preload="none" aria-label="My playthrough of UnDuster with sound: the title menu, the credits hall of busts, settings, the save file, the elevator to the first floor and a run through the dungeon, ending in the pause menu."></video><figcaption><b>My playthrough</b> Menus, credits, the elevator and a dungeon run, with sound on.</figcaption></figure>
               <div class="ud-music reveal">
                 <h3>The soundtrack</h3>
-                <p>Every track in the game is mine. Press play.</p>
+                <p>Press play.</p>
                 <ol class="trk-list">
                 <li class="trk"><button class="trk-play" type="button" aria-label="Play Calm Before the Storm"></button><span class="trk-t">Calm Before the Storm</span><span class="trk-m"></span><span class="trk-time">0:00</span><span class="trk-bar" aria-hidden="true"><i></i></span><audio src="media/ud-music/calm_before_the_storm.mp3" preload="metadata"></audio></li>
                 <li class="trk"><button class="trk-play" type="button" aria-label="Play Coined"></button><span class="trk-t">Coined</span><span class="trk-m">90 BPM · E</span><span class="trk-time">0:00</span><span class="trk-bar" aria-hidden="true"><i></i></span><audio src="media/ud-music/coined_90_bpm_e.mp3" preload="metadata"></audio></li>
@@ -3376,7 +3371,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           <p class="lede">You're the onboard AI of a space prison. Every piece of UI is the computer reading its prisoners: the camera frame, the profile card, the mood over a head.</p>
           <dl class="glance">
             <div><dt>Role</dt>
-<dd>Game design, in-game UI, programming, audio</dd></div>
+<dd>In-game UI, game design, programming, audio</dd></div>
             <div><dt>Team</dt>
 <dd>5 · game jam</dd></div>
             <div><dt>Engine</dt>
@@ -3399,7 +3394,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <h2 id="ip-idea-h">Become the panopticon</h2>
               <p class="lede">The security cameras are your only eyes.</p>
               <p>You can't split yourself across tasks. You're one system working with the ship: you read criminal profiles, watch each inmate's mood, send guards when two inmates want to kill each other, and lock doors to save the likely victim. You flip through odd camera angles, and picking the right one fast is the skill. The shift ends on a countdown, and the score is how many inmates are still alive.</p>
-              <p><a class="btn ghost" href="https://xerxeshex.itch.io/ipes" target="_blank" rel="noopener">Play IPES on itch.io ↗</a></p>
+              <p><a class="btn ghost" href="https://xerxeshex.itch.io/ipes" target="_blank" rel="noopener">Play I.P.E.S. on itch.io ↗</a></p>
             </section>
             <section class="chapter" id="ip-final" data-stage="x" aria-labelledby="ip-final-h">
               <p class="stage" aria-hidden="true"><i></i>Result</p>
@@ -3452,7 +3447,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
                 <li class="story-card"><b>What was tricky</b>
 <p>We leaned too hard on our artists for the environment and characters, right in the middle of the semester, when their load was bigger than we planned for.</p></li>
                 <li class="story-card"><b>What I'll carry forward</b>
-<p>Committing to a full UI process on a game jam timeline may not fit the schedule. Next time I'll scope the UI to what the art can support.</p></li>
+<p>A full UI process doesn't always fit a game jam timeline. Next time I'll scope the UI to what the art can support.</p></li>
               </ol>
             </section>
             <section class="chapter" id="ip-team" data-stage="x" aria-labelledby="ip-team-h">
@@ -3511,14 +3506,12 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <ol class="story reveal">
                 <li class="story-card"><b>The team</b>
 <p>A bigger team than usual, spread across the Middle East, Europe and America, with different languages and cultures.</p></li>
-                <li class="story-card"><b>My time</b>
-<p>I put my time into the menus, the UI art and the reef.</p></li>
               </ol>
             </section>
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#noc-6000" class="big">NOC-6000 →</a></div>
+<a href="#shower-fight" class="big">Shower Fight →</a></div>
       </div>
     </div>
   </article>
@@ -3529,7 +3522,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
         <header class="case-hero morph-target">
           <p class="eyebrow">Diegetic HUD</p>
           <h1 id="no-title" tabindex="-1">NOC-6000</h1>
-          <p class="lede">You play a robot, so the HUD belongs to the robot. It's a hologram that floats in the 3D world around you.</p>
+          <p class="lede">You play a robot, so the HUD belongs to the robot. It's a hologram that floats in the 3D world around you. You're out on a canoe, and a leviathan is hunting you.</p>
           <dl class="glance">
             <div><dt>Role</dt>
 <dd>HUD design + build</dd></div>
@@ -3575,7 +3568,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
 <div class="ia-step" id="no-z-session"><figure class="ia-media"><img src="img/noc-z-session.webp" alt="Close-up of the Time in mission sketch." width="900" height="698" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">03</span><h3>Time in mission</h3>
 <p>The mission clock. It's there as flair, to make the HUD feel more like an operating system.</p></div></div></div>
 <div class="ia-step ia-flip" id="no-z-cross"><figure class="ia-media"><img src="img/noc-z-cross.webp" alt="Close-up of the Crosshair + rangefinder sketch." width="900" height="969" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">04</span><h3>Crosshair + rangefinder</h3>
-<p>The crosshair tracks distance from you, to use with the Gr00pr distance module on the radar and map. It widens after a miss, tightens when it's ready, and throbs a little so the robot feels alive. The rangefinder cuts into the terrain like a construction laser, ticking at 5, 10, 15, 25 and 50 meters.</p></div></div></div>
+<p>The crosshair tracks distance from you, to use with the distance module on the radar and map. It widens after a miss, tightens when it's ready, and throbs a little so the robot feels alive. The rangefinder cuts into the terrain like a construction laser, ticking at 5, 10, 15, 25 and 50 meters.</p></div></div></div>
 <div class="ia-step" id="no-z-spear"><figure class="ia-media"><img src="img/noc-z-spear.webp" alt="Close-up of the Spear Status Display sketch." width="769" height="283" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">05</span><h3>Spear Status Display</h3>
 <p>Tucked in the bottom right.</p></div></div></div>
 </div>
@@ -3604,12 +3597,12 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="stage" aria-hidden="true"><i></i>Next</p>
               <h2 id="no-fx-h">When the creature hits the HUD</h2>
               <p>The plan: when the leviathan gets close, modules will blur into cubes, glitch, or show wrong information. The reference is the opening of Ghost in the Shell (1995), run in reverse, as an explosion of glitched information.</p>
-              <p>The whole look runs on my <a href="#shader">cohesive shader</a>, and the shader works with the hologram UI.</p>
+              <p>The whole look runs on my <a href="#shader">cohesive shader</a>.</p>
             </section>
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#color-system" class="big">Brand color system →</a></div>
+<a href="#shader" class="big">Cohesive Shader →</a></div>
       </div>
     </div>
   </article>
@@ -3623,7 +3616,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           <p class="lede">You break into a zombie's bathroom. It's a gritty, cramped apartment bathroom, and the fight is close and brutal, but graphically restrained. Every beat is one press of one button.</p>
           <dl class="glance">
             <div><dt>Role</dt>
-<dd>Solo · UX + Game Feel</dd></div>
+<dd>Director · UX + Game Feel</dd></div>
             <div><dt>Engine</dt>
 <dd>Unreal Engine 5</dd></div>
             <div><dt>Shown</dt>
@@ -3669,7 +3662,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
                 <li>Blood splatter on the screen jumps to full on each hit, then settles to half so you can still see. Wiping your eyes clears it. That wipe is its own beat, like in Stalker.</li>
                 <li>The camera kicks, shakes and freezes for a moment on every hit. Breathing sway rises with tension. On your strikes it pulls back, because I wanted to <em>see it happen</em>.</li>
                 <li>The room fills up as it goes: blood on the walls with every hit, glass and mirror shards, a broken pipe, and damage on him that gets worse in stages.</li>
-                <li>About 124 sound files with <em>no audio holes</em>. Hits are layered from an impact, a deep thump and a stinger. Heartbeat and breathing rise with tension, a ring follows the big hits, and every big beat gets a stinger.</li>
+                <li>About 124 sound files, with <em>no gaps in the audio</em>. Hits are layered from an impact, a deep thump and a stinger. Heartbeat and breathing rise with tension, a ring follows the big hits, and every big beat gets a stinger.</li>
                 <li>The only UI is the HIM vs YOU bar and a prompt to wipe your eyes. I made the bar smaller and lower because it was overpowering the scene.</li>
               </ul>
               </div>
@@ -3699,7 +3692,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#enshahtenti" class="big">Enhshahtén:ti →</a></div>
+<a href="#noc-6000" class="big">NOC-6000 →</a></div>
       </div>
     </div>
   </article>
@@ -3768,7 +3761,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#shower-fight" class="big">Shower Fight →</a></div>
+<a href="#color-system" class="big">Brand color system →</a></div>
       </div>
     </div>
   </article>
