@@ -1438,6 +1438,8 @@ figcaption b,p strong,li strong{font-weight:500!important}
 .side-vid .side-vid-clip video{width:100%;height:auto;display:block;border-radius:8px}
 @media (max-width:860px){.side-vid{grid-template-columns:1fr}.side-vid .side-vid-clip{order:0;position:static}}
 @media (prefers-reduced-motion:reduce){.has-bgvid .bgvid{display:none}}
+.hero-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent);text-underline-offset:.18em;text-decoration-thickness:2px}
+.hero-link:hover{color:var(--accent)}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1491,7 +1493,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
       </div>
       <div class="intro-grid">
         <div class="intro-copy">
-          <p class="lede">I design <em>UI + UX</em> for games. That means user experience, user interface, game feel, HUDs and information architecture. I'm all about the <em>process</em>. I start in <em>greybox</em>, then <em>iterate</em>, and repeat.</p>
+          <p class="lede">I design UI + UX for games, and I love the process: greybox, test, rebuild. I'm all about <a class="hero-link" href="#chain-of-jewels"><em>cohesive</em></a>, <a class="hero-link" href="#noc-6000"><em>immersive</em></a>, <a class="hero-link" href="#enshahtenti"><em>narratively contextual</em></a> user experience.</p>
           <div class="intro-actions">
             <a class="btn" href="#projects">See my work ↓</a>
             <a class="btn ghost" href="#resume">Résumé ↓</a>
@@ -1630,7 +1632,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
         <a role="listitem" class="file" data-p="enshahtenti" href="#enshahtenti" aria-label="Enhshahtén:ti. A solo first-person combat feel and HUD project with three levels of two attack modes. Open case study.">
           <span class="file-tab" aria-hidden="true">07 · Combat feel</span>
           <span class="file-face">
-            <span class="file-media"><img src="img/en-idle.webp" alt="" width="960" height="540" loading="lazy"><video class="hover-vid" src="media/en-idle.mp4" muted loop playsinline preload="none" poster="img/en-idle.webp"></video></span>
+            <span class="file-media"><img src="img/en-idle.webp" alt="" width="960" height="540" loading="lazy"><video class="hover-vid" src="media/en-hover.mp4" muted loop playsinline preload="none" poster="img/en-idle.webp"></video></span>
             <span class="file-body">
               <span class="chip">Solo bow game feel</span>
               <span class="file-title">Enhshahtén:ti</span>
@@ -2322,7 +2324,7 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
             <section class="chapter" id="en-short" data-stage="overview" aria-labelledby="en-short-h">
               <p class="stage" aria-hidden="true"><i></i>Overview</p>
               <h2 id="en-short-h">Sneak Peek</h2>
-              <div class="tldr reveal has-bgvid"><video class="bgvid" src="media/en-idle.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+              <div class="tldr reveal has-bgvid"><video class="bgvid" src="media/en-bow-draw.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
                 <div class="tl"><span class="tl-k">What I built</span>
 <p>Two attack modes, a bow and a murder of crows, with three levels each. Plus three levels of getting hit. Solo in Unreal Engine 5, from VFX and UI to animation, audio and code.</p>
 <a href="#en-feel">See the levels ↓</a></div>
@@ -3612,10 +3614,11 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,D,P=[
 function sprite(col,hard){const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);if(hard){r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.18,col);r.addColorStop(.5,'rgba(0,0,0,0)')}else{r.addColorStop(0,col);r.addColorStop(.45,col.replace(/[\d.]+\)$/,'0.35)'));r.addColorStop(1,'rgba(0,0,0,0)')}g.fillStyle=r;g.fillRect(0,0,64,64);return s}
 const mist=sprite('rgba(120,225,225,.9)'),mist2=sprite('rgba(180,237,237,.9)'),spark=sprite('rgba(170,245,245,1)',1),red=sprite('rgba(200,50,50,.9)',1);
 let last=performance.now();
-function size(){D=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
-function spawn(n,fy,t){for(let i=0;i<n&&P.length<1400;i++){const px=Math.random()*W,k=Math.random();const kind=k<.84?0:k<.97?1:2;
+function size(){D=Math.min(devicePixelRatio||1,1.5);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+function spawn(n,fy,t){for(let i=0;i<n&&P.length<700;i++){const px=Math.random()*W,k=Math.random();const kind=k<.84?0:k<.97?1:2;
 P.push({x:px,y:fy+38*Math.sin(px/300+t*.7)+(Math.random()-.5)*36,vx:(Math.random()-.5)*36,vy:50+Math.random()*90,age:0,life:1.6+Math.random()*1.8,s0:kind?1+Math.random()*2.5:3+Math.random()*8,grow:kind?1:2.5+Math.random()*3.5,a0:kind?.55+Math.random()*.4:.07+Math.random()*.1,kind,j:Math.random()*6.28,img:kind==2?red:kind==1?spark:(Math.random()<.5?mist:mist2)})}}
-function frame(now){raf=0;if(root.dataset.project||document.hidden){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+let onscreen=true;if(window.IntersectionObserver)new IntersectionObserver(e=>{onscreen=e[0].isIntersecting;if(onscreen)go()}).observe(c);
+function frame(now){raf=0;if(root.dataset.project||document.hidden||!onscreen){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
 const per=8,ph=(t%per)/per;if(ph<.8){spawn(Math.round(W*dt*.9),-60+ph/.8*(H*.62),t)}
 x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
 for(let i=P.length-1;i>=0;i--){const p=P[i];p.age+=dt;if(p.age>p.life){P.splice(i,1);continue}
