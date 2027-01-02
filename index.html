@@ -1694,6 +1694,23 @@ figcaption b,p strong,li strong{font-weight:500!important}
 #resume .resume-view:hover .resume-btns,#resume .resume-view:focus-within .resume-btns{opacity:1}
 @media (hover:none){#resume .resume-btns{opacity:1;background:linear-gradient(transparent 60%,rgba(5,19,19,.7));align-items:flex-end;padding-bottom:1rem}}
 .more-list>:only-child{grid-column:auto!important}
+/* Kebag: reef blue, menu gold */
+:root[data-project="kebag"]{--desk:#07131f;--sheet:#0b1d2e;--tab:#13324a;--panel:#10283c;--ink:#EEF4FA;--ink-2:#B7C8D8;--rule:#1e4260;--accent:#E0B75A;--accent-ink:#0b1d2e}
+.file[data-p="kebag"]{--f-bg:#10283c;--f-ink:#EEF4FA;--f-ink2:#B7C8D8;--f-acc:#E0B75A;--rim:#E0B75A;--rim2:#5FA9A0;--card-font:'Over There'}
+#case-kebag{--n1:#E0B75A;--n2:#5FA9A0;--n3:#EEF4FA;--n4:#3B2A6B;--nb:#10283c}
+#case-kebag h1,#case-kebag h2{color:#E0B75A}
+#case-kebag .case-hero{background:radial-gradient(ellipse at 70% 0%,rgba(95,169,160,.25),transparent 60%),linear-gradient(160deg,#13324a,#07131f)!important}
+#case-kebag .clips video{width:100%;display:block;border-radius:8px}
+/* color system hover shows the palette-in-use image */
+.deck .file[data-p="color-system"] .cs-hover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#051313;opacity:0;transition:opacity .25s;z-index:50;pointer-events:none;border-radius:inherit}
+.deck .file[data-p="color-system"]:hover .cs-hover-img,.deck .file[data-p="color-system"]:focus-visible .cs-hover-img{opacity:1}
+/* Minecraft: plain dirt under a dark vignette, no light overlay */
+:root[data-project="minecraft-project"] .views{background:radial-gradient(ellipse 70% 80% at 50% 45%,rgba(0,0,0,.25) 30%,rgba(8,5,2,.9) 100%) fixed,url("img/mc-grass.webp") 0 0/320px auto repeat-x,url("img/mc-dirt.webp") 0 130px/320px 320px repeat,#5b3d26!important;background-attachment:fixed,local,local!important}
+.deck .file[data-p="kebag"] :is(.file-tab,.file-title){font-family:'Over There',var(--font-display)!important;font-style:normal!important}
+:root[data-project="minecraft-project"] #case-minecraft-project :is(h1,h2,h3,.lede,.chapter>p,.eyebrow,.stage,.toc a,.case-hero p){color:#F6F2E6!important;text-shadow:0 2px 0 #1a1008,0 0 10px rgba(0,0,0,.8)}
+:root[data-project="minecraft-project"] #case-minecraft-project .glance{background:rgba(20,12,6,.72)!important}
+:root[data-project="minecraft-project"] #case-minecraft-project .glance :is(dt,dd){color:#F6F2E6!important}
+.deck .file[data-p="color-system"]:hover .file-body>*,.deck .file[data-p="color-system"]:focus-visible .file-body>*{opacity:0!important;visibility:hidden!important}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1865,18 +1882,20 @@ figcaption b,p strong,li strong{font-weight:500!important}
             </span>
           </span>
         </a>
-        <a role="listitem" class="file" data-p="noc-6000" href="#noc-6000" aria-label="NOC-6000. A robot's HUD as a hologram out in the world. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">NOC-6000</span></span>
+        <a role="listitem" class="file" data-p="kebag" href="#kebag" aria-label="Kebag. A game jam kebab delivery dive, menus designed in Figma and rebuilt in engine. Open case study.">
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Kebag</span></span>
           <span class="file-face">
-            <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/noc-hover.mp4" muted loop playsinline preload="none" poster="img/noc-hover.webp"></video></span>
+            <span class="file-media" aria-hidden="true"><img src="img/kebag-menu.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/kebag-hover.mp4" muted loop playsinline preload="none" poster="img/kebag-hover.webp"></video></span>
             <span class="file-body">
-              <span class="chip">Diegetic HUD</span>
-<span class="wip-tape" aria-label="In progress"><b>In progress</b></span>
-              <span class="file-title">NOC-6000</span>
+              <span class="chip">Figma → engine</span>
+              <span class="file-title">Kebag</span>
+              <span class="file-line">Deliver kebabs through a coral maze before your air runs out.</span>
               <span class="file-more"><dl><dt>Role</dt>
-<dd>HUD design + build</dd>
-<dt>Engine</dt>
-<dd>Unreal Engine 5</dd></dl>
+<dd>Menus, UI art, reef blockset</dd>
+<dt>Team</dt>
+<dd>Brackeys Game Jam 2025.2</dd>
+<dt>Tools</dt>
+<dd>Figma, engine</dd></dl>
 <span class="open">Open file</span></span>
             </span>
           </span>
@@ -1935,10 +1954,26 @@ figcaption b,p strong,li strong{font-weight:500!important}
             </span>
           </span>
         </a>
+        <a role="listitem" class="file" data-p="noc-6000" href="#noc-6000" aria-label="NOC-6000. A robot's HUD as a hologram out in the world. Open case study.">
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">NOC-6000</span></span>
+          <span class="file-face">
+            <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/noc-hover.mp4" muted loop playsinline preload="none" poster="img/noc-hover.webp"></video></span>
+            <span class="file-body">
+              <span class="chip">Diegetic HUD</span>
+<span class="wip-tape" aria-label="In progress"><b>In progress</b></span>
+              <span class="file-title">NOC-6000</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>HUD design + build</dd>
+<dt>Engine</dt>
+<dd>Unreal Engine 5</dd></dl>
+<span class="open">Open file</span></span>
+            </span>
+          </span>
+        </a>
         <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
           <span class="file-tab" aria-hidden="true"><span class="ft-t">Color System</span></span>
           <span class="file-face">
-            <span class="file-media"><img src="img/cs-3d-concept.webp" alt="" width="1600" height="781" loading="lazy" style="object-position:center"><span class="cs-hover" aria-hidden="true"><span class="cs-row" style="--sw:#660000"><i></i><b>Base red · 660000</b><em>Backgrounds and elevation, never text</em></span><span class="cs-row" style="--sw:#B4EDED"><i></i><b>Light aqua · B4EDED</b><em>Text that always contrasts</em></span><span class="cs-row" style="--sw:#63D9D9"><i></i><b>Turquoise · 63D9D9</b><em>Text glow</em></span><span class="cs-row" style="--sw:#145353"><i></i><b>Deep teal · 145353</b><em>Panels, popups, hovers</em></span><span class="cs-row" style="--sw:#051313"><i></i><b>Ink black · 051313</b><em>The darkest ground</em></span></span></span>
+            <span class="file-media"><img src="img/cs-3d-concept.webp" alt="" width="1600" height="781" loading="lazy" style="object-position:center"><img class="cs-hover-img" src="img/cs-uses.webp" alt="" width="856" height="1227" loading="lazy"></span>
             <span class="file-body">
               <span class="chip">Accessibility</span>
               <span class="file-title">Brand color system</span>
@@ -1957,11 +1992,6 @@ figcaption b,p strong,li strong{font-weight:500!important}
     <div class="more-work">
         <h3 class="more-h">More UI + UX work</h3>
         <ul class="more-list">
-          <li class="more-item"><span class="more-tag proto">Game jam</span>
-<b class="more-t"><a href="https://latifholic.itch.io/kebag" target="_blank" rel="noopener">Kebag ↗</a></b>
-<span class="more-role">All UI art, the main menu, some environment art · Brackeys Game Jam 2025.2</span>
-<span class="more-vids"><video src="media/kebag-menu.mp4" poster="img/kebag-menu.webp" muted loop playsinline preload="none" aria-label="Kebag main menu: Play, Credits and Quit plates beside a jellyfish and the Kebag logo card."></video><video src="media/kebag-play.mp4" poster="img/kebag-play.webp" muted loop playsinline preload="none" aria-label="Kebag gameplay: a diver swims through a coral maze with the oxygen bar, timer and radar HUD."></video></span>
-<p>A delivery diver runs kebabs through a maze-like ocean. Deeper houses tip more, but oxygen, health and torch battery run out faster. Made with a team spread across the Middle East, Europe and America.</p></li>
         </ul>
       </div>
     </div>
@@ -2249,7 +2279,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#unduster" class="big">UnDuster →</a></div>
+<a href="#unduster" class="big"> →</a></div>
       </div>
     </div>
   </article>
@@ -2518,7 +2548,7 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#minecraft-project" class="big">MC UI Redesign →</a></div>
+<a href="#minecraft-project" class="big">Minecraft UI Redesign →</a></div>
       </div>
     </div>
   </article>
@@ -3318,7 +3348,62 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#noc-6000" class="big">NOC-6000 →</a></div>
+<a href="#kebag" class="big">Kebag →</a></div>
+      </div>
+    </div>
+  </article>
+  <article class="case" id="case-kebag" data-id="kebag" aria-labelledby="kb-title" hidden>
+    <div class="wrap">
+      <div class="inner">
+        <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
+        <header class="case-hero morph-target">
+          <p class="eyebrow">Game jam · Menus and UI art</p>
+          <h1 id="kb-title" tabindex="-1">Kebag</h1>
+          <p class="lede">A diver delivers kebabs through a maze-like ocean. Deeper houses tip more, but oxygen, health and torch battery run out faster.</p>
+          <dl class="glance">
+            <div><dt>Role</dt>
+<dd>Main menu, pause menus, UI art, coral reef blockset</dd></div>
+            <div><dt>Jam</dt>
+<dd>Brackeys Game Jam 2025.2</dd></div>
+            <div><dt>Tools</dt>
+<dd>Figma</dd></div>
+            <div><dt>Play</dt>
+<dd><a href="https://latifholic.itch.io/kebag" target="_blank" rel="noopener">itch.io ↗</a></dd></div>
+          </dl>
+        </header>
+        <div class="case-layout">
+          <nav class="toc" aria-label="Kebag sections"><a href="#kb-menu">The menus</a>
+<a href="#kb-play">In game</a>
+<a href="#kb-story">My story</a></nav>
+          <div class="chapters">
+            <section class="chapter" id="kb-menu" data-stage="x" aria-labelledby="kb-menu-h">
+              <p class="stage" aria-hidden="true"><i></i>Build</p>
+              <h2 id="kb-menu-h">Figma to engine</h2>
+              <p>I designed every menu in Figma, exported each piece as its own PNG, then rebuilt them in engine with physics, so the plates swing and settle on their hooks.</p>
+              <div class="clips reveal"><figure class="clip"><video src="media/kebag-hover.mp4" poster="img/kebag-hover.webp" muted loop playsinline preload="none" aria-label="Main menu: hovering Play, Credits and Quit, each plate swinging on its hooks beside the jellyfish and the Kebag logo card."></video><figcaption><b>Main menu</b> Plates swing on their hooks as you hover.</figcaption></figure>
+<figure class="clip"><video src="media/kebag-credits.mp4" poster="img/kebag-credits.webp" muted loop playsinline preload="none" aria-label="The logo card flips to the credits list on a notepad."></video><figcaption><b>Credits</b> The card flips to the team list.</figcaption></figure>
+<figure class="clip"><video src="media/kebag-quit.mp4" poster="img/kebag-quit.webp" muted loop playsinline preload="none" aria-label="Hovering Quit drops a confirm prompt below the plates."></video><figcaption><b>Quit</b> A confirm drops in below.</figcaption></figure></div>
+            </section>
+            <section class="chapter" id="kb-play" data-stage="x" aria-labelledby="kb-play-h">
+              <p class="stage" aria-hidden="true"><i></i>In game</p>
+              <h2 id="kb-play-h">The reef and the HUD</h2>
+              <p>I built the coral reef blockset. For the in-game UI, I made the art and reported what it needed; another teammate built it.</p>
+              <div class="clips reveal"><figure class="clip"><video src="media/kebag-play.mp4" poster="img/kebag-play.webp" muted loop playsinline preload="none" aria-label="Gameplay: the diver swims through the coral maze past jellyfish, with the oxygen bar, timer and radar."></video><figcaption><b>In game</b> The reef, with the HUD built from my art.</figcaption></figure></div>
+            </section>
+            <section class="chapter" id="kb-story" data-stage="x" aria-labelledby="kb-story-h">
+              <p class="stage" aria-hidden="true"><i></i>Reflect</p>
+              <h2 id="kb-story-h">My story</h2>
+              <ol class="story reveal">
+                <li class="story-card"><b>The team</b>
+<p>A bigger team than usual, spread across the Middle East, Europe and America, with different languages and cultures. That led to some communication mishaps and resources going to the wrong places.</p></li>
+                <li class="story-card"><b>My time</b>
+<p>I was visiting relatives I hadn't seen in years during the jam, so I had less time than I wanted. I put it into the menus, the UI art and the reef.</p></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+        <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
+<a href="#enshahtenti" class="big">Enhshahtén:ti →</a></div>
       </div>
     </div>
   </article>
@@ -3409,7 +3494,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#enshahtenti" class="big">Enhshahtén:ti →</a></div>
+<a href="#color-system" class="big">Brand color system →</a></div>
       </div>
     </div>
   </article>
@@ -3569,7 +3654,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
-<a href="#color-system" class="big">Brand color system →</a></div>
+<a href="#noc-6000" class="big">NOC-6000 →</a></div>
       </div>
     </div>
   </article>

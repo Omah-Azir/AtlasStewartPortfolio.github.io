@@ -19,7 +19,7 @@ All case studies are on one page. Each project opens at its own anchor and lists
 
 - IPES, Intergalactic Prison Enforcement Simulator (game jam, Unity, 5-person team): you run a space prison through its cameras as its onboard AI. I designed the game and its in-game UI, programmed it and made the audio. Play: https://xerxeshex.itch.io/ipes
 - NOC-6000 (in progress, Unreal Engine 5): a robot's HUD built as a hologram split into modules out in the 3D world. Intro and main menu, mood boards, module-by-module HUD sketches, and a map pop-up that trades your view for the big picture.
-- Kebag (Brackeys Game Jam 2025.2): game design and tilemap art on a team spread across the Middle East, Europe and America. https://latifholic.itch.io/kebag
+- Kebag (Brackeys Game Jam 2025.2): I designed the main and pause menus and UI art in Figma, exported them as PNG parts and rebuilt them in engine with physics, and built a coral reef blockset. A multinational team across the Middle East, Europe and America. https://latifholic.itch.io/kebag
 - All game jams: https://xerxeshex.itch.io/
 - Cohesive Shader (personal, Unreal Engine 5): a shader I made for a horror setting that pulls mismatched objects and textures into one painted style. It reacts to light, gives flat textures depth, and pairs with a matching UI theme to give small teams a cohesive look on a small budget. NOC-6000's shader, which works with its diegetic 3D UI, is built on it.
 
