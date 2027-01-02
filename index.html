@@ -485,6 +485,7 @@ figcaption{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.02em;li
 .projects .inner,#resume .inner{position:relative;isolation:isolate;padding-top:clamp(3.5rem,11vw,9rem)}
 @media (min-width:1320px){section.projects{width:min(1800px,94vw);margin-inline:calc((100% - min(1800px,94vw))/2)}.projects .inner{max-width:none}}
 @media (min-width:1280px){.deck{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (min-width:1600px){.deck{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 .pts{margin:0;padding-left:1.1rem;display:grid;gap:.45rem}
 .pts li::marker{color:var(--accent)}
 p strong,li strong{font-weight:700;color:var(--ink)}
@@ -1340,6 +1341,47 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
 .deck .file-more dl{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;gap:.3rem .45rem!important;align-items:baseline}
 .deck .file-more dt{margin:0!important;white-space:nowrap;font-size:max(10.5px,min(.62rem,3.6cqi))!important;letter-spacing:.08em!important}
 .deck .file-more dd{margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(.82rem,5.1cqi)!important}
+/* IPES: CCTV red and green over static */
+:root{--ip-bg:#0D0B0B;--ip-panel:#171212;--ip-tab:#2B1917;--ip-ink:#F2EAE7;--ip-ink2:#C8B8B3;--ip-rule:#3B2624;--ip-accent:#FF4A3D}
+:root[data-project="ipes"]{--desk:#070606;--sheet:var(--ip-bg);--tab:var(--ip-tab);--panel:var(--ip-panel);--ink:var(--ip-ink);--ink-2:var(--ip-ink2);--rule:var(--ip-rule);--accent:var(--ip-accent);--accent-ink:#0D0B0B}
+.file[data-p="ipes"]{--f-bg:var(--ip-panel);--f-ink:var(--ip-ink);--f-ink2:var(--ip-ink2);--f-acc:var(--ip-accent);--fx-font:var(--font-mono);--fx-stretch:100%;--fx-weight:700;--rim:#FF4A3D;--rim2:#3CF08C}
+#case-ipes{--n1:#FF4A3D;--n2:#3CF08C;--n3:#F2EAE7;--n4:#FFB020;--nb:#171212;--nt:16%}
+#case-ipes .case-hero{position:relative;padding:clamp(1.2rem,3vw,2.2rem);border:1px solid #3B2624;border-radius:6px;background:radial-gradient(ellipse at 50% 40%,rgba(255,74,61,.10),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#0D0B0B}
+#case-ipes .case-hero::before,#case-ipes .case-hero::after{content:"";position:absolute;width:28px;height:28px;border:2px solid #FF4A3D;pointer-events:none}
+#case-ipes .case-hero::before{top:10px;left:10px;border-right:0;border-bottom:0}
+#case-ipes .case-hero::after{bottom:10px;right:10px;border-left:0;border-top:0}
+#case-ipes h1{font-family:var(--font-mono);color:#FF5A4C;letter-spacing:.08em;text-shadow:2px 0 rgba(60,240,140,.75),-2px 0 rgba(255,40,40,.75)}
+#case-ipes h1 .sub{display:block;font-size:.34em;letter-spacing:.14em;color:#3CF08C;text-shadow:none;margin-top:.4em}
+#case-ipes h2{color:#FF6A5C}
+#case-ipes .pts li::marker{color:#3CF08C}
+/* NOC-6000: phosphor hologram over grey */
+:root{--no-bg:#0A0D0C;--no-panel:#111614;--no-tab:#1B2A24;--no-ink:#E2F3EC;--no-ink2:#A6BEB4;--no-rule:#24382F;--no-accent:#7DFFC4}
+:root[data-project="noc-6000"]{--desk:#050807;--sheet:var(--no-bg);--tab:var(--no-tab);--panel:var(--no-panel);--ink:var(--no-ink);--ink-2:var(--no-ink2);--rule:var(--no-rule);--accent:var(--no-accent);--accent-ink:#0A0D0C}
+.file[data-p="noc-6000"]{--f-bg:var(--no-panel);--f-ink:var(--no-ink);--f-ink2:var(--no-ink2);--f-acc:var(--no-accent);--fx-font:var(--font-mono);--fx-stretch:100%;--fx-weight:600;--rim:#7DFFC4;--rim2:#8A8F8C}
+#case-noc-6000{--n1:#7DFFC4;--n2:#3FA67C;--n3:#C9D1CD;--n4:#C23A3A;--nb:#111614;--nt:16%}
+#case-noc-6000 .case-hero{position:relative;padding:clamp(1.2rem,3vw,2.2rem);border-radius:10px;border:1px solid #2E5A48;background:repeating-linear-gradient(180deg,rgba(125,255,196,.045) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 20% 0%,rgba(125,255,196,.16),transparent 60%),#0A0D0C;box-shadow:inset 0 0 40px rgba(125,255,196,.08)}
+#case-noc-6000 h1,#case-noc-6000 h2{color:#9DFFD2;text-shadow:0 0 14px rgba(125,255,196,.35)}
+#case-noc-6000 .pinwrap{position:relative}
+#case-noc-6000 .pin{position:absolute;transform:translate(-50%,-50%);width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:.85rem;color:#05110C;background:#7DFFC4;box-shadow:0 0 0 3px rgba(125,255,196,.3),0 0 16px rgba(125,255,196,.6);text-decoration:none;animation:pinPulse 2.4s ease-in-out infinite}
+@keyframes pinPulse{50%{box-shadow:0 0 0 7px rgba(125,255,196,.12),0 0 22px rgba(125,255,196,.7)}}
+#case-noc-6000 .zooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin-top:1.2rem}
+#case-noc-6000 .zoom{position:relative;margin:0;padding:.7rem;border:1px solid #2E5A48;border-radius:10px;background:#0E1412;scroll-margin-top:5rem}
+#case-noc-6000 .zoom img{width:100%;height:auto;display:block;border-radius:6px;transform-origin:center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){#case-noc-6000 .zoom img{animation:nocZoom linear both;animation-timeline:view();animation-range:entry 0% cover 40%}}}
+@keyframes nocZoom{from{transform:scale(.5);opacity:.35}to{transform:none;opacity:1}}
+#case-noc-6000 .zoom:target{border-color:#7DFFC4;box-shadow:0 0 24px rgba(125,255,196,.35)}
+#case-noc-6000 .zn{position:absolute;top:.3rem;left:.3rem;z-index:1;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:.78rem;color:#05110C;background:#7DFFC4}
+#case-noc-6000 .zoom figcaption{margin-top:.6rem}
+@media (prefers-reduced-motion:reduce){#case-noc-6000 .pin{animation:none}}
+/* shared figure sizing for the new worlds */
+#case-ipes .clip img,#case-noc-6000 .clip img,#case-ipes .clip video,#case-noc-6000 .clip video,#case-nitro-guzzler .clips-3 video{width:100%;height:auto;display:block;border-radius:6px}
+#case-ipes .clips-2,#case-noc-6000 .clips-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin:1.2rem 0;align-items:start}
+#case-ipes .clip.wide,#case-noc-6000 .clip.wide{margin:1.2rem 0}
+#case-nitro-guzzler .clips-3 video{aspect-ratio:16/9!important;height:auto!important;object-fit:cover!important;background:#fff}
+#case-nitro-guzzler .clips-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin:1.2rem 0}
+/* keep the top bar pinned while a project is open (sticky breaks when the page behind is locked) */
+html.case-open .tabs{position:fixed!important;top:0;left:0;right:0;transform:none!important}
+html.case-open body{padding-top:var(--tabs-h,76px)}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1418,7 +1460,7 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
       <h2 id="projects-title" class="sr-only">Projects</h2>
       <div class="deck" role="list">
         <a role="listitem" class="file" data-p="nitro-guzzler" href="#nitro-guzzler" aria-label="Nitro Guzzler. I'm Creative Director and UI + UX designer on this 31-person racing experience. Open case study.">
-          <span class="file-tab" aria-hidden="true">01 · Shipping</span>
+          <span class="file-tab" aria-hidden="true">01 · 3D main menu</span>
           <span class="file-face">
             <span class="file-media cover-ng" aria-hidden="true"><img src="img/ng-title-poster.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/ng-title-loop.mp4" muted loop playsinline preload="none" poster="img/ng-title-poster.webp"></video></span>
             <span class="file-body">
@@ -1493,8 +1535,44 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
             </span>
           </span>
         </a>
+        <a role="listitem" class="file" data-p="ipes" href="#ipes" aria-label="IPES, Intergalactic Prison Enforcement Simulator. Run a space prison through its cameras. Open case study.">
+          <span class="file-tab" aria-hidden="true">05 · Game jam</span>
+          <span class="file-face">
+            <span class="file-media" aria-hidden="true"><img src="img/ipes-credits.webp" alt="" width="1600" height="897" loading="lazy"></span>
+            <span class="file-body">
+              <span class="chip">Surveillance UI</span>
+              <span class="file-title">IPES</span>
+              <span class="file-line">Run a space prison through its cameras, as its onboard AI.</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>Game design, in-game UI</dd>
+<dt>Team</dt>
+<dd>5 · game jam</dd>
+<dt>Engine</dt>
+<dd>Unity</dd></dl>
+<span class="open">Open file</span></span>
+            </span>
+          </span>
+        </a>
+        <a role="listitem" class="file" data-p="noc-6000" href="#noc-6000" aria-label="NOC-6000. A robot's HUD as a hologram out in the world. Open case study.">
+          <span class="file-tab" aria-hidden="true">06 · Diegetic HUD</span>
+          <span class="file-face">
+            <span class="file-media" aria-hidden="true"><img src="img/noc-hud.webp" alt="" width="1920" height="1080" loading="lazy"><video class="hover-vid" src="media/noc-intro.mp4" muted loop playsinline preload="none" poster="img/noc-intro.webp"></video></span>
+            <span class="file-body">
+              <span class="chip">In progress</span>
+              <span class="file-title">NOC-6000</span>
+              <span class="file-line">A robot's HUD, built as a hologram out in the world.</span>
+              <span class="file-more"><dl><dt>Role</dt>
+<dd>HUD design + build</dd>
+<dt>Engine</dt>
+<dd>Unreal Engine 5</dd>
+<dt>Status</dt>
+<dd>In progress</dd></dl>
+<span class="open">Open file</span></span>
+            </span>
+          </span>
+        </a>
         <a role="listitem" class="file" data-p="enshahtenti" href="#enshahtenti" aria-label="Enhshahtén:ti. A solo first-person combat feel and HUD project with three levels of two attack modes. Open case study.">
-          <span class="file-tab" aria-hidden="true">05 · Combat feel</span>
+          <span class="file-tab" aria-hidden="true">07 · Combat feel</span>
           <span class="file-face">
             <span class="file-media"><img src="img/en-idle.webp" alt="" width="960" height="540" loading="lazy"><video class="hover-vid" src="media/en-idle.mp4" muted loop playsinline preload="none" poster="img/en-idle.webp"></video></span>
             <span class="file-body">
@@ -1512,7 +1590,7 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
           </span>
         </a>
         <a role="listitem" class="file" data-p="shower-fight" href="#shower-fight" aria-label="Shower Fight. A brutal close-quarters fight in a cramped bathroom, built on one button. Open case study.">
-          <span class="file-tab" aria-hidden="true">06 · Feedback arc</span>
+          <span class="file-tab" aria-hidden="true">08 · Feedback arc</span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sf-fight.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sf-fight.mp4" muted loop playsinline preload="none" poster="img/sf-fight.webp"></video></span>
             <span class="file-body">
@@ -1530,7 +1608,7 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
           </span>
         </a>
         <a role="listitem" class="file" data-p="shader" href="#shader" aria-label="Cohesive Shader and NOC-6000. A shader that pulls mismatched objects into one painted style. Open case study.">
-          <span class="file-tab" aria-hidden="true">07 · Shader</span>
+          <span class="file-tab" aria-hidden="true">09 · Shader</span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/sh-look.mp4" muted loop playsinline preload="none" poster="img/sh-look.webp"></video></span>
             <span class="file-body">
@@ -1548,7 +1626,7 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
           </span>
         </a>
         <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
-          <span class="file-tab" aria-hidden="true">08 · Color system</span>
+          <span class="file-tab" aria-hidden="true">10 · Color system</span>
           <span class="file-face">
             <span class="file-media"><img src="img/pf-palette.webp" alt="" width="1200" height="900" loading="lazy" style="object-position:center"></span>
             <span class="file-body">
@@ -1569,14 +1647,14 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
     <div class="more-work">
         <h3 class="more-h">More UI + UX work</h3>
         <ul class="more-list">
-          <li class="more-item"><span class="more-tag wip">In progress</span>
-<b class="more-t">NOC-6000</b>
-<span class="more-role">Diegetic HUD design and build · Unreal Engine</span>
-<p>You play a robot, so the HUD is part of the robot: a <em>hologram out in the 3D world</em>. A laser rangefinder cuts into the terrain like a construction laser. The crosshair widens after a miss and tightens when it's ready. Modules fade out when they don't matter.</p></li>
-          <li class="more-item"><span class="more-tag proto">Prototype</span>
-<b class="more-t">Prison CCTV game</b>
-<span class="more-role">UI + UX design and build · Unity</span>
-<p>You play entirely through <em>security cameras</em>, so the UI is the whole game. A <em>Watch Dogs</em>-inspired HUD, labels floating over inmates in the world, and hover to inspect.</p></li>
+          <li class="more-item"><span class="more-tag proto">Game jam</span>
+<b class="more-t"><a href="https://latifholic.itch.io/kebag" target="_blank" rel="noopener">Kebag ↗</a></b>
+<span class="more-role">Game design + tilemap art · Brackeys Game Jam 2025.2</span>
+<p>A delivery diver runs kebabs through a maze-like ocean. Deeper houses tip more, but oxygen, health and torch battery run out faster. Made with a team spread across the Middle East, Europe and America.</p></li>
+          <li class="more-item"><span class="more-tag wip">All jams</span>
+<b class="more-t"><a href="https://xerxeshex.itch.io/" target="_blank" rel="noopener">My itch.io page ↗</a></b>
+<span class="more-role">Game jams</span>
+<p>Everything I've made at game jams, in one place.</p></li>
         </ul>
       </div>
     </div>
@@ -1920,6 +1998,7 @@ Audio and settings sit in the corners. Easy to reach and easy to ignore.</li>
 <a href="#ng-engine">In engine</a>
 <a href="#ng-compass">Menu art</a>
 <a href="#ng-map">Menu map</a>
+<a href="#ng-plan">3D menu plan</a>
 <a href="#ng-build">How it's built</a>
 <a href="#ng-premise">Narrative context</a>
 <a href="#ng-team">Team Dynamics</a>
@@ -1994,6 +2073,14 @@ I recreated the menu to fit the original design intent and style.</li>
               <h2 id="ng-map-h">Menu map</h2>
               <p>Four options, and every path starts and ends at the Main Menu. Each option wears its racer's color. Credits get lime green, since they sit outside the racers' world.</p>
               <div class="ng-ia-wrap reveal"><svg class="ng-ia" viewBox="0 0 1100 600" role="img" aria-labelledby="ng-ia-t ng-ia-d" font-family="var(--font-sans, system-ui), sans-serif"><title id="ng-ia-t">Nitro Guzzler Main Menu map</title><desc id="ng-ia-d">Boot goes Intro, Ready loop, Any key, then the Main Menu. The Main Menu branches four ways: Prep Ride leads to Racer Select, the track intro and the race. Pit Crew loops through character sheets. Settings splits into Visual on the hood, Accessibility on the side and Audio in the trunk. Credits becomes the win screen in the same space. Back works the same on every screen.</desc><defs><marker id="iaA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0B0B0C"/></marker></defs><rect x="20" y="40" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="36" y="80" font-size="22" font-weight="700">Intro</text><rect x="20" y="150" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="36" y="190" font-size="22" font-weight="700">Ready loop</text><rect x="20" y="260" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="36" y="300" font-size="22" font-weight="700">Any key</text><path d="M110 104 V146" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><path d="M110 214 V256" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="270" y="232" width="190" height="100" rx="6" fill="#0B0B0C" stroke="#0B0B0C" stroke-width="3"/><text x="286" y="291" font-size="26" font-weight="700" class="ia-inv">Main Menu</text><path d="M200 292 H266" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="30" width="200" height="84" rx="6" fill="#00FFFF" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="80" font-size="24" font-weight="700">Prep Ride</text><path d="M460 282 H500 V72 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="30" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="66" font-size="21" font-weight="500">Racer Select</text><text x="816" y="93" font-size="21" font-weight="500">→ track intro → race</text><path d="M740 72 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="165" width="200" height="84" rx="6" fill="#FF00FF" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="215" font-size="24" font-weight="700">Pit Crew</text><path d="M460 282 H500 V207 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="165" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="201" font-size="21" font-weight="500">Character sheets,</text><text x="816" y="228" font-size="21" font-weight="500">loop to next racer</text><path d="M740 207 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="300" width="200" height="110" rx="6" fill="#FFFF00" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="363" font-size="24" font-weight="700">Settings</text><path d="M460 282 H500 V355 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="300" width="280" height="110" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="335" font-size="21" font-weight="500">Visual · hood</text><text x="816" y="362" font-size="21" font-weight="500">Accessibility · side</text><text x="816" y="389" font-size="21" font-weight="500">Audio · trunk</text><path d="M740 355 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="540" y="470" width="200" height="84" rx="6" fill="#00FF00" stroke="#0B0B0C" stroke-width="3"/><text x="556" y="520" font-size="24" font-weight="700">Credits</text><path d="M460 282 H500 V512 H536" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><rect x="800" y="470" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0B0B0C" stroke-width="3"/><text x="816" y="506" font-size="21" font-weight="500">Win screen,</text><text x="816" y="533" font-size="21" font-weight="500">same space</text><path d="M740 512 H796" fill="none" stroke="#0B0B0C" stroke-width="3" marker-end="url(#iaA)"/><text x="20" y="588" font-size="20" font-family="var(--font-mono), monospace">Back works the same on every screen. Each screen knows its parent.</text></svg></div>
+            </section>
+                        <section class="chapter" id="ng-plan" data-stage="solution" aria-labelledby="ng-plan-h">
+              <p class="stage" aria-hidden="true"><i></i>Plan</p>
+              <h2 id="ng-plan-h">Planning the 3D menu</h2>
+              <p>Before building it in engine, I clicked through the whole 3D menu as a flat prototype. Settings live on the car itself: visual settings on the hood, audio in the open trunk and accessibility on the side.</p>
+              <div class="clips clips-3 reveal"><figure class="clip"><video src="media/ng-plan-settings.mp4" poster="img/ng-plan-settings.webp" muted loop playsinline preload="none" aria-label="Flat prototype of the main menu. Picking a settings group spins the car: visual settings land on the hood, audio in the open trunk, accessibility on the side."></video><figcaption><b>Settings on the car</b> Hood, trunk and side, one turn of the car each.</figcaption></figure>
+<figure class="clip"><video src="media/ng-plan-crew.mp4" poster="img/ng-plan-crew.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Pit Crew. Each racer gets a card with their face, name, origin, relation and a lore tidbit, with an arrow to the next racer."></video><figcaption><b>Pit Crew</b> One card per racer: face, name, origin and a bit of lore.</figcaption></figure>
+<figure class="clip"><video src="media/ng-plan-ride.mp4" poster="img/ng-plan-ride.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Prep Ride. The car for W-Dawg slides in beside the racer info with a confirm button."></video><figcaption><b>Prep Ride</b> Pick a racer, see their car, confirm.</figcaption></figure></div>
             </section>
             <section class="chapter" id="ng-compass" data-stage="solution" aria-labelledby="ng-compass-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Solution</p>
@@ -2844,6 +2931,162 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           </div>
         </div>
         <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
+<a href="#ipes" class="big">IPES →</a></div>
+      </div>
+    </div>
+  </article>
+  <article class="case" id="case-ipes" data-id="ipes" aria-labelledby="ip-title" hidden>
+    <div class="wrap">
+      <div class="inner">
+        <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
+        <header class="case-hero morph-target">
+          <p class="eyebrow">Game jam · Surveillance UI</p>
+          <h1 id="ip-title" tabindex="-1">IPES
+<span class="sub">Intergalactic Prison Enforcement Simulator</span></h1>
+          <p class="lede">You run a space prison through its cameras. I designed the game and its in-game UI, programmed it, and made the audio, on a five-person jam team.</p>
+          <dl class="glance">
+            <div><dt>Role</dt>
+<dd>Game design, in-game UI, programming, audio</dd></div>
+            <div><dt>Team</dt>
+<dd>5 · game jam</dd></div>
+            <div><dt>Engine</dt>
+<dd>Unity</dd></div>
+            <div><dt>Play</dt>
+<dd><a href="https://xerxeshex.itch.io/ipes" target="_blank" rel="noopener">itch.io ↗</a></dd></div>
+          </dl>
+        </header>
+        <div class="case-layout">
+          <nav class="toc" aria-label="Sections"><a href="#ip-idea">The pitch</a>
+<a href="#ip-layout">Layout</a>
+<a href="#ip-refs">References</a>
+<a href="#ip-calls">Design calls</a>
+<a href="#ip-aliens">Style guide</a>
+<a href="#ip-team">Credits</a></nav>
+          <div class="chapters">
+            <section class="chapter" id="ip-idea" data-stage="x" aria-labelledby="ip-idea-h">
+              <p class="stage" aria-hidden="true"><i></i>Pitch</p>
+              <h2 id="ip-idea-h">Become the panopticon</h2>
+              <p class="lede">You are the onboard AI of a space prison, and the security cameras are your only eyes.</p>
+              <p>You can't split yourself across tasks. You're one system working with the ship: you read criminal profiles, watch each inmate's mood, send guards when two inmates want to kill each other, and lock doors to save the likely victim. The camera angles are strange on purpose, so picking the right one is the skill. The shift ends on a countdown, and the score is how many inmates are still alive.</p>
+              <p><a class="btn ghost" href="https://xerxeshex.itch.io/ipes" target="_blank" rel="noopener">Play IPES on itch.io ↗</a></p>
+            </section>
+            <section class="chapter" id="ip-layout" data-stage="x" aria-labelledby="ip-layout-h">
+              <p class="stage" aria-hidden="true"><i></i>Wireframe</p>
+              <h2 id="ip-layout-h">What the player needs at a glance</h2>
+              <p>I started from the list of what you have to know without looking for it: camera number, room name, time of day, the schedule, a minimap, and the guard ability with its cooldown.</p>
+              <div class="clips clips-2 reveal"><figure class="clip"><img src="img/ipes-rough.webp" alt="Rough layout board with sticky notes: camera number top left, scrolling time with schedule on the left, room name bottom left, camera feed in the center, minimap top right, guard ability and cooldown bottom right." width="1168" height="702" loading="lazy"><figcaption><b>Rough</b> Just the pieces and where they roughly live.</figcaption></figure>
+<figure class="clip"><img src="img/ipes-greybox.webp" alt="Greybox layout: camera feed in the center, previous, current and next schedule blocks down the left beside a scrolling time bar, minimap top right, camera number and room name, locked prisoner info and a guard button bottom right." width="1277" height="775" loading="lazy"><figcaption><b>Greybox</b> The schedule scrolls down the left: previous, current, and the next one faded.</figcaption></figure></div>
+              <ul class="pts">
+                <li>Click an inmate and their profile locks into the corner, with an outline on them in the feed.</li>
+                <li>The guard button greys out and goes see-through while it's on cooldown.</li>
+              </ul>
+            </section>
+            <section class="chapter" id="ip-refs" data-stage="x" aria-labelledby="ip-refs-h">
+              <p class="stage" aria-hidden="true"><i></i>Research</p>
+              <h2 id="ip-refs-h">Borrowing from real cameras</h2>
+              <p>I pulled from <em>Watch Dogs</em>' profiler, real CCTV software and <em>Five Nights at Freddy's</em> camera map, and circled what to take: the timestamp, the camera label, the map in the corner and the profile popup.</p>
+              <figure class="clip wide"><img src="img/ipes-refs.webp" alt="Mood board of surveillance interfaces with red circles around the camera label, timestamp, corner minimap and a floating profile popup." width="1374" height="610" loading="lazy"><figcaption><b>Mood board</b> Red circles mark the parts I took.</figcaption></figure>
+              <div class="clips clips-2 reveal"><figure class="clip"><img src="img/ipes-bio.webp" alt="Sketch of an inmate bio card with a portrait, name, info and crime, above a camera frame reading 10:00 PM, Prison, with an Action panel." width="605" height="670" loading="lazy"><figcaption><b>Sketches</b> The bio card: name, info, crime. The frame: time, room, actions.</figcaption></figure>
+<figure class="clip"><img src="img/ipes-minimap-sketch.webp" alt="Sketches of a camera view and a cutaway minimap with small figures in each room." width="590" height="126" loading="lazy"><figcaption><b>Minimap sketches</b> Rooms as boxes, inmates as little figures.</figcaption></figure></div>
+            </section>
+            <section class="chapter" id="ip-calls" data-stage="x" aria-labelledby="ip-calls-h">
+              <p class="stage" aria-hidden="true"><i></i>Decisions</p>
+              <h2 id="ip-calls-h">Design calls</h2>
+              <ul class="pts">
+                <li>The minimap shows rooms you can't use. The station feels lived in, and you see the places you'd expect a prison to have.</li>
+                <li>The abilities are named <em>Lockdown</em> for the cell doors and <em>Target</em> for a guard search. The guards search an inmate because you told them to. If they find nothing, they get mad at you, which gives the cooldown a reason in the story.</li>
+                <li>Mood bubbles spawn where two inmates met and trail after them as they walk to their next task. You can read how it went without tracking them.</li>
+              </ul>
+              <div class="clips clips-2 reveal"><figure class="clip"><img src="img/ipes-map.webp" alt="Top-down greybox of the ring-shaped station: an outer ring joined by a bridge to the central block." width="540" height="540" loading="lazy"><figcaption><b>Station</b> The ring station from above.</figcaption></figure>
+<figure class="clip"><img src="img/ipes-level.webp" alt="Floor plan sketches: cell blocks A and B around a courtyard, the mess hall, security and the library inside an octagonal wall." width="892" height="750" loading="lazy"><figcaption><b>Floor plan</b> Cell blocks, courtyard, mess hall, library.</figcaption></figure></div>
+            </section>
+            <section class="chapter" id="ip-aliens" data-stage="x" aria-labelledby="ip-aliens-h">
+              <p class="stage" aria-hidden="true"><i></i>Style guide</p>
+              <h2 id="ip-aliens-h">The inmates</h2>
+              <p>I set rules so the artist could make a lot of inmates fast: one humanoid body, with different heads and arms. Guards and inmates wear different outfits, and every inmate shows one of four moods.</p>
+              <div class="clips clips-2 reveal"><figure class="clip"><img src="img/ipes-emotes.webp" alt="Four speech-bubble faces for angry, neutral, annoyed and happy, beside sketches of an alien inmate in an orange jumpsuit, a guard and the space jail." width="585" height="400" loading="lazy"><figcaption><b>Moods</b> Angry, neutral, annoyed, happy.</figcaption></figure>
+<figure class="clip"><img src="img/ipes-aliens.webp" alt="Character reference board: alien heads, the jumpsuit and guard outfits, and collected reference for the inmates." width="850" height="690" loading="lazy"><figcaption><b>Character refs</b> One body, many heads, two outfits.</figcaption></figure></div>
+            </section>
+            <section class="chapter" id="ip-team" data-stage="x" aria-labelledby="ip-team-h">
+              <p class="stage" aria-hidden="true"><i></i>Team</p>
+              <h2 id="ip-team-h">Credits</h2>
+              <p>Five of us made it at a game jam. I'm credited as game designer, programmer and main in-game UI designer, and I did the audio.</p>
+              <figure class="clip wide"><img src="img/ipes-credits.webp" alt="The credits screen over TV static: Keyan Guthrie on main menu UI, Atlas Stewart as game designer, programmer and main in-game UI designer and on audio, Zayd Chowdhury on systems, Daniel Hultman on art, Gaberiel Medina on level and environment." width="1600" height="897" loading="lazy"><figcaption><b>Credits</b> Red and green split text over static.</figcaption></figure>
+            </section>
+          </div>
+        </div>
+        <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
+<a href="#noc-6000" class="big">NOC-6000 →</a></div>
+      </div>
+    </div>
+  </article>
+  <article class="case" id="case-noc-6000" data-id="noc-6000" aria-labelledby="no-title" hidden>
+    <div class="wrap">
+      <div class="inner">
+        <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
+        <header class="case-hero morph-target">
+          <p class="eyebrow">In progress · Diegetic HUD</p>
+          <h1 id="no-title" tabindex="-1">NOC-6000</h1>
+          <p class="lede">You play a robot, so the HUD belongs to the robot. It's a hologram split into modules out in the 3D world, not a flat layer on the screen.</p>
+          <dl class="glance">
+            <div><dt>Role</dt>
+<dd>HUD design + build</dd></div>
+            <div><dt>Engine</dt>
+<dd>Unreal Engine 5</dd></div>
+            <div><dt>Status</dt>
+<dd>In progress</dd></div>
+          </dl>
+        </header>
+        <div class="case-layout">
+          <nav class="toc" aria-label="Sections"><a href="#no-intro">Intro + menu</a>
+<a href="#no-refs">Mood boards</a>
+<a href="#no-hud">The HUD</a>
+<a href="#no-map">The map</a>
+<a href="#no-fx">Next</a></nav>
+          <div class="chapters">
+            <section class="chapter" id="no-intro" data-stage="x" aria-labelledby="no-intro-h">
+              <p class="stage" aria-hidden="true"><i></i>First look</p>
+              <h2 id="no-intro-h">Intro and main menu</h2>
+              <p>The studio cards play, then the menu panels lower in on their cables.</p>
+              <div class="clips clips-2 reveal"><figure class="clip"><video src="media/noc-intro.mp4" poster="img/noc-intro.webp" muted loop playsinline preload="none" aria-label="A hanging light bulb lights up to read Bright Light Studios, then Blackened Production Company, then grey panels lower on cables and stack into the menu."></video><figcaption><b>Intro</b> Studio cards, then the menu lowers in.</figcaption></figure>
+<figure class="clip"><video src="media/noc-menu.mp4" poster="img/noc-menu.webp" muted loop playsinline preload="none" aria-label="The hanging menu: Play, Settings, Credits and Exit. Settings opens out of the Play bar, and Exit asks to confirm."></video><figcaption><b>Menu</b> Settings opens out of the Play bar. Exit asks first.</figcaption></figure></div>
+            </section>
+            <section class="chapter" id="no-refs" data-stage="x" aria-labelledby="no-refs-h">
+              <p class="stage" aria-hidden="true"><i></i>Research</p>
+              <h2 id="no-refs-h">Mood boards</h2>
+              <p>Ghost in the Shell interfaces, Halo, radar displays, green phosphor screens, rings split into segments and heavy tick marks.</p>
+              <figure class="clip wide"><img src="img/noc-mood.webp" alt="Mood board of sci-fi interfaces: Halo and Xbox-era gadgets, Ghost in the Shell menus, tick-marked rings and red alert readouts over a circuit board background." width="1319" height="520" loading="lazy"><figcaption><b>Board one</b> Interfaces that feel like hardware.</figcaption></figure>
+              <figure class="clip wide"><img src="img/noc-mood2.webp" alt="Second mood board: a green radar HUD, segmented ring gauges, hand-drawn panel sketches and Bionicle builds for the creature." width="1115" height="727" loading="lazy"><figcaption><b>Board two</b> Radar, rings, and the creature.</figcaption></figure>
+            </section>
+            <section class="chapter" id="no-hud" data-stage="x" aria-labelledby="no-hud-h">
+              <p class="stage" aria-hidden="true"><i></i>The HUD</p>
+              <h2 id="no-hud-h">Every module, zoomed in</h2>
+              <p>The HUD is split into modules placed out in the world, and each one fades out when it doesn't matter.</p>
+              <figure class="clip wide hud-map"><div class="pinwrap"><img src="img/noc-hud.webp" alt="HUD sketch over a grey mountain scene, with five labelled green modules." width="1920" height="1080" loading="lazy"><a class="pin" href="#no-z-sunrise" style="left:16%;top:25%">1</a><a class="pin" href="#no-z-hunt" style="left:34%;top:11%">2</a><a class="pin" href="#no-z-session" style="left:87%;top:21%">3</a><a class="pin" href="#no-z-cross" style="left:50%;top:69%">4</a><a class="pin" href="#no-z-spear" style="left:90%;top:76%">5</a></div><figcaption><b>The full layout</b> Tap a number to jump to its close-up.</figcaption></figure>
+              <div class="zooms">
+<figure class="zoom" id="no-z-sunrise"><span class="zn">1</span><img src="img/noc-z-sunrise.webp" alt="Close-up of the Sunrise Module sketch." width="900" height="766" loading="lazy"><figcaption><b>Sunrise Module</b> Shows the moons rising. It telescopes and turns to show how much mission time is left.</figcaption></figure>
+<figure class="zoom" id="no-z-hunt"><span class="zn">2</span><img src="img/noc-z-hunt.webp" alt="Close-up of the Time since last hunt sketch." width="900" height="405" loading="lazy"><figcaption><b>Time since last hunt</b> A banner across the top that counts up from your last hunt.</figcaption></figure>
+<figure class="zoom" id="no-z-session"><span class="zn">3</span><img src="img/noc-z-session.webp" alt="Close-up of the Time into session + View direction sketch." width="900" height="698" loading="lazy"><figcaption><b>Time into session + View direction</b> The mission clock, with a globe that shows where you're facing.</figcaption></figure>
+<figure class="zoom" id="no-z-cross"><span class="zn">4</span><img src="img/noc-z-cross.webp" alt="Close-up of the Crosshair + rangefinder sketch." width="900" height="969" loading="lazy"><figcaption><b>Crosshair + rangefinder</b> The crosshair widens after a miss and tightens when it's ready, with a slight throb so the robot feels alive. The rangefinder ticks at 5, 10, 15, 25 and 50 meters and cuts into the terrain like a construction laser.</figcaption></figure>
+<figure class="zoom" id="no-z-spear"><span class="zn">5</span><img src="img/noc-z-spear.webp" alt="Close-up of the Spear Status Display sketch." width="769" height="283" loading="lazy"><figcaption><b>Spear Status Display</b> The spear's state, tucked in the bottom right.</figcaption></figure>
+              </div>
+            </section>
+            <section class="chapter" id="no-map" data-stage="x" aria-labelledby="no-map-h">
+              <p class="stage" aria-hidden="true"><i></i>Trade-off</p>
+              <h2 id="no-map-h">The map costs you your view</h2>
+              <p>Center the screen and the map pops up large, with a cursor to ping and mark it. It's a physical object on the canoe, so it snaps back when you look away. You get the big picture but lose what's right in front of you, and a leviathan can attack while you're distracted.</p>
+              <figure class="clip wide"><img src="img/noc-map.webp" alt="Sketch of the map pop-up: a large framed panel of contour rings with distance marks, and notes on how it opens and what it costs." width="1920" height="1080" loading="lazy"><figcaption><b>Map pop-up</b> Big picture, at the cost of what's right in front of you.</figcaption></figure>
+            </section>
+            <section class="chapter" id="no-fx" data-stage="x" aria-labelledby="no-fx-h">
+              <p class="stage" aria-hidden="true"><i></i>Next</p>
+              <h2 id="no-fx-h">When the creature hits the HUD</h2>
+              <p>When the leviathan gets close, modules blur into cubes or glitch, or the HUD gives wrong information. The reference is the opening of Ghost in the Shell (1995), run in reverse, as an explosion of glitched information.</p>
+              <figure class="clip wide"><img src="img/noc-boards.webp" alt="Strip of four HUD storyboards over the mountain scene: the map panel, a viewfinder, distance ticks and a full color pass." width="1154" height="183" loading="lazy"><figcaption><b>Storyboards</b> From the map panel to a first color pass.</figcaption></figure>
+              <p>The whole look runs on my <a href="#shader">cohesive shader</a>, and the shader works with the hologram UI.</p>
+            </section>
+          </div>
+        </div>
+        <div class="next"><span class="eyebrow" style="margin:0">Next file</span>
 <a href="#enshahtenti" class="big">Enhshahtén:ti →</a></div>
       </div>
     </div>
@@ -2998,6 +3241,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="stage" aria-hidden="true"><i></i>Next</p>
               <h2 id="sh-noc-h">Where it went: NOC-6000</h2>
               <p>NOC-6000's shader is built on this one. In NOC-6000 you play a robot, so the HUD is a 3D hologram out in the world. The shader works with that in-game UI, so the UI and the environment read as one piece.</p>
+              <p><a class="btn ghost" href="#noc-6000">See the NOC-6000 HUD →</a></p>
             </section>
           </div>
         </div>
@@ -3328,5 +3572,6 @@ function go(){if(!still&&!raf)raf=requestAnimationFrame(frame)}
 size();if(!still)go();addEventListener('resize',()=>{size();if(!still)go()});if(!still){document.addEventListener('visibilitychange',go);}
 new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['data-project']});})();
 </script>
+<script>(()=>{const t=document.getElementById('tabs');if(!t)return;const set=()=>{if(!document.documentElement.classList.contains('case-open'))document.documentElement.style.setProperty('--tabs-h',t.offsetHeight+'px')};set();addEventListener('resize',set);if(window.ResizeObserver)new ResizeObserver(set).observe(t)})();</script>
 </body>
 </html>
