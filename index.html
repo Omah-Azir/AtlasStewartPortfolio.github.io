@@ -1748,10 +1748,13 @@ figcaption b,p strong,li strong{font-weight:500!important}
 #case-nitro-guzzler .ng-blot.v10::before{filter:url(#rough10);transform:rotate(-0.28deg);background:radial-gradient(closest-side,#0a0a0c 96%,transparent) 71% 3px/449px 98px no-repeat,radial-gradient(closest-side,#0a0a0c 96%,transparent) 53% 1px/420px 118px no-repeat,radial-gradient(closest-side,#0a0a0c 96%,transparent) 40% 1px/343px 117px no-repeat,radial-gradient(closest-side,#0a0a0c 96%,transparent) 0 24%/143px 371px no-repeat,radial-gradient(closest-side,#0a0a0c 96%,transparent) 100% 39%/180px 231px no-repeat,radial-gradient(closest-side,#0a0a0c 96%,transparent) 91% calc(100% - 48px)/429px 123px no-repeat,linear-gradient(#0a0a0c,#0a0a0c) 40% 100%/10px 68px no-repeat,radial-gradient(closest-side,#0a0a0c 95%,transparent) calc(40% + -6px) 100%/22px 22px no-repeat,linear-gradient(#0a0a0c,#0a0a0c) 50% 34px/calc(100% - 110px) calc(100% - 114px) no-repeat}
 #case-nitro-guzzler .ng-blot.v10::after{transform:scaleX(-1);background:url("img/ng-splat.webp") 0 40%/220px auto no-repeat,url("img/ng-splat.webp") 100% 60%/225px auto no-repeat}
 #case-nitro-guzzler .chapter::before,#case-nitro-guzzler .chapter.has-drip::after,#case-nitro-guzzler .road-arrow,#case-nitro-guzzler .ng-spine,#case-nitro-guzzler .chapter>.stage,#case-nitro-guzzler .ng-fold summary .stage{display:none!important}
-#case-nitro-guzzler .chapter>:is(p,ul,ol,.notes,.clips,.vx-wrap,.ng-iav,.ie-flow,.ia-flow,.hype,.team,.story,.contrib,figure):not(.stage),#case-nitro-guzzler .chapter>div:not(.ng-blot),#case-nitro-guzzler .fold-body>*{position:relative;z-index:1;background:#fff!important;border:3px solid #0B0B0C!important;border-radius:6px 6px 14px 14px;box-shadow:6px 6px 0 var(--c-r)!important;padding:1rem 1.2rem;margin:0 0 1.2rem!important;width:auto!important;max-width:none!important;justify-self:stretch!important;align-self:stretch}
+#case-nitro-guzzler .chapter>*:not(.ng-blot),#case-nitro-guzzler .fold-body>*{position:relative;z-index:1;margin:0 0 1.4rem!important;max-width:none!important;justify-self:stretch!important}
+#views #case-nitro-guzzler .chapter>:is(p,ul,ol,.notes,.clips,.vx-wrap,.ng-iav,.ie-flow,.ia-flow,.hype,.team,.story,.contrib,figure,div):not(.stage):not(.ng-blot),#views #case-nitro-guzzler .fold-body>*{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#views #case-nitro-guzzler .chapter>p:not(.stage),#views #case-nitro-guzzler .fold-body>p,#views #case-nitro-guzzler .chapter>:is(ul,ol):not(.contrib,.notes,.ie,.stat-row,.hype,.team)>li,#views #case-nitro-guzzler .fold-body>:is(ul,ol):not(.contrib,.notes,.ie,.stat-row,.hype,.team)>li,#views #case-nitro-guzzler .clips :is(figcaption,figcaption *),#views #case-nitro-guzzler :is(.story,.team)>:is(p,h3,h4,li){color:#fff!important;font-weight:400!important}
+#views #case-nitro-guzzler .chapter>p:not(.stage),#views #case-nitro-guzzler .fold-body>p{font-size:clamp(1.08rem,1.3vw,1.22rem);line-height:1.65;max-width:68ch!important;margin-inline:auto!important}
+#views #case-nitro-guzzler .clips :is(img,video){box-shadow:6px 6px 0 var(--c-r)}
 #case-nitro-guzzler .chapter>:last-child,#case-nitro-guzzler .fold-body>:last-child{margin-bottom:0!important}
 #views #case-nitro-guzzler .chapter:has(.ng-fold) .ng-blot::after{transform:none;background-position:12% 0,46% 100%;background-size:220px auto,180px auto}
-#views #case-nitro-guzzler .chapter>p:not(.stage),#views #case-nitro-guzzler .fold-body>p{color:#111!important;font-weight:400!important}
 #case-nitro-guzzler .ng-fold .fold-body{padding-top:1.2rem}
 #views #case-nitro-guzzler .chapters>.chapter>h2,#views #case-nitro-guzzler .chapters>.chapter:nth-child(n)>h2,#views #case-nitro-guzzler .ng-fold summary h2{position:relative;z-index:1;color:#fff!important;-webkit-text-stroke:0!important;background:none!important;text-shadow:none!important;padding:0 0 .25rem!important;margin:0 auto 1.4rem!important;border-bottom:5px solid var(--c-r);justify-self:center!important;text-align:center}
 #views #case-nitro-guzzler .ng-fold summary{grid-template-columns:2rem minmax(0,1fr) 2rem}
@@ -1787,8 +1790,56 @@ figcaption b,p strong,li strong{font-weight:500!important}
 #views #case-nitro-guzzler .chapters>.chapter,#views #case-nitro-guzzler .chapters>.chapter:nth-child(n),#views #case-nitro-guzzler .chapters>.chapter[data-stage]{padding:2rem .9rem 2.2rem!important}
 #case-nitro-guzzler .ng-blot{inset:-22px -14px -64px}
 #case-nitro-guzzler .ng-blot::after{background-size:140px auto,0 0!important;inset:10px 0!important}
-#case-nitro-guzzler .chapter>:is(p,ul,ol,.notes,.clips,.vx-wrap,.ng-iav,.ie-flow,.ia-flow,.hype,.team,.story,.contrib,figure):not(.stage),#case-nitro-guzzler .chapter>div:not(.ng-blot),#case-nitro-guzzler .fold-body>*{padding:.85rem .9rem;box-shadow:4px 4px 0 var(--c-r)!important}
+
 }
+/* Enh boards: title above, board, info below */
+#views #case-enshahtenti .boards{grid-template-columns:1fr!important;gap:clamp(2.5rem,5vw,4rem)}
+#views #case-enshahtenti .board{display:grid!important;grid-template-columns:1fr!important;gap:1rem;align-items:start}
+#case-enshahtenti .board-title{font-size:clamp(1.6rem,3vw,2.3rem);margin:0}
+#case-enshahtenti .board img{width:100%;height:auto}
+#views #case-enshahtenti .board-info{display:grid;gap:.5rem;max-width:68ch;font-family:var(--font-body,inherit)!important;font-size:clamp(1rem,1.2vw,1.12rem)!important;line-height:1.6;letter-spacing:0!important;text-transform:none!important}
+#views #case-enshahtenti .board-info p{font-family:inherit!important;font-size:inherit!important}
+#case-enshahtenti .board-info p{margin:0}
+/* MC: dark text areas sit on a light grey plate so they read on the dirt */
+#views #case-minecraft-project .contrib>li,#views #case-minecraft-project figcaption,#views #case-minecraft-project ul.pts>li,#views #case-minecraft-project .next a.big,#views #case-minecraft-project .notes-toggle,#views #case-minecraft-project button:not(.draw-notes button){background:#e4e4df!important;color:#1d1d1b!important;text-shadow:none!important;border-radius:var(--r-t) var(--r-t) var(--r-b) var(--r-b)}
+#views #case-minecraft-project figcaption,#views #case-minecraft-project ul.pts>li{padding:.7rem 1rem!important;margin-top:.6rem}
+#views #case-minecraft-project figcaption *,#views #case-minecraft-project .contrib>li *,#views #case-minecraft-project ul.pts>li *{color:#1d1d1b!important;text-shadow:none!important}
+#views #case-minecraft-project ul.pts{display:grid;gap:.6rem;padding:0;list-style:none}
+#views #case-minecraft-project .contrib>li{margin-bottom:.5rem;overflow:hidden}
+#views #case-minecraft-project .next a.big{padding:.5rem 1rem;display:inline-block}
+#views #case-minecraft-project .toc{background:#e4e4df;border-radius:var(--r-t) var(--r-t) var(--r-b) var(--r-b);padding:.8rem .9rem 1rem}
+#views #case-minecraft-project .toc a{color:#1d1d1b!important;text-shadow:none!important}
+/* case titles in each project's own font (matches the home cards) */
+#views #case-shader h1{font-family:'Kremlin',var(--font-display)!important;font-style:normal!important;font-weight:400!important;letter-spacing:.05em!important;line-height:1.05}
+#views #case-ipes h1{font-family:'Abduction2002',var(--font-display)!important;font-style:normal!important;font-weight:400!important;letter-spacing:.05em!important;line-height:1.05}
+#views #case-color-system h1{font-family:'LEDLIGHT',var(--font-display)!important;font-style:normal!important;font-weight:400!important;letter-spacing:.05em!important;line-height:1.05}
+#views #case-shower-fight h1{font-family:'Acidic',var(--font-display)!important;font-style:normal!important;font-weight:400!important;letter-spacing:.05em!important;line-height:1.05}
+#views #case-enshahtenti h1{font-family:'Beech',var(--font-display)!important;font-style:normal!important;font-weight:400!important;letter-spacing:.05em!important;line-height:1.05}
+#views #case-noc-6000 h1{font-family:'Cynatar',var(--font-display)!important;font-style:normal!important;font-weight:400!important;letter-spacing:.05em!important;line-height:1.05}
+#views #case-nitro-guzzler h1{font-family:'Over There',var(--font-display)!important;font-style:normal!important;font-weight:400!important;letter-spacing:.05em!important;line-height:1.05}
+#views #case-minecraft-project h1{font-family:'BlockMC',var(--font-display)!important;font-style:normal!important;font-weight:400!important;letter-spacing:.05em!important;line-height:1.05}
+#views #case-kebag h1{font-family:'Rye',var(--font-display)!important;font-style:normal!important;font-weight:400!important;letter-spacing:.05em!important;line-height:1.05}
+#views #case-ipes h1 .sub,#views .case h1 .sub{font-family:var(--font-display)!important;letter-spacing:.02em!important}
+#views #case-noc-6000 h1{letter-spacing:.14em!important}
+#views #case-nitro-guzzler .ng-hero{padding-left:clamp(3.5rem,5vw,4.5rem)!important}
+#views #case-enshahtenti h1 .colon{font-family:var(--font-display)}
+/* UnDuster soundtrack player */
+#case-unduster .ud-music{margin-top:2rem;background:var(--ud-panel);border:2px solid var(--ud-rule);border-radius:var(--r-t) var(--r-t) var(--r-b) var(--r-b);padding:1.3rem 1.4rem 1.4rem}
+#case-unduster .ud-music h3{font-family:"Pixelify Sans",var(--font-mono);font-size:1.5rem;margin:0 0 .2rem;color:var(--ud-accent)}
+#case-unduster .ud-music>p{margin:0 0 1rem}
+#case-unduster .trk-list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+#case-unduster .trk{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto auto;grid-template-areas:"b t m d" "b r r r";align-items:center;column-gap:.9rem;row-gap:.35rem;padding:.6rem .8rem;background:var(--ud-bg);border:1px solid var(--ud-rule);border-radius:10px 10px 18px 18px}
+#case-unduster .trk.on{border-color:var(--ud-accent)}
+#case-unduster .trk-play{grid-area:b;width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--ud-accent);background:transparent;cursor:pointer;position:relative}
+#case-unduster .trk-play::before{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:.5rem 0 .5rem .8rem;border-color:transparent transparent transparent var(--ud-accent)}
+#case-unduster .trk.on .trk-play{background:var(--ud-accent)}
+#case-unduster .trk.on .trk-play::before{left:50%;width:.7rem;height:.9rem;border:0;border-left:.25rem solid var(--ud-bg);border-right:.25rem solid var(--ud-bg)}
+#case-unduster .trk-t{grid-area:t;font-family:"Pixelify Sans",var(--font-mono);font-size:1.15rem;color:var(--ud-ink)}
+#case-unduster .trk-m{grid-area:m;font-family:var(--font-mono);font-size:.8rem;opacity:.75;white-space:nowrap}
+#case-unduster .trk-time{grid-area:d;font-family:var(--font-mono);font-size:.8rem;min-width:3.2rem;text-align:right}
+#case-unduster .trk-bar{grid-area:r;height:6px;border-radius:3px;background:var(--ud-rule);cursor:pointer;overflow:hidden}
+#case-unduster .trk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--n1),var(--n3))}
+@media (max-width:560px){#case-unduster .trk{grid-template-columns:2.6rem minmax(0,1fr) auto;grid-template-areas:"b t d" "b m m" "b r r"}}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -2637,7 +2688,7 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
         <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
         <header class="case-hero morph-target">
           <p class="eyebrow">Combat feel + HUD</p>
-          <h1 id="en-title" tabindex="-1">Enhshahtén:ti</h1>
+          <h1 id="en-title" tabindex="-1">Enhshahtén<span class="colon">:</span>ti</h1>
           <p class="en-trans">"He will leave here," in Mohawk</p>
           <p class="lede">It plays in first person. You're in a coma, trapped inside a corporate chip, reliving your ancestor's fight against French invaders on Mohawk land in the winter of 1666. You have a bow and a murder of crows you've trained to hunt with. On your own land you're calm and at home, a predator. The invaders are cold, scared and unsure what to do.</p>
           <dl class="glance">
@@ -2862,24 +2913,19 @@ Nothing</li></ul></div></div>
               <p>Each board answers a different question. Click any board to see it bigger.</p>
               <div class="boards reveal">
                 <figure class="board">
-                  <div class="board-head"><span class="n">Board 01</span>
-<h3>Style</h3>
-<p>How should the whole thing look? It leans on the Animus from the first Assassin's Creed, which is also a corporate machine you're trapped in. Misty whites, blue greys and grid lines. The palette strip at the top became the UI palette.</p></div>
+                  <h3 class="board-title">Style Mood Board</h3>
                   <img src="img/en-board-style.webp" width="1092" height="620" loading="lazy" alt="Style mood board: misty white and blue grey Assassin's Creed screenshots on a white grid background, with a strip of eight palette swatches from near white to dark slate across the top.">
+                  <figcaption class="board-info"><p>How should the whole thing look? It leans on the Animus from the first Assassin's Creed, which is also a corporate machine you're trapped in. Misty whites, blue greys and grid lines. The palette strip at the top became the UI palette.</p></figcaption>
                 </figure>
                 <figure class="board">
-                  <div class="board-head"><span class="n">Board 02</span>
-<h3>Physical Weapon</h3>
-<p class="board-sub">Hunter's Bow and Wahjawe:e</p>
-<p>What do you hold? A heavy Mohawk war bow with flint-tipped arrows, and tomahawks. From Far Cry Primal I took the weight of the draw. Its loose reticle I left behind.</p></div>
+                  <h3 class="board-title">Physical Weapon Mood Board</h3>
                   <img src="img/en-board-weapon.webp" width="970" height="616" loading="lazy" alt="Physical Weapon mood board: a wooden bow, arrow sketches, an archer silhouette, ornate pipe tomahawks and decorated war clubs on a misty blue background.">
+                  <figcaption class="board-info"><p class="board-sub">Hunter's Bow and Wahjawe:e</p><p>What do you hold? A heavy Mohawk war bow with flint-tipped arrows, and tomahawks. From Far Cry Primal I took the weight of the draw. Its loose reticle I left behind.</p></figcaption>
                 </figure>
                 <figure class="board">
-                  <div class="board-head"><span class="n">Board 03</span>
-<h3>Power</h3>
-<p class="board-sub">Call of the Murder</p>
-<p>What does your power feel like? Crows, and the dark figures who command them. From Assassin's Creed Revelations I took the stacks of summoned attackers. From Far Cry Primal's owl, the dive attack. I didn't want a summon that gets in your way.</p></div>
+                  <h3 class="board-title">Power Mood Board</h3>
                   <img src="img/en-board-power.webp" width="950" height="610" loading="lazy" alt="Power mood board: illustrations and game screenshots of crows, a large dark blue crow swooping through a forest, and dark painted figures.">
+                  <figcaption class="board-info"><p class="board-sub">Call of the Murder</p><p>What does your power feel like? Crows, and the dark figures who command them. From Assassin's Creed Revelations I took the stacks of summoned attackers. From Far Cry Primal's owl, the dive attack. I didn't want a summon that gets in your way.</p></figcaption>
                 </figure>
               </div>
             </section>
@@ -3291,6 +3337,17 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
                 <figure class="clip snd-clip"><video src="media/ud-track.mp4" poster="img/ud-track.webp" muted loop playsinline preload="none" aria-label="Trailer footage of a long track room where the maid rides and dashes along rails between hazards."></video><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"></button><figcaption><b>Track rooms</b> The run keeps its rhythm through a long set piece.</figcaption></figure>
               </div>
               <figure class="clip snd-clip"><video src="media/ud-pause.mp4" poster="img/ud-pause.webp" muted loop playsinline preload="none" aria-label="Trailer footage of the pause menu: a 3D vacuum the player spins and decorates with collected stickers."></video><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"></button><figcaption><b>Pause menu</b> The vacuum itself, spun in 3D and covered in your stickers.</figcaption></figure>
+              <div class="ud-music reveal">
+                <h3>The soundtrack</h3>
+                <p>Every track in the game is mine. Press play.</p>
+                <ol class="trk-list">
+                <li class="trk"><button class="trk-play" type="button" aria-label="Play Calm Before the Storm"></button><span class="trk-t">Calm Before the Storm</span><span class="trk-m"></span><span class="trk-time">0:00</span><span class="trk-bar" aria-hidden="true"><i></i></span><audio src="media/ud-music/calm_before_the_storm.mp3" preload="metadata"></audio></li>
+                <li class="trk"><button class="trk-play" type="button" aria-label="Play Coined"></button><span class="trk-t">Coined</span><span class="trk-m">90 BPM · E</span><span class="trk-time">0:00</span><span class="trk-bar" aria-hidden="true"><i></i></span><audio src="media/ud-music/coined_90_bpm_e.mp3" preload="metadata"></audio></li>
+                <li class="trk"><button class="trk-play" type="button" aria-label="Play Costco Line"></button><span class="trk-t">Costco Line</span><span class="trk-m">140 BPM · C minor</span><span class="trk-time">0:00</span><span class="trk-bar" aria-hidden="true"><i></i></span><audio src="media/ud-music/costco_line_140_bpm_cm.mp3" preload="metadata"></audio></li>
+                <li class="trk"><button class="trk-play" type="button" aria-label="Play Droplets"></button><span class="trk-t">Droplets</span><span class="trk-m">140 BPM · A minor</span><span class="trk-time">0:00</span><span class="trk-bar" aria-hidden="true"><i></i></span><audio src="media/ud-music/droplets_140_bpm_am.mp3" preload="metadata"></audio></li>
+                <li class="trk"><button class="trk-play" type="button" aria-label="Play Thieves"></button><span class="trk-t">Thieves</span><span class="trk-m">140 BPM · G minor</span><span class="trk-time">0:00</span><span class="trk-bar" aria-hidden="true"><i></i></span><audio src="media/ud-music/theives_140_bpm_gm.mp3" preload="metadata"></audio></li>
+                </ol>
+              </div>
             </section>
             <section class="chapter" id="ud-loop" data-stage="iterate" aria-labelledby="ud-loop-h">
               <p class="stage" aria-hidden="true"><i></i>Iterate</p>
@@ -3333,7 +3390,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
         <div class="case-bar"><a class="btn ghost close" href="#projects">← Back to projects</a></div>
         <header class="case-hero morph-target">
           <p class="eyebrow">Game jam · Diegetic surveillance UI</p>
-          <h1 id="ip-title" tabindex="-1">IPES
+          <h1 id="ip-title" tabindex="-1">I.P.E.S.
 <span class="sub">Intergalactic Prison Enforcement Simulator</span></h1>
           <p class="lede">You're the onboard AI of a space prison. Every piece of UI is the computer reading its prisoners: the camera frame, the profile card, the mood over a head.</p>
           <dl class="glance">
@@ -4079,5 +4136,17 @@ addEventListener('resize',()=>{place();fill();go()});addEventListener('load',()=
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(c);new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['data-project']});
 if(window.ResizeObserver)new ResizeObserver(()=>place()).observe(document.body);})();</script>
 <script>(()=>{const toc=document.querySelector('#case-nitro-guzzler .toc');if(!toc)return;const car=toc.querySelector('.toc-car');const move=()=>{const a=toc.querySelector('a[aria-current="true"]')||toc.querySelector('a');if(!a)return;car.style.setProperty('--car-y',a.offsetTop+'px');car.style.setProperty('--car-h',a.offsetHeight+'px');car.style.setProperty('--car-c',getComputedStyle(a).color)};new MutationObserver(move).observe(toc,{attributes:true,subtree:true,attributeFilter:['aria-current']});addEventListener('resize',move);setTimeout(move,300);})();</script>
+<script>
+(()=>{const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+document.querySelectorAll('#case-unduster .trk').forEach(li=>{const a=li.querySelector('audio'),b=li.querySelector('.trk-play'),bar=li.querySelector('.trk-bar'),fill=bar.querySelector('i'),tm=li.querySelector('.trk-time'),name=li.querySelector('.trk-t').textContent;
+const stop=()=>{li.classList.remove('on');b.setAttribute('aria-label','Play '+name)};
+a.addEventListener('loadedmetadata',()=>tm.textContent=fmt(a.duration));
+a.addEventListener('timeupdate',()=>{fill.style.width=(a.currentTime/a.duration*100||0)+'%';tm.textContent=fmt(a.currentTime)+' / '+fmt(a.duration)});
+a.addEventListener('pause',stop);a.addEventListener('ended',()=>{stop();const n=li.nextElementSibling;if(n)n.querySelector('.trk-play').click()});
+a.addEventListener('play',()=>{document.querySelectorAll('audio,video').forEach(o=>{if(o!==a&&!o.paused&&!o.muted)o.pause()});li.classList.add('on');b.setAttribute('aria-label','Pause '+name)});
+b.addEventListener('click',()=>a.paused?a.play():a.pause());
+bar.addEventListener('click',e=>{if(!a.duration)return;const r=bar.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration;if(a.paused)a.play()})});
+addEventListener('hashchange',()=>document.querySelectorAll('#case-unduster audio').forEach(a=>a.pause()))})();
+</script>
 </body>
 </html>
