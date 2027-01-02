@@ -1382,6 +1382,34 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
 /* keep the top bar pinned while a project is open (sticky breaks when the page behind is locked) */
 html.case-open .tabs{position:fixed!important;top:0;left:0;right:0;transform:none!important}
 html.case-open body{padding-top:var(--tabs-h,76px)}
+/* flowing steps: picture on one side, words on the other, stepping down a dashed spine */
+.ia-flow{position:relative;display:grid;gap:clamp(1.6rem,4vw,3.2rem);margin:1.6rem 0}
+.ia-flow::before{content:"";position:absolute;left:50%;top:.5rem;bottom:.5rem;border-left:2px dashed color-mix(in srgb,var(--accent) 45%,transparent);transform:translateX(-1px);pointer-events:none}
+.ia-step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;scroll-margin-top:5rem}
+.ia-step::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 0 14px color-mix(in srgb,var(--accent) 60%,transparent);transform:translate(-50%,-50%)}
+.ia-step.ia-flip>.ia-media{order:2}
+.ia-step .ia-media,.ia-step .ia-zoom,.ia-step .ia-mini{margin:0}
+.ia-step .ia-media img,.ia-step .ia-zoom img,.ia-step .ia-mini img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 12px 30px -12px rgba(0,0,0,.6)}
+.ia-step .ia-side{display:grid;gap:.9rem}
+.ia-step .ia-zoom{max-width:70%;justify-self:start}
+.ia-step .ia-zoom img{box-shadow:0 0 0 2px var(--accent),0 12px 30px -12px rgba(0,0,0,.6)}
+.ia-step .ia-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;align-items:end}
+.ia-step .ia-k{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;color:var(--accent);margin-bottom:.2rem}
+.ia-step h3{margin:0 0 .35rem;font-size:clamp(1.05rem,1rem + .4vw,1.35rem)}
+.ia-step p{margin:0}
+.ia-step:target .ia-media img{box-shadow:0 0 0 2px var(--accent),0 0 24px color-mix(in srgb,var(--accent) 55%,transparent)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.ia-step>.ia-media{animation:stepIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.ia-step.ia-flip>.ia-media{animation-name:stepInR}}}
+@keyframes stepIn{from{opacity:.2;transform:translateX(-28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes stepInR{from{opacity:.2;transform:translateX(28px) scale(.96)}to{opacity:1;transform:none}}
+@media (max-width:760px){.ia-flow::before{left:.45rem}.ia-step{grid-template-columns:1fr;padding-left:1.6rem;gap:.9rem}.ia-step::after{left:.45rem;top:1rem}.ia-step.ia-flip>.ia-media{order:0}.ia-step .ia-zoom{max-width:60%}}
+#case-noc-6000 .zooms{display:none}
+/* Enh: the turn from what it is to how it was made */
+.toc-sep{display:block;margin:.7rem 0 .2rem;padding-left:.6rem;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.how-band{position:relative;margin:clamp(2rem,5vw,3.5rem) 0;padding:clamp(1.2rem,3vw,2rem) clamp(1rem,3vw,2rem);border-radius:12px;background:linear-gradient(90deg,rgba(8,14,22,.82),rgba(8,14,22,.35)),url("img/en-forest.webp") center 40%/cover;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:0 0 30px -10px color-mix(in srgb,var(--accent) 50%,transparent)}
+.how-band span{display:block;font-family:var(--font-display);font-size:clamp(1.5rem,1.2rem + 1.6vw,2.6rem);color:#F3FBFF;letter-spacing:.02em}
+.how-band p{margin:.35rem 0 0;color:#D6E6F2;max-width:46ch}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -2081,6 +2109,10 @@ I recreated the menu to fit the original design intent and style.</li>
               <div class="clips clips-3 reveal"><figure class="clip"><video src="media/ng-plan-settings.mp4" poster="img/ng-plan-settings.webp" muted loop playsinline preload="none" aria-label="Flat prototype of the main menu. Picking a settings group spins the car: visual settings land on the hood, audio in the open trunk, accessibility on the side."></video><figcaption><b>Settings on the car</b> Hood, trunk and side, one turn of the car each.</figcaption></figure>
 <figure class="clip"><video src="media/ng-plan-crew.mp4" poster="img/ng-plan-crew.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Pit Crew. Each racer gets a card with their face, name, origin, relation and a lore tidbit, with an arrow to the next racer."></video><figcaption><b>Pit Crew</b> One card per racer: face, name, origin and a bit of lore.</figcaption></figure>
 <figure class="clip"><video src="media/ng-plan-ride.mp4" poster="img/ng-plan-ride.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Prep Ride. The car for W-Dawg slides in beside the racer info with a confirm button."></video><figcaption><b>Prep Ride</b> Pick a racer, see their car, confirm.</figcaption></figure></div>
+            <div class="ia-flow">
+<div class="ia-step"><figure class="ia-media"><img src="img/ng-graf-start.webp" alt="START drawn in graffiti letters with cyan neon outlines, a red shadow and a yellow spray backdrop." width="1110" height="800" loading="lazy"></figure><div class="ia-side"><figure class="ia-zoom"><img src="img/ng-graf-quit.webp" alt="QUIT drawn in stacked graffiti letters with pink neon outlines." width="370" height="555" loading="lazy"></figure><div class="ia-text"><h3>An earlier, graffiti take</h3>
+<p>Before the current menu art, I drew the menu words as graffiti pieces with neon edges.</p></div></div></div>
+</div>
             </section>
             <section class="chapter" id="ng-compass" data-stage="solution" aria-labelledby="ng-compass-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Solution</p>
@@ -2248,15 +2280,16 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
 <span>Audience testing, then playtests</span></a></nav></div>
         <div class="case-layout">
           <nav class="toc" aria-label="Enhshahtén:ti sections"><a href="#en-short">Sneak Peek</a>
-<a href="#en-hud">The HUD</a>
 <a href="#en-feel">Three levels</a>
-<a href="#en-flow">How it updates</a>
-<a href="#en-tests">Audience testing</a>
-<a href="#en-part">My part</a>
+<a href="#en-hud">The HUD</a>
+<span class="toc-sep" aria-hidden="true">How I made it</span>
 <a href="#en-story">My story</a>
 <a href="#en-boards">Mood boards</a>
 <a href="#en-color">Color</a>
-<a href="#en-review">Review</a></nav>
+<a href="#en-flow">How it updates</a>
+<a href="#en-tests">Audience testing</a>
+<a href="#en-review">Review</a>
+<a href="#en-part">My part</a></nav>
           <div class="chapters">
             <section class="chapter" id="en-short" data-stage="overview" aria-labelledby="en-short-h">
               <p class="stage" aria-hidden="true"><i></i>Overview</p>
@@ -2273,42 +2306,6 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
 <a href="#en-story">Read my story ↓</a></div>
               </div>
             </section>
-            <section class="chapter" id="en-hud" data-stage="solution" aria-labelledby="en-hud-h">
-              <p class="stage" aria-hidden="true"><i></i>Solution</p>
-              <h2 id="en-hud-h">Feather crosshair and HUD</h2>
-              <p>You're stuck in a corporate fever dream, so the HUD is high contrast against the snow, with soft edges that blur clean information into something dreamlike. Feathers stand for the crows, flint heads stand for your arrows, and your health is a fluid trapped in a container.</p>
-              <figure class="draw reveal en-xhair">
-                <div class="draw-stage"><img src="img/en-feather.webp" width="1000" height="600" loading="lazy" alt="The final crosshair: a blue grey fan of feathers shaped like an open collar, split into three plume sections, with a small dark star above it as the aim point."></div>
-                <ol class="draw-notes">
-                  <li data-box="22,54,55,40" data-at="2,10"><b>Three plumes</b> One section for each ability level. Each one shows its own cooldown.</li>
-                  <li data-box="43,46,13,13" data-at="64,20"><b>The aim point</b> A small dark star sits above the fan.</li>
-                </ol>
-                <figcaption><span>The final crosshair. The three plume sections show the cooldown for each level of ability.</span>
-<button class="draw-toggle" type="button" aria-pressed="true" aria-label="Hide notes"></button></figcaption>
-              </figure>
-              <figure class="draw reveal">
-                <div class="draw-stage"><img src="img/en-hud-ranged.webp" width="1600" height="900" loading="lazy" alt="HUD wireframe in bow mode on grey: a white smudged health container top left, a small feather crosshair in the center, four flint arrowhead icons bottom left, a drawn bow on the right and a smudged arrow count bottom right."></div>
-                <ol class="draw-notes">
-                  <li data-box="0,0,33,21" data-at="36,4"><b>Soul fluid</b> Your health, trapped in a container.</li>
-                  <li data-box="33,42,15,19" data-at="4,30"><b>Tight in bow mode</b> The lines stretch out as you draw and show the level with a glowing arc.</li>
-                  <li data-box="0,64,20,33" data-at="22,62"><b>Flint heads</b> Arrows left, shown as arrowheads.</li>
-                  <li data-box="69,64,31,36" data-at="72,36"><b>The count</b> A smudged number. Playtesters said it read like regular ammo.</li>
-                </ol>
-                <figcaption><span>Bow mode wireframe.</span>
-<button class="draw-toggle" type="button" aria-pressed="true" aria-label="Hide notes"></button></figcaption>
-              </figure>
-              <figure class="draw reveal">
-                <div class="draw-stage"><img src="img/en-hud-special.webp" width="1600" height="900" loading="lazy" alt="HUD wireframe in crow mode on grey: the feather crosshair spread wide around an enemy outlined in white with a small beak shape pointing down at them, a hand pointing from the left and the health container top left."></div>
-                <ol class="draw-notes">
-                  <li data-box="25,47,26,31" data-at="56,50"><b>Feathers open</b> The fan spreads around the target and glows for the level you picked.</li>
-                  <li data-box="37,28,13,34" data-at="56,24"><b>Marked</b> The target gets a white outline and a beak points at them from above.</li>
-                  <li data-box="10,52,16,48" data-at="2,28"><b>Point to send</b> Your hand comes up. On heavy, the bow goes away and both hands point.</li>
-                </ol>
-                <figcaption><span>Crow mode wireframe.</span>
-<button class="draw-toggle" type="button" aria-pressed="true" aria-label="Hide notes"></button></figcaption>
-              </figure>
-            </section>
-
             <section class="chapter" id="en-feel" data-stage="build" aria-labelledby="en-feel-h">
               <p class="stage" aria-hidden="true"><i></i>Build</p>
               <h2 id="en-feel-h">Three levels of attack and damage</h2>
@@ -2426,7 +2423,115 @@ Nothing</li></ul></div></div>
               </div>
               <p class="small">The three crow-special Niagara systems in Unreal's preview, light to large. In the build, the larger levels spawned too small and the on-hit call broke, so these show the VFX as designed.</p>
             </section>
-
+            <section class="chapter" id="en-hud" data-stage="solution" aria-labelledby="en-hud-h">
+              <p class="stage" aria-hidden="true"><i></i>Solution</p>
+              <h2 id="en-hud-h">Feather crosshair and HUD</h2>
+              <p>You're stuck in a corporate fever dream, so the HUD is high contrast against the snow, with soft edges that blur clean information into something dreamlike. Feathers stand for the crows, flint heads stand for your arrows, and your health is a fluid trapped in a container.</p>
+              <figure class="draw reveal en-xhair">
+                <div class="draw-stage"><img src="img/en-feather.webp" width="1000" height="600" loading="lazy" alt="The final crosshair: a blue grey fan of feathers shaped like an open collar, split into three plume sections, with a small dark star above it as the aim point."></div>
+                <ol class="draw-notes">
+                  <li data-box="22,54,55,40" data-at="2,10"><b>Three plumes</b> One section for each ability level. Each one shows its own cooldown.</li>
+                  <li data-box="43,46,13,13" data-at="64,20"><b>The aim point</b> A small dark star sits above the fan.</li>
+                </ol>
+                <figcaption><span>The final crosshair. The three plume sections show the cooldown for each level of ability.</span>
+<button class="draw-toggle" type="button" aria-pressed="true" aria-label="Hide notes"></button></figcaption>
+              </figure>
+              <figure class="draw reveal">
+                <div class="draw-stage"><img src="img/en-hud-ranged.webp" width="1600" height="900" loading="lazy" alt="HUD wireframe in bow mode on grey: a white smudged health container top left, a small feather crosshair in the center, four flint arrowhead icons bottom left, a drawn bow on the right and a smudged arrow count bottom right."></div>
+                <ol class="draw-notes">
+                  <li data-box="0,0,33,21" data-at="36,4"><b>Soul fluid</b> Your health, trapped in a container.</li>
+                  <li data-box="33,42,15,19" data-at="4,30"><b>Tight in bow mode</b> The lines stretch out as you draw and show the level with a glowing arc.</li>
+                  <li data-box="0,64,20,33" data-at="22,62"><b>Flint heads</b> Arrows left, shown as arrowheads.</li>
+                  <li data-box="69,64,31,36" data-at="72,36"><b>The count</b> A smudged number. Playtesters said it read like regular ammo.</li>
+                </ol>
+                <figcaption><span>Bow mode wireframe.</span>
+<button class="draw-toggle" type="button" aria-pressed="true" aria-label="Hide notes"></button></figcaption>
+              </figure>
+              <figure class="draw reveal">
+                <div class="draw-stage"><img src="img/en-hud-special.webp" width="1600" height="900" loading="lazy" alt="HUD wireframe in crow mode on grey: the feather crosshair spread wide around an enemy outlined in white with a small beak shape pointing down at them, a hand pointing from the left and the health container top left."></div>
+                <ol class="draw-notes">
+                  <li data-box="25,47,26,31" data-at="56,50"><b>Feathers open</b> The fan spreads around the target and glows for the level you picked.</li>
+                  <li data-box="37,28,13,34" data-at="56,24"><b>Marked</b> The target gets a white outline and a beak points at them from above.</li>
+                  <li data-box="10,52,16,48" data-at="2,28"><b>Point to send</b> Your hand comes up. On heavy, the bow goes away and both hands point.</li>
+                </ol>
+                <figcaption><span>Crow mode wireframe.</span>
+<button class="draw-toggle" type="button" aria-pressed="true" aria-label="Hide notes"></button></figcaption>
+              </figure>
+            </section>
+            <div class="how-band" role="separator" aria-label="How I made it"><span>How I made it</span>
+<p>That's what plays. Here's how it got there, from the story to the tests.</p></div>
+            <section class="chapter" id="en-story" data-stage="reflect" aria-labelledby="en-story-h">
+              <p class="stage" aria-hidden="true"><i></i>Reflect</p>
+              <h2 id="en-story-h">My story</h2>
+              <p>Enhshahtén:ti is a tribute. It leans a lot on Assassin's Creed III and Connor, Ratonhnhaké:ton, from years of watching my older cousins play it. A little Severance went in too, in the idea that it's all in your head and they're testing you. The bow comes from Far Cry Primal, because its draw felt so good.</p>
+              <p>The feel comes from my own time outdoors. I've gone out alone or with the dogs and lived along a river for a few days. That feeling of knowing the land and moving on it like a predator is what I wanted to build, along with the quiet moments in stealth action games where you just take in the world.</p>
+            </section>
+            <section class="chapter" id="en-boards" aria-labelledby="en-boards-h">
+              <h2 id="en-boards-h">Research mood boards</h2>
+              <p>Each board answers a different question. Click any board to see it bigger.</p>
+              <div class="boards reveal">
+                <figure class="board">
+                  <div class="board-head"><span class="n">Board 01</span>
+<h3>Style</h3>
+<p>How should the whole thing look? It leans on the Animus from the first Assassin's Creed, which is also a corporate machine you're trapped in. Misty whites, blue greys and grid lines. The palette strip at the top became the UI palette.</p></div>
+                  <img src="img/en-board-style.webp" width="1092" height="620" loading="lazy" alt="Style mood board: misty white and blue grey Assassin's Creed screenshots on a white grid background, with a strip of eight palette swatches from near white to dark slate across the top.">
+                </figure>
+                <figure class="board">
+                  <div class="board-head"><span class="n">Board 02</span>
+<h3>Physical Weapon</h3>
+<p class="board-sub">Hunter's Bow and Wahjawe:e</p>
+<p>What do you hold? A heavy Mohawk war bow with flint-tipped arrows, and tomahawks. From Far Cry Primal I took the weight of the draw. Its loose reticle I left behind.</p></div>
+                  <img src="img/en-board-weapon.webp" width="970" height="616" loading="lazy" alt="Physical Weapon mood board: a wooden bow, arrow sketches, an archer silhouette, ornate pipe tomahawks and decorated war clubs on a misty blue background.">
+                </figure>
+                <figure class="board">
+                  <div class="board-head"><span class="n">Board 03</span>
+<h3>Power</h3>
+<p class="board-sub">Call of the Murder</p>
+<p>What does your power feel like? Crows, and the dark figures who command them. From Assassin's Creed Revelations I took the stacks of summoned attackers. From Far Cry Primal's owl, the dive attack. I didn't want a summon that gets in your way.</p></div>
+                  <img src="img/en-board-power.webp" width="950" height="610" loading="lazy" alt="Power mood board: illustrations and game screenshots of crows, a large dark blue crow swooping through a forest, and dark painted figures.">
+                </figure>
+              </div>
+            </section>
+            <section class="chapter" id="en-color" data-stage="plan" aria-labelledby="en-color-h">
+              <p class="stage" aria-hidden="true"><i></i>Plan</p>
+              <h2 id="en-color-h">HUD and world palettes</h2>
+              <p>The HUD lives in strict blue greys. The greys in the middle are for near misses and hits. Grey fits a world where you're freezing and losing consciousness. The blues stand out against the reds, yellows and tans of the French soldiers, and against the deep cool tones of the winter forest.</p>
+              <p class="pal-label">HUD</p>
+              <ul class="swatches reveal" aria-label="HUD palette. Activate a swatch to copy its hex code.">
+                <li><button class="swatch" type="button" data-hex="#FEFCFB"><i style="background:#FEFCFB"></i>
+<span>#FEFCFB</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#E3FBFF"><i style="background:#E3FBFF"></i>
+<span>#E3FBFF</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#A4AFC3"><i style="background:#A4AFC3"></i>
+<span>#A4AFC3</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#C8DCEB"><i style="background:#C8DCEB"></i>
+<span>#C8DCEB</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#9CB7CC"><i style="background:#9CB7CC"></i>
+<span>#9CB7CC</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#52677F"><i style="background:#52677F"></i>
+<span>#52677F</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#38495C"><i style="background:#38495C"></i>
+<span>#38495C</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#2D3A4B"><i style="background:#2D3A4B"></i>
+<span>#2D3A4B</span></button></li>
+              </ul>
+              <p class="pal-label">Environment</p>
+              <ul class="swatches reveal" aria-label="Environment palette. Activate a swatch to copy its hex code.">
+                <li><button class="swatch" type="button" data-hex="#C1C4C2"><i style="background:#C1C4C2"></i>
+<span>#C1C4C2</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#768394"><i style="background:#768394"></i>
+<span>#768394</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#6768A8"><i style="background:#6768A8"></i>
+<span>#6768A8</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#836693"><i style="background:#836693"></i>
+<span>#836693</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#475F81"><i style="background:#475F81"></i>
+<span>#475F81</span></button></li>
+                <li><button class="swatch" type="button" data-hex="#1A1A22"><i style="background:#1A1A22"></i>
+<span>#1A1A22</span></button></li>
+              </ul>
+            <figure class="clip wide"><img src="img/en-forest.webp" alt="Snowy pine forest in the editor, deep blue shadows across white snow." width="1023" height="816" loading="lazy"><figcaption><b>The world, in editor</b> Cold whites and deep blues for the forest.</figcaption></figure>
+            </section>
             <section class="chapter" id="en-flow" data-stage="plan" aria-labelledby="en-flow-h">
               <p class="stage" aria-hidden="true"><i></i>Plan</p>
               <h2 id="en-flow-h">HUD feedback in four beats</h2>
@@ -2473,7 +2578,6 @@ The feathers go black and the glow drains into grey smoke.</li>
 The smoke clears and the glow slowly charges back up.</li></ol>
 <p class="fl-note">From Prof. Cagle: give it a signifier when it hits full power, like a sound or a flash.</p></div></div>
             </section>
-
             <section class="chapter" id="en-tests" data-stage="test" aria-labelledby="en-tests-h">
               <p class="stage" aria-hidden="true"><i></i>Test</p>
               <h2 id="en-tests-h">Audience testing</h2>
@@ -2502,7 +2606,18 @@ For the heavy shot, pull the FOV back as you draw and snap it forward on release
 Testers couldn't tell if the HUD was a visor or in your head. So the answer was to blur that line even more. Mix the fog with static.</li>
               </ul>
             </section>
-
+            <section class="chapter" id="en-review" data-stage="result" aria-labelledby="en-review-h">
+              <p class="stage" aria-hidden="true"><i></i>Result</p>
+              <h2 id="en-review-h">Faculty review</h2>
+              <blockquote class="review reveal">
+                <p>"This is a really interesting theme that I want you to lean into as hard as possible. Good references. … Your HUD concepting is super solid and, honestly, makes this project one that I'm excited to see how it gets implemented."</p>
+                <footer>Prof. Cagle, faculty</footer>
+              </blockquote>
+              <blockquote class="review reveal">
+                <p>"Great setting and good starting ambience. Animation when enemy notices you is great, small SFX with every attack. … Arrows sticking out is a good touch. … Camera shake is good. … Lots of good use with audio work."</p>
+                <footer>Mika Lewis, TA</footer>
+              </blockquote>
+            </section>
             <section class="chapter" id="en-part" data-stage="role" aria-labelledby="en-part-h">
               <p class="stage" aria-hidden="true"><i></i>My role</p>
               <h2 id="en-part-h">My contributions</h2>
@@ -2522,125 +2637,6 @@ Testers couldn't tell if the HUD was a visor or in your head. So the answer was 
                 <li><a class="contrib-link" href="#en-tests"><span class="cl-t">Ran qualitative audience testing on the pitch and early builds, then more playtests once it was playable.</span>
 <span class="cl-go" aria-hidden="true">See it →</span></a></li>
               </ul>
-            </section>
-
-            <section class="chapter" id="en-story" data-stage="reflect" aria-labelledby="en-story-h">
-              <p class="stage" aria-hidden="true"><i></i>Reflect</p>
-              <h2 id="en-story-h">My story</h2>
-              <p>Enhshahtén:ti is a tribute. It leans a lot on Assassin's Creed III and Connor, Ratonhnhaké:ton, from years of watching my older cousins play it. A little Severance went in too, in the idea that it's all in your head and they're testing you. The bow comes from Far Cry Primal, because its draw felt so good.</p>
-              <p>The feel comes from my own time outdoors. I've gone out alone or with the dogs and lived along a river for a few days. That feeling of knowing the land and moving on it like a predator is what I wanted to build, along with the quiet moments in stealth action games where you just take in the world.</p>
-            </section>
-            <section class="chapter story-sec" id="en-well" data-stage="research" aria-labelledby="en-well-h">
-              <h3 id="en-well-h"><span class="story-n">01</span>
-What went well</h3>
-              <p>The core design held up. From the first pitch to the final build I barely had to iterate on it. The look I was chasing landed too. People called it dreamy, cold and ethereal, which is exactly where I was aiming.</p>
-              <p>All three levels of both attacks worked, each with its own custom sound, VFX and art. Damage reads on the enemy itself. As you hit them, their soul fills up and you take it. And watching a tester yell "He noticed me!" told me the enemy behavior was reading.</p>
-            </section>
-            <section class="chapter story-sec" id="en-tricky" aria-labelledby="en-tricky-h">
-              <h3 id="en-tricky-h"><span class="story-n">02</span>
-What was tricky</h3>
-              <p>Scope, and everyone knew it. Prof. Cagle's first notes on the pitch said it was overscoped, and he warned me the bow would take way more time than I thought. I pushed anyway because I loved the idea. I designed far past the brief: the story, the who and the why, the environment, the snow, the quiet moments. The end turned into a huge push and a crunch.</p>
-              <p>Some of it didn't make it.</p>
-              <ul class="pts">
-                <li>The final <em>UI animations</em> never went in.</li>
-                <li>The crow VFX graded well but broke in the build.</li>
-                <li>The build <em>crashed the morning of grading</em>, and I had to fall back to my older submission.</li>
-                <li>The rest held up on its own, so I still got a good grade.</li>
-              </ul>
-              <p>I also got ahead of myself. Every time I finished a system or a section, I gave it an art pass right away, before other areas even worked. I did that on purpose. I'd read that a project that looks good early keeps you wanting to work on it. It did keep me motivated. But it spent time the functionality needed.</p>
-            </section>
-            <section class="chapter story-sec" id="en-through" aria-labelledby="en-through-h">
-              <h3 id="en-through-h"><span class="story-n">03</span>
-What I worked through</h3>
-              <p>The brief was about feedback. The template we were given was hard to work with, though, so real feedback meant building the functionality too. It was practice for studio work, fitting into someone else's template and design patterns, even ones I didn't fully understand yet. I also cut the war hatchet I'd planned, since the brief didn't ask for it, and put that time into the three levels.</p>
-              <p>I sorted every <a href="#en-tests">test note</a> into what I could act on and what was way too much for the time I had. The biggest change was the crosshair. The feather fan became the cooldown too, with one plume for each ability level, so the thing you aim with tells you what's ready.</p>
-              <p>With no team to hand things to, I had to pick my battles. Sound got priority, because a playtester was right. It can look rough as long as it sounds like it's tearing through the air. That showed in review, where the TA called out the audio work.</p>
-            </section>
-            <section class="chapter story-sec" id="en-next" aria-labelledby="en-next-h">
-              <h3 id="en-next-h"><span class="story-n">04</span>
-What I'll carry forward</h3>
-              <p>I don't have to carry all of it. Even on a simple project I can choose to simplify, and spend the early design time on what the brief needs and leave the world for later.</p>
-              <p>Next project, every system works before any of them gets polish. Early art can still happen as one timeboxed pass.</p>
-              <p>And the UI goes in early, even if it's ugly. I spent this project planning to focus on UI and ended up doing it last. Next time the HUD works first, so testers react to the real thing.</p>
-            </section>
-            <section class="chapter" id="en-boards" aria-labelledby="en-boards-h">
-              <h2 id="en-boards-h">Research mood boards</h2>
-              <p>Each board answers a different question. Click any board to see it bigger.</p>
-              <div class="boards reveal">
-                <figure class="board">
-                  <div class="board-head"><span class="n">Board 01</span>
-<h3>Style</h3>
-<p>How should the whole thing look? It leans on the Animus from the first Assassin's Creed, which is also a corporate machine you're trapped in. Misty whites, blue greys and grid lines. The palette strip at the top became the UI palette.</p></div>
-                  <img src="img/en-board-style.webp" width="1092" height="620" loading="lazy" alt="Style mood board: misty white and blue grey Assassin's Creed screenshots on a white grid background, with a strip of eight palette swatches from near white to dark slate across the top.">
-                </figure>
-                <figure class="board">
-                  <div class="board-head"><span class="n">Board 02</span>
-<h3>Physical Weapon</h3>
-<p class="board-sub">Hunter's Bow and Wahjawe:e</p>
-<p>What do you hold? A heavy Mohawk war bow with flint-tipped arrows, and tomahawks. From Far Cry Primal I took the weight of the draw. Its loose reticle I left behind.</p></div>
-                  <img src="img/en-board-weapon.webp" width="970" height="616" loading="lazy" alt="Physical Weapon mood board: a wooden bow, arrow sketches, an archer silhouette, ornate pipe tomahawks and decorated war clubs on a misty blue background.">
-                </figure>
-                <figure class="board">
-                  <div class="board-head"><span class="n">Board 03</span>
-<h3>Power</h3>
-<p class="board-sub">Call of the Murder</p>
-<p>What does your power feel like? Crows, and the dark figures who command them. From Assassin's Creed Revelations I took the stacks of summoned attackers. From Far Cry Primal's owl, the dive attack. I didn't want a summon that gets in your way.</p></div>
-                  <img src="img/en-board-power.webp" width="950" height="610" loading="lazy" alt="Power mood board: illustrations and game screenshots of crows, a large dark blue crow swooping through a forest, and dark painted figures.">
-                </figure>
-              </div>
-            </section>
-
-            <section class="chapter" id="en-color" data-stage="plan" aria-labelledby="en-color-h">
-              <p class="stage" aria-hidden="true"><i></i>Plan</p>
-              <h2 id="en-color-h">HUD and world palettes</h2>
-              <p>The HUD lives in strict blue greys. The greys in the middle are for near misses and hits. Grey fits a world where you're freezing and losing consciousness. The blues stand out against the reds, yellows and tans of the French soldiers, and against the deep cool tones of the winter forest.</p>
-              <p class="pal-label">HUD</p>
-              <ul class="swatches reveal" aria-label="HUD palette. Activate a swatch to copy its hex code.">
-                <li><button class="swatch" type="button" data-hex="#FEFCFB"><i style="background:#FEFCFB"></i>
-<span>#FEFCFB</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#E3FBFF"><i style="background:#E3FBFF"></i>
-<span>#E3FBFF</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#A4AFC3"><i style="background:#A4AFC3"></i>
-<span>#A4AFC3</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#C8DCEB"><i style="background:#C8DCEB"></i>
-<span>#C8DCEB</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#9CB7CC"><i style="background:#9CB7CC"></i>
-<span>#9CB7CC</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#52677F"><i style="background:#52677F"></i>
-<span>#52677F</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#38495C"><i style="background:#38495C"></i>
-<span>#38495C</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#2D3A4B"><i style="background:#2D3A4B"></i>
-<span>#2D3A4B</span></button></li>
-              </ul>
-              <p class="pal-label">Environment</p>
-              <ul class="swatches reveal" aria-label="Environment palette. Activate a swatch to copy its hex code.">
-                <li><button class="swatch" type="button" data-hex="#C1C4C2"><i style="background:#C1C4C2"></i>
-<span>#C1C4C2</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#768394"><i style="background:#768394"></i>
-<span>#768394</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#6768A8"><i style="background:#6768A8"></i>
-<span>#6768A8</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#836693"><i style="background:#836693"></i>
-<span>#836693</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#475F81"><i style="background:#475F81"></i>
-<span>#475F81</span></button></li>
-                <li><button class="swatch" type="button" data-hex="#1A1A22"><i style="background:#1A1A22"></i>
-<span>#1A1A22</span></button></li>
-              </ul>
-            </section>
-
-            <section class="chapter" id="en-review" data-stage="result" aria-labelledby="en-review-h">
-              <p class="stage" aria-hidden="true"><i></i>Result</p>
-              <h2 id="en-review-h">Faculty review</h2>
-              <blockquote class="review reveal">
-                <p>"This is a really interesting theme that I want you to lean into as hard as possible. Good references. … Your HUD concepting is super solid and, honestly, makes this project one that I'm excited to see how it gets implemented."</p>
-                <footer>Prof. Cagle, faculty</footer>
-              </blockquote>
-              <blockquote class="review reveal">
-                <p>"Great setting and good starting ambience. Animation when enemy notices you is great, small SFX with every attack. … Arrows sticking out is a good touch. … Camera shake is good. … Lots of good use with audio work."</p>
-                <footer>Mika Lewis, TA</footer>
-              </blockquote>
             </section>
 
           </div>
@@ -2833,6 +2829,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="stage" aria-hidden="true"><i></i>Iterate</p>
               <h2 id="cs-next-h">What changed</h2>
               <p>Feedback said the all-dark version felt <em>too Matrix</em> and too teal. Now each project page gets <em>its own colors</em>, and these five only carry the shared frame: the top bar, the home page and the menus. The jobs stayed the same, so nothing had to be retested.</p>
+            <figure class="clip wide"><img src="img/cs-3d-concept.webp" alt="Glossy chrome ribbons in teal and salmon, twisting out of a black background." width="1600" height="781" loading="lazy"><figcaption><b>Earlier 3D concept</b> A render in the site's colors, from when the site was going to be more 3D.</figcaption></figure>
             </section>
           </div>
         </div>
@@ -2874,6 +2871,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p>The vacuum does two things. A click <em>sucks</em> you toward a point, and holding the other button <em>blows</em> you away from it. The whole team chased one goal: runs smooth enough that players fall into a flow state and start speedrunning. That meant tight controls, levels that ramp up without a wall, and feedback on every move.</p>
               <figure class="clip snd-clip"><video src="media/ud-manor.mp4" poster="img/ud-manor.webp" muted loop playsinline preload="none" aria-label="Trailer footage of the maid chaining vacuum dashes up through the manor's rooms, with the game's music and sound effects."></video><button class="snd" type="button" aria-pressed="false" aria-label="Turn sound on"></button><figcaption><b>Flow</b> Dash, suck and blow, chained without a stop.</figcaption></figure>
             
+            <figure class="clip wide"><img src="img/ud-app.webp" alt="In-game job application for UnDuster in a browser window, a pixel-art hand pointing at the name field." width="1600" height="898" loading="lazy"><figcaption><b>In game</b> The UnDuster job application.</figcaption></figure>
             </section>
             <section class="chapter" id="ud-role" data-stage="role" aria-labelledby="ud-role-h">
               <p class="stage" aria-hidden="true"><i></i>My role</p>
@@ -2974,12 +2972,12 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="stage" aria-hidden="true"><i></i>Wireframe</p>
               <h2 id="ip-layout-h">What the player needs at a glance</h2>
               <p>I started from the list of what you have to know without looking for it: camera number, room name, time of day, the schedule, a minimap, and the guard ability with its cooldown.</p>
-              <div class="clips clips-2 reveal"><figure class="clip"><img src="img/ipes-rough.webp" alt="Rough layout board with sticky notes: camera number top left, scrolling time with schedule on the left, room name bottom left, camera feed in the center, minimap top right, guard ability and cooldown bottom right." width="1168" height="702" loading="lazy"><figcaption><b>Rough</b> Just the pieces and where they roughly live.</figcaption></figure>
-<figure class="clip"><img src="img/ipes-greybox.webp" alt="Greybox layout: camera feed in the center, previous, current and next schedule blocks down the left beside a scrolling time bar, minimap top right, camera number and room name, locked prisoner info and a guard button bottom right." width="1277" height="775" loading="lazy"><figcaption><b>Greybox</b> The schedule scrolls down the left: previous, current, and the next one faded.</figcaption></figure></div>
-              <ul class="pts">
-                <li>Click an inmate and their profile locks into the corner, with an outline on them in the feed.</li>
-                <li>The guard button greys out and goes see-through while it's on cooldown.</li>
-              </ul>
+<div class="ia-flow">
+<div class="ia-step"><figure class="ia-media"><img src="img/ipes-rough.webp" alt="Rough layout board with sticky notes for camera number, scrolling time and schedule, room name, camera feed, minimap and guard ability." width="1168" height="702" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>Rough</h3>
+<p>Just the pieces, and roughly where each one lives around the camera feed.</p></div></div></div>
+<div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-greybox.webp" alt="Greybox layout with the camera feed in the center, schedule blocks down the left, minimap top right, prisoner info and guard button bottom right." width="1277" height="775" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Greybox</h3>
+<p>The schedule scrolls down the left: the last block, the current one, and the next one faded. Click an inmate and their profile locks into the corner, with an outline on them in the feed. The guard button greys out and goes see-through while it cools down.</p></div></div></div>
+</div>
             </section>
             <section class="chapter" id="ip-refs" data-stage="x" aria-labelledby="ip-refs-h">
               <p class="stage" aria-hidden="true"><i></i>Research</p>
@@ -2992,13 +2990,17 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <section class="chapter" id="ip-calls" data-stage="x" aria-labelledby="ip-calls-h">
               <p class="stage" aria-hidden="true"><i></i>Decisions</p>
               <h2 id="ip-calls-h">Design calls</h2>
-              <ul class="pts">
-                <li>The minimap shows rooms you can't use. The station feels lived in, and you see the places you'd expect a prison to have.</li>
-                <li>The abilities are named <em>Lockdown</em> for the cell doors and <em>Target</em> for a guard search. The guards search an inmate because you told them to. If they find nothing, they get mad at you, which gives the cooldown a reason in the story.</li>
-                <li>Mood bubbles spawn where two inmates met and trail after them as they walk to their next task. You can read how it went without tracking them.</li>
-              </ul>
-              <div class="clips clips-2 reveal"><figure class="clip"><img src="img/ipes-map.webp" alt="Top-down greybox of the ring-shaped station: an outer ring joined by a bridge to the central block." width="540" height="540" loading="lazy"><figcaption><b>Station</b> The ring station from above.</figcaption></figure>
-<figure class="clip"><img src="img/ipes-level.webp" alt="Floor plan sketches: cell blocks A and B around a courtyard, the mess hall, security and the library inside an octagonal wall." width="892" height="750" loading="lazy"><figcaption><b>Floor plan</b> Cell blocks, courtyard, mess hall, library.</figcaption></figure></div>
+<div class="ia-flow">
+<div class="ia-step"><figure class="ia-media"><img src="img/ipes-map.webp" alt="Top-down greybox of the ring-shaped station." width="540" height="540" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>A minimap with rooms you can't use</h3>
+<p>The darkened rooms are places you can't enter yet: meeting rooms, release rooms, holding cells, a guard room to break into. They make the station feel lived in and leave room for more game later. In play, the guard room is just where guards respawn.</p></div></div></div>
+<div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-moods.webp" alt="Unity scene of orange inmates in a hall, with hand-drawn angry and happy faces floating above their heads." width="1600" height="921" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Moods over their heads</h3>
+<p>When two inmates bump into each other, a mood pops up over their heads. The first bump decides if they like each other, and each bump after pushes further that way, until it ends in an escape or a murder. The bubble spawns where they met and trails after them, so you can read how it went without following them.</p></div></div></div>
+<div class="ia-step"><figure class="ia-media"><img src="img/ipes-card-4.webp" alt="In-game inmate profile: ID 15, David Carter, crime: Galactic Credit Embezzlement, with a blue camera tint." width="326" height="327" loading="lazy"></figure><div class="ia-side"><div class="ia-strip"><figure class="ia-mini"><img src="img/ipes-card-1.webp" alt="Greybox profile card with placeholder text." width="330" height="283" loading="lazy"></figure><figure class="ia-mini"><img src="img/ipes-card-2.webp" alt="Profile card with a bold Crime label." width="313" height="280" loading="lazy"></figure><figure class="ia-mini"><img src="img/ipes-card-3.webp" alt="Profile card placed in the world with real text." width="313" height="338" loading="lazy"></figure></div><div class="ia-text"><span class="ia-k">03</span><h3>The profile card</h3>
+<p>Hover an inmate and their card floats up in the world: photo, ID, name and crime. It started as grey boxes and placeholder text, then took on the camera look.</p></div></div></div>
+<div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-level.webp" alt="Floor plan sketches of cell blocks, courtyard, mess hall and library." width="892" height="750" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">04</span><h3>The station</h3>
+<p>Cell blocks A and B around the courtyard, the mess hall, security and the library, inside one ring.</p></div></div></div>
+</div>
+            <p>The abilities are <em>Lockdown</em> for the cell doors and <em>Target</em> for a guard search. The guards search an inmate because you told them to. If they find nothing, they get mad at you, which gives the cooldown a reason in the story.</p>
             </section>
             <section class="chapter" id="ip-aliens" data-stage="x" aria-labelledby="ip-aliens-h">
               <p class="stage" aria-hidden="true"><i></i>Style guide</p>
@@ -3041,6 +3043,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
           <nav class="toc" aria-label="Sections"><a href="#no-intro">Intro + menu</a>
 <a href="#no-refs">Mood boards</a>
 <a href="#no-hud">The HUD</a>
+<a href="#no-pass2">Second pass</a>
 <a href="#no-map">The map</a>
 <a href="#no-fx">Next</a></nav>
           <div class="chapters">
@@ -3059,17 +3062,36 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <figure class="clip wide"><img src="img/noc-mood2.webp" alt="Second mood board: a green radar HUD, segmented ring gauges, hand-drawn panel sketches and Bionicle builds for the creature." width="1115" height="727" loading="lazy"><figcaption><b>Board two</b> Radar, rings, and the creature.</figcaption></figure>
             </section>
             <section class="chapter" id="no-hud" data-stage="x" aria-labelledby="no-hud-h">
-              <p class="stage" aria-hidden="true"><i></i>The HUD</p>
+              <p class="stage" aria-hidden="true"><i></i>First pass</p>
               <h2 id="no-hud-h">Every module, zoomed in</h2>
-              <p>The HUD is split into modules placed out in the world, and each one fades out when it doesn't matter.</p>
+              <p>I split the HUD into modules so it reads like an operating system balancing many systems, one you could customize like a real OS. Each module sits out in the world and fades when it doesn't matter.</p>
               <figure class="clip wide hud-map"><div class="pinwrap"><img src="img/noc-hud.webp" alt="HUD sketch over a grey mountain scene, with five labelled green modules." width="1920" height="1080" loading="lazy"><a class="pin" href="#no-z-sunrise" style="left:16%;top:25%">1</a><a class="pin" href="#no-z-hunt" style="left:34%;top:11%">2</a><a class="pin" href="#no-z-session" style="left:87%;top:21%">3</a><a class="pin" href="#no-z-cross" style="left:50%;top:69%">4</a><a class="pin" href="#no-z-spear" style="left:90%;top:76%">5</a></div><figcaption><b>The full layout</b> Tap a number to jump to its close-up.</figcaption></figure>
-              <div class="zooms">
-<figure class="zoom" id="no-z-sunrise"><span class="zn">1</span><img src="img/noc-z-sunrise.webp" alt="Close-up of the Sunrise Module sketch." width="900" height="766" loading="lazy"><figcaption><b>Sunrise Module</b> Shows the moons rising. It telescopes and turns to show how much mission time is left.</figcaption></figure>
-<figure class="zoom" id="no-z-hunt"><span class="zn">2</span><img src="img/noc-z-hunt.webp" alt="Close-up of the Time since last hunt sketch." width="900" height="405" loading="lazy"><figcaption><b>Time since last hunt</b> A banner across the top that counts up from your last hunt.</figcaption></figure>
-<figure class="zoom" id="no-z-session"><span class="zn">3</span><img src="img/noc-z-session.webp" alt="Close-up of the Time into session + View direction sketch." width="900" height="698" loading="lazy"><figcaption><b>Time into session + View direction</b> The mission clock, with a globe that shows where you're facing.</figcaption></figure>
-<figure class="zoom" id="no-z-cross"><span class="zn">4</span><img src="img/noc-z-cross.webp" alt="Close-up of the Crosshair + rangefinder sketch." width="900" height="969" loading="lazy"><figcaption><b>Crosshair + rangefinder</b> The crosshair widens after a miss and tightens when it's ready, with a slight throb so the robot feels alive. The rangefinder ticks at 5, 10, 15, 25 and 50 meters and cuts into the terrain like a construction laser.</figcaption></figure>
-<figure class="zoom" id="no-z-spear"><span class="zn">5</span><img src="img/noc-z-spear.webp" alt="Close-up of the Spear Status Display sketch." width="769" height="283" loading="lazy"><figcaption><b>Spear Status Display</b> The spear's state, tucked in the bottom right.</figcaption></figure>
-              </div>
+<div class="ia-flow">
+<div class="ia-step" id="no-z-sunrise"><figure class="ia-media"><img src="img/noc-z-sunrise.webp" alt="Close-up of the Sunrise Module sketch." width="900" height="766" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>Sunrise Module</h3>
+<p>Shows the moons rising. It telescopes and turns to show how much mission time is left.</p></div></div></div>
+<div class="ia-step ia-flip" id="no-z-hunt"><figure class="ia-media"><img src="img/noc-z-hunt.webp" alt="Close-up of the Time since last hunt sketch." width="900" height="405" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Time since last hunt</h3>
+<p>A banner across the top that counts up from your last hunt.</p></div></div></div>
+<div class="ia-step" id="no-z-session"><figure class="ia-media"><img src="img/noc-z-session.webp" alt="Close-up of the Time in mission sketch." width="900" height="698" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">03</span><h3>Time in mission</h3>
+<p>Extra flair that makes the HUD feel closer to an operating system.</p></div></div></div>
+<div class="ia-step ia-flip" id="no-z-cross"><figure class="ia-media"><img src="img/noc-z-cross.webp" alt="Close-up of the Crosshair + rangefinder sketch." width="900" height="969" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">04</span><h3>Crosshair + rangefinder</h3>
+<p>The crosshair tracks distance from you, to use with the distance module on the radar. It widens after a miss, tightens when it's ready, and throbs a little so the robot feels alive. The rangefinder cuts into the terrain like a construction laser, ticking at 5, 10, 15, 25 and 50 meters.</p></div></div></div>
+<div class="ia-step" id="no-z-spear"><figure class="ia-media"><img src="img/noc-z-spear.webp" alt="Close-up of the Spear Status Display sketch." width="769" height="283" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">05</span><h3>Spear Status Display</h3>
+<p>The spear's state, tucked in the bottom right.</p></div></div></div>
+</div>
+            </section>
+            <section class="chapter" id="no-pass2" data-stage="x" aria-labelledby="no-pass2-h">
+              <p class="stage" aria-hidden="true"><i></i>Second pass</p>
+              <h2 id="no-pass2-h">A sharper second layout</h2>
+              <p>The scanner tells you something is there, but not where or which way. That keeps the leviathan's hunt tense without a radar on screen.</p>
+              <figure class="clip wide"><img src="img/noc-hud2.webp" alt="Second HUD layout in color: LWD Scanner, Compass Harp, VDt, Viewfinder, RangeFinder and Status Module labelled over a warm mountain scene." width="1920" height="1080" loading="lazy"><figcaption><b>Second pass</b> Every module named, with a first color pass.</figcaption></figure>
+<div class="ia-flow">
+<div class="ia-step"><figure class="ia-media"><img src="img/noc-z-lwd.webp" alt="Sketch of the Local Water Density readout: three numbers for 0–25, 25–50 and 50–100 meters." width="900" height="335" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>LWD Scanner</h3>
+<p>Local water density in three depth bands: 0 to 25, 25 to 50 and 50 to 100 meters. Think of them as three half globes under the water that don't track anything above it. Shifts in mass at each depth hint at secrets and fish pools, and a big change sets off a warning that danger is close.</p></div></div></div>
+<div class="ia-step ia-flip"><figure class="ia-media"><img src="img/noc-z-viewfinder.webp" alt="Viewfinder sketch: tick-marked side rails between a curved compass above and an elliptical compass below, with ping marks inside." width="1100" height="903" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Viewfinder + Compass Harp</h3>
+<p>The compass harp curves across the top, and the viewfinder between the rails carries your pings.</p></div></div></div>
+<div class="ia-step"><figure class="ia-media"><img src="img/noc-z-status.webp" alt="Status module sketch: an M-3-RL tag, a glitching shell icon and a Gr00pr tag." width="590" height="878" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">03</span><h3>Status Module</h3>
+<p>Status readouts in the bottom right. The radar itself stays in the world, not on the HUD.</p></div></div></div>
+</div>
             </section>
             <section class="chapter" id="no-map" data-stage="x" aria-labelledby="no-map-h">
               <p class="stage" aria-hidden="true"><i></i>Trade-off</p>
