@@ -484,7 +484,7 @@ figcaption{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.02em;li
 .atlas-bg{height:clamp(7rem,24vw,19rem)}
 .projects .inner,#resume .inner{position:relative;isolation:isolate;padding-top:clamp(3.5rem,11vw,9rem)}
 @media (min-width:1320px){section.projects{width:min(1800px,94vw);margin-inline:calc((100% - min(1800px,94vw))/2)}.projects .inner{max-width:none}}
-@media (min-width:1100px){.deck{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (min-width:1280px){.deck{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .pts{margin:0;padding-left:1.1rem;display:grid;gap:.45rem}
 .pts li::marker{color:var(--accent)}
 p strong,li strong{font-weight:700;color:var(--ink)}
@@ -1291,8 +1291,6 @@ html{font-size:clamp(106%,0.9rem + 0.55vw,140%)}
 :root:not([data-project]) .intro-actions .btn{box-shadow:0 0 0 1px rgba(99,217,217,.5),0 0 14px rgba(99,217,217,.32)}
 :root:not([data-project]) .intro-actions .btn:hover{box-shadow:0 0 0 1px rgba(180,237,237,.75),0 0 22px rgba(99,217,217,.5)}
 /* project files lift off the background with a turquoise glow */
-:root:not([data-project]) .deck .file-face{box-shadow:0 0 0 1px rgba(99,217,217,.28),0 14px 36px rgba(5,19,19,.6),0 0 22px rgba(99,217,217,.22)!important}
-:root:not([data-project]) .deck .file:hover .file-face{box-shadow:0 0 0 1px rgba(180,237,237,.55),0 20px 44px rgba(5,19,19,.7),0 0 32px rgba(99,217,217,.4)!important}
 
 /* Cohesive Shader: olive and amber, painted */
 :root{--sh-bg:#0B0C05;--sh-panel:#16180A;--sh-tab:#2C3012;--sh-ink:#ECE8C9;--sh-ink2:#C2BD92;--sh-rule:#3A3E1C;--sh-accent:#E0A33A}
@@ -1320,6 +1318,28 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
 @media (min-width:1100px){.intro-copy{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}.intro-actions{flex-wrap:nowrap}}
 @media (min-width:561px){.nav .tab{font-size:clamp(.74rem,.55rem + .28vw,.95rem)!important;margin-inline:clamp(.35rem,.9vw,.75rem)!important}}
 @media (min-width:561px) and (max-width:1699px){.tab-name small{display:none}}
+/* home cards: each file gets its own world's rim, a bevelled edge set into the face */
+.file[data-p="nitro-guzzler"]{--rim:#FF3DF5;--rim2:#00F0FF}
+.file[data-p="minecraft-project"]{--rim:#6FCB45;--rim2:#8A5A2B}
+.file[data-p="chain-of-jewels"]{--rim:#E8BB5C;--rim2:#A8472F}
+.file[data-p="unduster"]{--rim:#F2B33D;--rim2:#D9356B}
+.file[data-p="enshahtenti"]{--rim:#CFF6FF;--rim2:#6F8FAE}
+.file[data-p="shower-fight"]{--rim:#7CFF6B;--rim2:#2F7A35}
+.file[data-p="shader"]{--rim:#F0A83A;--rim2:#8A9A2A}
+.file[data-p="color-system"]{--rim:#63D9D9;--rim2:#B3262B}
+.deck .file-face{overflow:hidden;border-radius:14px!important;border:3px solid;border-color:color-mix(in srgb,var(--rim,#63D9D9) 85%,#fff) color-mix(in srgb,var(--rim,#63D9D9) 60%,#000) color-mix(in srgb,var(--rim,#63D9D9) 40%,#000) color-mix(in srgb,var(--rim,#63D9D9) 75%,#fff);
+  background-image:radial-gradient(120% 60% at 0% 100%,color-mix(in srgb,var(--rim2,#63D9D9) 22%,transparent),transparent 70%),radial-gradient(120% 50% at 100% 0%,color-mix(in srgb,var(--rim,#63D9D9) 14%,transparent),transparent 70%)!important;
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rim,#63D9D9) 30%,#000),inset 0 10px 18px -6px rgba(0,0,0,.55),inset 0 -8px 16px -8px color-mix(in srgb,var(--rim2,#63D9D9) 45%,transparent),0 0 24px -4px color-mix(in srgb,var(--rim,#63D9D9) 45%,transparent),0 16px 36px -14px rgba(0,0,0,.7)!important}
+.deck .file:hover .file-face,.deck .file:focus-visible .file-face{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rim,#63D9D9) 30%,#000),inset 0 10px 18px -6px rgba(0,0,0,.55),inset 0 -8px 16px -8px color-mix(in srgb,var(--rim2,#63D9D9) 55%,transparent),0 0 38px 0 color-mix(in srgb,var(--rim,#63D9D9) 60%,transparent),0 22px 44px -14px rgba(0,0,0,.75)!important}
+.deck .file-media{border-radius:10px 10px 0 0;overflow:hidden}
+.deck .file-tab{border-radius:8px 8px 0 0!important;border:2px solid color-mix(in srgb,var(--rim,#63D9D9) 70%,#000)!important;border-bottom:0!important;background:color-mix(in srgb,var(--rim,#63D9D9) 22%,#071414)!important;color:color-mix(in srgb,var(--rim,#63D9D9) 55%,#fff)!important}
+.deck .file .chip{border-color:var(--rim,currentColor)!important}
+.deck .file .open{color:var(--rim,var(--f-acc))!important}
+/* role / team / engine sit on one line with their value */
+.deck .file-body{container-type:inline-size}
+.deck .file-more dl{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;gap:.3rem .45rem!important;align-items:baseline}
+.deck .file-more dt{margin:0!important;white-space:nowrap;font-size:max(10.5px,min(.62rem,3.6cqi))!important;letter-spacing:.08em!important}
+.deck .file-more dd{margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(.82rem,5.1cqi)!important}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1411,7 +1431,7 @@ section#resume{width:min(1600px,94vw)!important;max-width:none!important;margin-
 <dt>Team</dt>
 <dd>31 · the Grease Monkeys</dd>
 <dt>Tools</dt>
-<dd>UE 5.5, Blueprints, Sequencer, UMG</dd></dl>
+<dd>UE 5.5, Blueprints, UMG</dd></dl>
                 <span class="open">Open file</span>
               </span>
             </span>
@@ -3291,18 +3311,21 @@ document.addEventListener('pause',e=>{const v=e.target;if(v.tagName==='VIDEO'&&!
 <script>
 (()=>{const c=document.getElementById('bgfx');if(!c)return;const x=c.getContext('2d');const root=document.documentElement;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,D,P=[],raf=0,t0=performance.now();
-function sprite(col){const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,col);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return s}
-const teal=sprite('rgba(99,217,217,.9)'),red=sprite('rgba(190,40,40,.9)');
-function size(){D=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
-const g=W<700?26:34;P=[];for(let yy=-g;yy<H+g;yy+=g)for(let xx=-g;xx<W+g;xx+=g){P.push({x:xx+(Math.random()-.5)*g*.9,y:yy+(Math.random()-.5)*g*.9,red:Math.random()<.08,j:Math.random()*6.28})}}
-function frame(now){raf=0;if(root.dataset.project||document.hidden)return;const t=(now-t0)/1000;x.clearRect(0,0,W,H);
-const per=8,ph=(t%per)/per,wy=-120+ph*(H*.75),fade=Math.sin(Math.PI*Math.min(1,ph*1.05)),drift=still?0:t*10;
-for(const p of P){let y=(p.y+drift)%(H+60);if(y<-30)y+=H+60;
-let g=0;if(!still){const d=(y-(wy+60*Math.sin(p.x/340+t*.5)))/120;g=Math.exp(-d*d)*fade}
-const r=1.5+9*g+.5*Math.sin(t*1.3+p.j),a=.09+.5*g;x.globalAlpha=a;x.drawImage(p.red?red:teal,p.x-r,y-r,r*2,r*2)}
-x.globalAlpha=1;if(!still)raf=requestAnimationFrame(frame)}
-function go(){if(!raf)raf=requestAnimationFrame(frame)}
-size();go();addEventListener('resize',()=>{size();go()});document.addEventListener('visibilitychange',go);
+function sprite(col,hard){const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);if(hard){r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.18,col);r.addColorStop(.5,'rgba(0,0,0,0)')}else{r.addColorStop(0,col);r.addColorStop(.45,col.replace(/[\d.]+\)$/,'0.35)'));r.addColorStop(1,'rgba(0,0,0,0)')}g.fillStyle=r;g.fillRect(0,0,64,64);return s}
+const mist=sprite('rgba(120,225,225,.9)'),mist2=sprite('rgba(180,237,237,.9)'),spark=sprite('rgba(170,245,245,1)',1),red=sprite('rgba(200,50,50,.9)',1);
+let last=performance.now();
+function size(){D=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+function spawn(n,fy,t){for(let i=0;i<n&&P.length<1400;i++){const px=Math.random()*W,k=Math.random();const kind=k<.84?0:k<.97?1:2;
+P.push({x:px,y:fy+38*Math.sin(px/300+t*.7)+(Math.random()-.5)*36,vx:(Math.random()-.5)*36,vy:50+Math.random()*90,age:0,life:1.6+Math.random()*1.8,s0:kind?1+Math.random()*2.5:3+Math.random()*8,grow:kind?1:2.5+Math.random()*3.5,a0:kind?.55+Math.random()*.4:.07+Math.random()*.1,kind,j:Math.random()*6.28,img:kind==2?red:kind==1?spark:(Math.random()<.5?mist:mist2)})}}
+function frame(now){raf=0;if(root.dataset.project||document.hidden){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+const per=8,ph=(t%per)/per;if(ph<.8){spawn(Math.round(W*dt*.9),-60+ph/.8*(H*.62),t)}
+x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+for(let i=P.length-1;i>=0;i--){const p=P[i];p.age+=dt;if(p.age>p.life){P.splice(i,1);continue}
+p.vy*=1-.6*dt;p.vx+=Math.sin(t*1.7+p.j+p.y*.01)*14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const u=p.age/p.life;
+const r=p.s0*(1+(p.grow-1)*u);let a=p.a0*Math.sin(Math.PI*u);if(p.kind)a*=.55+.45*Math.sin(t*9+p.j);x.globalAlpha=Math.max(0,a);x.drawImage(p.img,p.x-r,p.y-r,r*2,r*2)}
+x.globalAlpha=1;x.globalCompositeOperation='source-over';raf=requestAnimationFrame(frame)}
+function go(){if(!still&&!raf)raf=requestAnimationFrame(frame)}
+size();if(!still)go();addEventListener('resize',()=>{size();if(!still)go()});if(!still){document.addEventListener('visibilitychange',go);}
 new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['data-project']});})();
 </script>
 </body>
