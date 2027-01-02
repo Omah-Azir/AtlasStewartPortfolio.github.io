@@ -1521,6 +1521,26 @@ figcaption b,p strong,li strong{font-weight:500!important}
 #views .tldr.has-bgvid>:last-child:nth-child(even){grid-column:1/-1}
 #views .tldr.has-bgvid>:last-child:nth-child(even) p{font-size:1.12em}
 }
+/* the title now lives in the header plate, so the repeat under the tag is for screen readers only (IPES keeps its full name) */
+.deck .file:not([data-p="ipes"]) .file-title{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* shorter hero buttons */
+.intro-actions .btn,.resume-actions .btn{padding:.5rem 1.15rem!important;min-height:0!important;line-height:1.25!important}
+/* blinking type caret after Contact */
+.type-caret{display:inline-block;width:.55em;height:1em;margin-left:.2em;vertical-align:-.12em;background:currentColor;animation:caret 1.05s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.type-caret{animation:none;opacity:.7}}
+/* résumé buttons sit above the page */
+.resume .resume-actions{margin:0 0 1rem!important;justify-content:center;display:flex;gap:.6rem;flex-wrap:wrap}
+/* contact rows: straight full-length dividers, no rounded corners */
+.contact-list li{border-radius:0!important}
+.contact-list,.resume,.tool,.glance,.contrib,.compass-panel{background-image:none!important}
+@media (min-width:561px){.contact-list li{margin-inline:-1.2rem;padding-inline:1.2rem!important}}
+@media (max-width:560px){.contact-list li{margin-inline:-.7rem;padding-inline:.7rem!important}}
+/* arrows drift with your scroll */
+:root:not([data-project]) body::after{background-position:center calc(var(--scrollY,0px) * .45)!important}
+/* slow rain at the bottom of the page */
+#rainfx{position:absolute;left:0;width:100%;height:100vh;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+:root[data-project] #rainfx{display:none}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1559,7 +1579,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
       <a class="tab" href="#about" data-sec="about">About</a>
       <a class="tab" href="#projects" data-sec="projects">Projects</a>
       <a class="tab" href="#resume" data-sec="resume">Résumé</a>
-      <a class="tab" href="#contact" data-sec="contact">Contact</a>
+      <a class="tab" href="#contact" data-sec="contact">Contact<span class="type-caret" aria-hidden="true"></span></a>
     </nav>
   </div>
 </header>
@@ -1578,7 +1598,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           <div class="intro-actions">
             <a class="btn" href="#projects">See my work ↓</a>
             <a class="btn ghost" href="#resume">Résumé ↓</a>
-            <a class="btn ghost" href="#contact">Contact</a>
+            <a class="btn ghost" href="#contact">Contact<span class="type-caret" aria-hidden="true"></span></a>
           </div>
           <div class="hire">
             <p class="hire-h">Why hire me <span>· Open to UI + UX internships</span></p>
@@ -1733,7 +1753,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sf-fight.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sf-fight.mp4" muted loop playsinline preload="none" poster="img/sf-fight.webp"></video></span>
             <span class="file-body">
-              <span class="chip">Feedback arc</span>
+              <span class="chip">Three acts, one button</span>
               <span class="file-title">Shower Fight</span>
               <span class="file-line">A brutal close-quarters fight, built on one button.</span>
               <span class="file-more"><dl><dt>Role</dt>
@@ -1751,7 +1771,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sh-closeup.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sh-look.mp4" muted loop playsinline preload="none" poster="img/sh-look.webp"></video></span>
             <span class="file-body">
-              <span class="chip">Cohesive style</span>
+              <span class="chip">Horror look · UE5</span>
               <span class="file-title">Cohesive Shader</span>
               <span class="file-line">One shader that pulls mismatched objects into one painted look.</span>
               <span class="file-more"><dl><dt>Role</dt>
@@ -1815,10 +1835,10 @@ figcaption b,p strong,li strong{font-weight:500!important}
         </div>
         <aside class="resume reveal" aria-labelledby="resume-title">
           <h3 id="resume-title" class="sr-only">My résumé</h3>
-          <a class="resume-view" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open my résumé PDF in a new tab"><img class="resume-img" src="img/resume-preview.webp" width="900" height="1164" loading="lazy" alt="Atlas Stewart's résumé: UI + UX Designer. Design experience on Nitro Guzzler, Chain of Jewels, Repente and UnDuster, teaching at DigiPen Open World, education, awards and skills."><span class="resume-cover" aria-hidden="true"><span class="open-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Open résumé</span></span></span>
-          </a>
           <p class="resume-actions"><a class="btn" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener">Open PDF ↗</a>
 <a class="btn ghost" href="https://drive.google.com/uc?export=download&id=1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4" rel="noopener">Download PDF ↓</a></p>
+          <a class="resume-view" href="https://drive.google.com/file/d/1YiB4TUytKC5HxxYsFp5sX9tJaJlAxgy4/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open my résumé PDF in a new tab"><img class="resume-img" src="img/resume-preview.webp" width="900" height="1164" loading="lazy" alt="Atlas Stewart's résumé: UI + UX Designer. Design experience on Nitro Guzzler, Chain of Jewels, Repente and UnDuster, teaching at DigiPen Open World, education, awards and skills."><span class="resume-cover" aria-hidden="true"><span class="open-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Open résumé</span></span></span>
+          </a>
         </aside>
       </div>
 
@@ -3160,7 +3180,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="stage" aria-hidden="true"><i></i>First look</p>
               <h2 id="no-intro-h">Intro and main menu</h2>
               <p>The studio cards play, then the menu panels lower in on their cables.</p>
-              <div class="clips clips-2 reveal"><figure class="clip"><video src="media/noc-intro.mp4" poster="img/noc-intro.webp" muted loop playsinline preload="none" aria-label="A hanging light bulb lights up to read Bright Light Studios, then Blackened Production Company, then grey panels lower on cables and stack into the menu."></video><figcaption><b>Intro</b> Two studio cards first.</figcaption></figure>
+              <div class="clips clips-2 reveal"><figure class="clip"><video src="media/noc-intro.mp4" poster="img/noc-intro.webp" muted loop playsinline preload="none" aria-label="A hanging light bulb lights up to read Bright Light Studios, then Blackened Production Company, then grey panels lower on cables and stack into the menu."></video><figcaption><b>Intro</b> The full intro, sped up.</figcaption></figure>
 <figure class="clip"><video src="media/noc-menu.mp4" poster="img/noc-menu.webp" muted loop playsinline preload="none" aria-label="The hanging menu: Play, Settings, Credits and Exit. Settings opens out of the Play bar, and Exit asks to confirm."></video><figcaption><b>Menu</b> Settings opens out of the Play bar. Exit asks first.</figcaption></figure></div>
             </section>
             <section class="chapter" id="no-refs" data-stage="x" aria-labelledby="no-refs-h">
@@ -3683,6 +3703,7 @@ document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',e=>{e.pr
 document.addEventListener('pause',e=>{const v=e.target;if(v.tagName==='VIDEO'&&!v.muted&&v.closest('.snd-clip')){v.muted=true;const b=v.parentElement.querySelector('.snd');if(b){b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Turn sound on')}}},true);
 </script>
 <canvas id="bgfx" aria-hidden="true"></canvas>
+<canvas id="rainfx" aria-hidden="true"></canvas>
 <script>
 (()=>{const c=document.getElementById('bgfx');if(!c)return;const x=c.getContext('2d');const root=document.documentElement;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,D,P=[],raf=0,t0=performance.now();
@@ -3707,5 +3728,20 @@ new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['data-pr
 <script>(()=>{const t=document.getElementById('tabs');if(!t)return;const set=()=>{if(!document.documentElement.classList.contains('case-open'))document.documentElement.style.setProperty('--tabs-h',t.offsetHeight+'px')};set();addEventListener('resize',set);if(window.ResizeObserver)new ResizeObserver(set).observe(t)})();</script>
 <script>(()=>{const go=()=>document.querySelectorAll('.deck .file').forEach(f=>{const t=f.querySelector('.file-title'),h=f.querySelector('.file-tab');if(!t||!h)return;const c=getComputedStyle(t);['fontFamily','fontStyle','fontStretch'].forEach(k=>h.style[k]=c[k]);h.style.letterSpacing=c.letterSpacing});document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go();})();</script>
 <script>(()=>{const fit=()=>document.querySelectorAll('.deck .file-tab .ft-t').forEach(t=>{const box=t.parentElement;const avail=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)*2;if(avail<=0)return;t.style.fontSize='40px';const w=t.scrollWidth;let fs=40*avail*0.94/w;fs=Math.max(14,Math.min(fs,46));t.style.fontSize=fs+'px'});const run=()=>requestAnimationFrame(fit);(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(run);addEventListener('resize',run);if(window.ResizeObserver){const d=document.querySelector('.deck');d&&new ResizeObserver(run).observe(d)}})();</script>
+<script>(()=>{const root=document.documentElement;let t=0;const upd=()=>{t=0;root.style.setProperty('--scrollY',scrollY+'px')};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd)},{passive:true});upd();
+const c=document.getElementById('rainfx');if(!c)return;const x=c.getContext('2d');const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,D,P=[],raf=0,vis=false,last=performance.now();
+function place(){const b=document.body;c.style.top=(b.scrollHeight-innerHeight)+'px';D=Math.min(devicePixelRatio||1,1.5);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
+function sprite(col,hard){const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,hard?'rgba(255,255,255,1)':col);r.addColorStop(hard?.2:.45,col);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return s}
+const soft=sprite('rgba(120,225,225,.55)'),hard=sprite('rgba(170,245,245,.9)',1),red=sprite('rgba(200,60,60,.8)',1);
+function drop(y){const k=Math.random();return{x:Math.random()*W,y:y??Math.random()*H,vy:14+Math.random()*26,sway:Math.random()*6.28,r:k<.7?6+Math.random()*16:1.5+Math.random()*3,img:k<.7?soft:(Math.random()<.1?red:hard),a:k<.7?.12+Math.random()*.18:.5+Math.random()*.4,tw:Math.random()*6.28}}
+function fill(){P=[];const n=Math.round(W/9);for(let i=0;i<n;i++)P.push(drop())}
+function frame(now){raf=0;if(!vis||root.dataset.project||document.hidden){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+for(const p of P){p.y+=p.vy*dt;p.x+=Math.sin(t*.6+p.sway)*8*dt;if(p.y>H+20){Object.assign(p,drop(-20))}const a=p.a*(p.img===soft?1:.6+.4*Math.sin(t*3+p.tw));x.globalAlpha=a;x.drawImage(p.img,p.x-p.r,p.y-p.r*1.6,p.r*2,p.r*3.2)}
+x.globalAlpha=1;x.globalCompositeOperation='source-over';raf=requestAnimationFrame(frame)}
+const go=()=>{if(!raf&&!still)raf=requestAnimationFrame(frame)};
+place();fill();if(still){vis=true;last=performance.now();frame(last)}
+addEventListener('resize',()=>{place();fill();go()});addEventListener('load',()=>{place()});
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(c);new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['data-project']});
+if(window.ResizeObserver)new ResizeObserver(()=>place()).observe(document.body);})();</script>
 </body>
 </html>
