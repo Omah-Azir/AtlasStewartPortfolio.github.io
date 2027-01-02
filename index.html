@@ -1283,7 +1283,7 @@ html{font-size:clamp(106%,0.9rem + 0.55vw,140%)}
 .deck .file-tab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
 /* home: a wave of 2D particles that swells and shrinks as it flows down the page */
 #bgfx{position:absolute;left:0;top:0;width:100%;height:110vh;z-index:0;pointer-events:none;display:block;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%)}
-:root:not([data-project]) body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23B4EDED' stop-opacity='.16'/><stop offset='.55' stop-color='%2363D9D9' stop-opacity='.05'/><stop offset='1' stop-color='%2363D9D9' stop-opacity='.1'/></linearGradient></defs><path d='M40 50 L130 130 L220 50 L220 88 L130 168 L40 88 Z' fill='url(%23g)' stroke='%23B4EDED' stroke-opacity='.32' stroke-width='1.5' stroke-linejoin='round'/><path d='M46 56 L130 131' stroke='white' stroke-opacity='.35' stroke-width='1'/></svg>") 0 0/260px 220px repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 35%,#000 50%,transparent 65%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 35%,#000 50%,transparent 65%,transparent 100%);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:glassWave 9s linear infinite}
+:root:not([data-project]) body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='420' viewBox='0 0 1200 420'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23B4EDED' stop-opacity='.15'/><stop offset='.5' stop-color='%2363D9D9' stop-opacity='.04'/><stop offset='1' stop-color='%2363D9D9' stop-opacity='.11'/></linearGradient><linearGradient id='e' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23B4EDED' stop-opacity='0'/><stop offset='.5' stop-color='%23E6FFFF' stop-opacity='.55'/><stop offset='1' stop-color='%23B4EDED' stop-opacity='0'/></linearGradient></defs><path d='M40 60 L600 300 L1160 60 L1160 150 L600 390 L40 150 Z' fill='url(%23g)' stroke='%23B4EDED' stroke-opacity='.28' stroke-width='2' stroke-linejoin='round'/><path d='M60 72 L600 303 L1140 72' fill='none' stroke='url(%23e)' stroke-width='2'/><path d='M600 300 L600 390' stroke='%23B4EDED' stroke-opacity='.3' stroke-width='2'/><circle cx='600' cy='300' r='5' fill='%23E6FFFF' fill-opacity='.5'/></svg>") center top/min(1400px,110vw) auto repeat-y;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 35%,#000 50%,transparent 65%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 35%,#000 50%,transparent 65%,transparent 100%);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:glassWave 9s linear infinite}
 @keyframes glassWave{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0%;mask-position:0 0%}}
 @media (prefers-reduced-motion:reduce){:root:not([data-project]) body::after{animation:none;opacity:.35}}
 :root[data-project] #bgfx{display:none}
@@ -1453,6 +1453,26 @@ figcaption b,p strong,li strong{font-weight:500!important}
 .deck .file-tab .ft-n{font-size:clamp(1.5rem,1.1rem + 1vw,2.2rem);line-height:1;font-weight:700;color:color-mix(in srgb,var(--rim,#fff) 45%,#fff);text-shadow:0 0 14px color-mix(in srgb,var(--rim,#63D9D9) 80%,transparent),0 2px 0 rgba(0,0,0,.35)}
 .deck .file-tab .ft-t{font-size:clamp(.82rem,.7rem + .3vw,1.02rem);line-height:1.2;font-weight:var(--fx-weight,600);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .deck .file-face{flex:1}
+@font-face{font-family:'Kremlin';src:url('fonts/kremlin.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Abduction2002';src:url('fonts/abduction.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'LEDLIGHT';src:url('fonts/ledlight.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Acidic';src:url('fonts/acidic.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Beech';src:url('fonts/beech.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Amhara';src:url('fonts/amhara.woff2') format('woff2');font-display:swap}
+/* per-card display fonts */
+.file[data-p="shader"]{--card-font:'Kremlin'}
+.file[data-p="ipes"]{--card-font:'Abduction2002'}
+.file[data-p="color-system"]{--card-font:'LEDLIGHT'}
+.file[data-p="shower-fight"]{--card-font:'Acidic'}
+.file[data-p="enshahtenti"]{--card-font:'Beech'}
+.file[data-p="unduster"]{--card-font:'Amhara'}
+.deck .file[data-p="shader"] :is(.file-tab,.file-title),.deck .file[data-p="ipes"] :is(.file-tab,.file-title),.deck .file[data-p="color-system"] :is(.file-tab,.file-title),.deck .file[data-p="shower-fight"] :is(.file-tab,.file-title),.deck .file[data-p="enshahtenti"] :is(.file-tab,.file-title),.deck .file[data-p="unduster"] :is(.file-tab,.file-title){font-family:var(--card-font),var(--font-display)!important;font-style:normal!important;font-stretch:100%!important}
+.deck .file[data-p="ipes"] .file-title,.deck .file[data-p="shower-fight"] .file-title,.deck .file[data-p="color-system"] .file-title,.deck .file[data-p="shader"] .file-title{letter-spacing:.06em!important}
+/* header tucks under the card top, like a plate sliding out from underneath */
+.deck .file-tab{margin:0 12px -20px!important;width:auto!important;padding:.6rem .7rem calc(.6rem + 20px)!important;z-index:0;border-radius:18px 18px 10px 10px!important}
+.deck .file-face{position:relative;z-index:1}
+.deck .file-tab .ft-t{display:block;width:100%;white-space:nowrap;text-align:center;letter-spacing:.2em;line-height:1.05;font-size:1.4rem;font-weight:inherit;text-transform:uppercase}
+.deck .file[data-p="unduster"] .file-tab .ft-t,.deck .file[data-p="enshahtenti"] .file-tab .ft-t{text-transform:none}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1531,7 +1551,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
       <h2 id="projects-title" class="sr-only">Projects</h2>
       <div class="deck" role="list">
         <a role="listitem" class="file" data-p="nitro-guzzler" href="#nitro-guzzler" aria-label="Nitro Guzzler. I'm Creative Director and UI + UX designer on this 31-person racing experience. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">01</span><span class="ft-t">3D main menu</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">3D main menu</span></span>
           <span class="file-face">
             <span class="file-media cover-ng" aria-hidden="true"><img src="img/ng-title-poster.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/ng-title-loop.mp4" muted loop playsinline preload="none" poster="img/ng-title-poster.webp"></video></span>
             <span class="file-body">
@@ -1551,7 +1571,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="minecraft-project" href="#minecraft-project" aria-label="MC UI Redesign. An inventory redesign, where I was the sole UI + UX designer, that was shown at Mojang. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">02</span><span class="ft-t">Mojang</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Mojang</span></span>
           <span class="file-face">
             <span class="file-media"><img src="img/mc-ingame.webp" alt="" width="1600" height="900" loading="lazy" style="object-position:center"></span>
             <span class="file-body">
@@ -1569,7 +1589,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="chain-of-jewels" href="#chain-of-jewels" aria-label="Chain of Jewels. Style guide built from a moodboard, then a full game UI in Figma. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">03</span><span class="ft-t">Case study</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Case study</span></span>
           <span class="file-face">
             <span class="file-media"><img src="img/coj-main-menu.webp" alt="" width="1600" height="736" loading="lazy"></span>
             <span class="file-body">
@@ -1589,7 +1609,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="unduster" href="#unduster" aria-label="UnDuster. A vacuum platformer on Steam built for flow, where I did UX sound design and composed the music. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">04</span><span class="ft-t">Shipped</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Shipped</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/ud-dungeon.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/ud-dungeon.mp4" muted loop playsinline preload="none" poster="img/ud-dungeon.webp"></video></span>
             <span class="file-body">
@@ -1607,7 +1627,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="ipes" href="#ipes" aria-label="IPES, Intergalactic Prison Enforcement Simulator. Run a space prison through its cameras. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">05</span><span class="ft-t">Game jam</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Game jam</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/ipes-moods.webp" alt="" width="1600" height="921" loading="lazy"></span>
             <span class="file-body">
@@ -1625,7 +1645,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="noc-6000" href="#noc-6000" aria-label="NOC-6000. A robot's HUD as a hologram out in the world. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">06</span><span class="ft-t">Diegetic HUD</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Diegetic HUD</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/noc-intro.mp4" muted loop playsinline preload="none" poster="img/noc-intro.webp"></video></span>
             <span class="file-body">
@@ -1643,7 +1663,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="enshahtenti" href="#enshahtenti" aria-label="Enhshahtén:ti. A solo first-person combat feel and HUD project with three levels of two attack modes. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">07</span><span class="ft-t">Combat feel</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Combat feel</span></span>
           <span class="file-face">
             <span class="file-media"><img src="img/en-idle.webp" alt="" width="960" height="540" loading="lazy"><video class="hover-vid" src="media/en-hover.mp4" muted loop playsinline preload="none" poster="img/en-idle.webp"></video></span>
             <span class="file-body">
@@ -1661,7 +1681,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="shower-fight" href="#shower-fight" aria-label="Shower Fight. A brutal close-quarters fight in a cramped bathroom, built on one button. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">08</span><span class="ft-t">Feedback arc</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Feedback arc</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sf-fight.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sf-fight.mp4" muted loop playsinline preload="none" poster="img/sf-fight.webp"></video></span>
             <span class="file-body">
@@ -1679,7 +1699,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="shader" href="#shader" aria-label="Cohesive Shader. A shader that pulls mismatched objects into one painted style. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">09</span><span class="ft-t">Shader</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Shader</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sh-closeup.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sh-look.mp4" muted loop playsinline preload="none" poster="img/sh-look.webp"></video></span>
             <span class="file-body">
@@ -1697,7 +1717,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-n">10</span><span class="ft-t">Color system</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Color system</span></span>
           <span class="file-face">
             <span class="file-media"><img src="img/cs-3d-concept.webp" alt="" width="1600" height="781" loading="lazy" style="object-position:center"></span>
             <span class="file-body">
@@ -3644,5 +3664,6 @@ new MutationObserver(go).observe(root,{attributes:true,attributeFilter:['data-pr
 </script>
 <script>(()=>{const t=document.getElementById('tabs');if(!t)return;const set=()=>{if(!document.documentElement.classList.contains('case-open'))document.documentElement.style.setProperty('--tabs-h',t.offsetHeight+'px')};set();addEventListener('resize',set);if(window.ResizeObserver)new ResizeObserver(set).observe(t)})();</script>
 <script>(()=>{const go=()=>document.querySelectorAll('.deck .file').forEach(f=>{const t=f.querySelector('.file-title'),h=f.querySelector('.file-tab');if(!t||!h)return;const c=getComputedStyle(t);['fontFamily','fontStyle','fontStretch'].forEach(k=>h.style[k]=c[k]);h.style.letterSpacing=c.letterSpacing});document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go();})();</script>
+<script>(()=>{const fit=()=>document.querySelectorAll('.deck .file-tab .ft-t').forEach(t=>{const box=t.parentElement;const avail=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)*2;if(avail<=0)return;t.style.fontSize='40px';const w=t.scrollWidth;let fs=40*avail*0.94/w;fs=Math.max(14,Math.min(fs,46));t.style.fontSize=fs+'px'});const run=()=>requestAnimationFrame(fit);(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(run);addEventListener('resize',run);if(window.ResizeObserver){const d=document.querySelector('.deck');d&&new ResizeObserver(run).observe(d)}})();</script>
 </body>
 </html>
