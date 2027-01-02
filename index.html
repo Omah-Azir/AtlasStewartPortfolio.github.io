@@ -1410,6 +1410,10 @@ html.case-open body{padding-top:var(--tabs-h,76px)}
 .how-band{position:relative;margin:clamp(2rem,5vw,3.5rem) 0;padding:clamp(1.2rem,3vw,2rem) clamp(1rem,3vw,2rem);border-radius:12px;background:linear-gradient(90deg,rgba(8,14,22,.82),rgba(8,14,22,.35)),url("img/en-forest.webp") center 40%/cover;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:0 0 30px -10px color-mix(in srgb,var(--accent) 50%,transparent)}
 .how-band span{display:block;font-family:var(--font-display);font-size:clamp(1.5rem,1.2rem + 1.6vw,2.6rem);color:#F3FBFF;letter-spacing:.02em}
 .how-band p{margin:.35rem 0 0;color:#D6E6F2;max-width:46ch}
+/* review pass: softer labels, no sideways overflow from step animations, smaller back pill */
+figcaption b,p strong,li strong{font-weight:500!important}
+.ia-flow{overflow-x:clip}
+@media (min-width:1100px){.case-bar .close{padding:.55rem 1rem!important;font-size:.9rem!important}}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -2109,10 +2113,6 @@ I recreated the menu to fit the original design intent and style.</li>
               <div class="clips clips-3 reveal"><figure class="clip"><video src="media/ng-plan-settings.mp4" poster="img/ng-plan-settings.webp" muted loop playsinline preload="none" aria-label="Flat prototype of the main menu. Picking a settings group spins the car: visual settings land on the hood, audio in the open trunk, accessibility on the side."></video><figcaption><b>Settings on the car</b> Hood, trunk and side, one turn of the car each.</figcaption></figure>
 <figure class="clip"><video src="media/ng-plan-crew.mp4" poster="img/ng-plan-crew.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Pit Crew. Each racer gets a card with their face, name, origin, relation and a lore tidbit, with an arrow to the next racer."></video><figcaption><b>Pit Crew</b> One card per racer: face, name, origin and a bit of lore.</figcaption></figure>
 <figure class="clip"><video src="media/ng-plan-ride.mp4" poster="img/ng-plan-ride.webp" muted loop playsinline preload="none" aria-label="Flat prototype of Prep Ride. The car for W-Dawg slides in beside the racer info with a confirm button."></video><figcaption><b>Prep Ride</b> Pick a racer, see their car, confirm.</figcaption></figure></div>
-            <div class="ia-flow">
-<div class="ia-step"><figure class="ia-media"><img src="img/ng-graf-start.webp" alt="START drawn in graffiti letters with cyan neon outlines, a red shadow and a yellow spray backdrop." width="1110" height="800" loading="lazy"></figure><div class="ia-side"><figure class="ia-zoom"><img src="img/ng-graf-quit.webp" alt="QUIT drawn in stacked graffiti letters with pink neon outlines." width="370" height="555" loading="lazy"></figure><div class="ia-text"><h3>An earlier, graffiti take</h3>
-<p>Before the current menu art, I drew the menu words as graffiti pieces with neon edges.</p></div></div></div>
-</div>
             </section>
             <section class="chapter" id="ng-compass" data-stage="solution" aria-labelledby="ng-compass-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Solution</p>
@@ -2156,6 +2156,10 @@ Each option has a resting plate and a lit plate. Hovering swaps them, so the hal
 Cyan is W-Dawg, pink is Lo Quei, yellow is Donnie and Momo. Credits get green, a color no racer owns, because you've stepped outside their world.</li>
               </ul>
               <p class="small">Quitting is themed too. Leaving the game brings up a "Racer Retiring" confirmation.</p>
+            <div class="ia-flow">
+<div class="ia-step"><figure class="ia-media"><img src="img/ng-graf-start.webp" alt="START drawn in graffiti letters with cyan neon outlines, a red shadow and a yellow spray backdrop." width="1110" height="800" loading="lazy"></figure><div class="ia-side"><figure class="ia-zoom"><img src="img/ng-graf-quit.webp" alt="QUIT drawn in stacked graffiti letters with pink neon outlines." width="370" height="555" loading="lazy"></figure><div class="ia-text"><h3>An earlier, graffiti take</h3>
+<p>Art I drew for an earlier, more graffiti-style main menu, with neon edges, before the vector plates.</p></div></div></div>
+</div>
             </section>
             <section class="chapter" id="ng-build" data-stage="build" aria-labelledby="ng-build-h"><svg class="road-arrow" viewBox="0 0 150 110" aria-hidden="true" focusable="false"><path class="ra-ink" d="M18 0 C 18 52, 34 80, 112 80 L 112 58 L 148 82 L 112 106 L 112 84"/><path class="ra-fill" d="M18 0 C 18 52, 34 80, 118 80"/><path class="ra-headf" d="M112 60 L 145 82 L 112 104 Z"/><path class="ra-gleam" pathLength="100" d="M18 0 C 18 52, 34 80, 140 81"/></svg>
               <p class="stage" aria-hidden="true"><i></i>Build</p>
@@ -2269,7 +2273,7 @@ Your AI girlfriend is the car, and she drives. You're the nepo baby of the inter
 <div><dt>Evidence</dt>
 <dd><a href="#en-tests">Audience testing notes</a> · <a href="#en-hud">HUD wireframes with drawovers</a> · <a href="#en-feel">In-engine clips</a></dd></div>
 <div><dt>Outcome</dt>
-<dd>All three levels of both attacks worked, each with its own sound, VFX and art, and the TA called out the audio. The HUD's functionality came last and wasn't working in the graded build. That's the scope lesson.</dd></div></dl>
+<dd>All three levels of both attacks had their own sound, VFX and art, and the TA called out the audio. In the build, the bigger crow effects spawned too small and their on-hit call broke. The HUD's functionality came last and wasn't working in the graded build. That's the scope lesson.</dd></div></dl>
 <nav class="proc" aria-label="Process"><a href="#en-flow"><b>Journey</b>
 <span>How each HUD change plays out, in four beats</span></a>
 <a href="#en-hud"><b>Wireframes</b>
@@ -2433,7 +2437,7 @@ Nothing</li></ul></div></div>
                   <li data-box="22,54,55,40" data-at="2,10"><b>Three plumes</b> One section for each ability level. Each one shows its own cooldown.</li>
                   <li data-box="43,46,13,13" data-at="64,20"><b>The aim point</b> A small dark star sits above the fan.</li>
                 </ol>
-                <figcaption><span>The final crosshair. The three plume sections show the cooldown for each level of ability.</span>
+                <figcaption><span>The final crosshair.</span>
 <button class="draw-toggle" type="button" aria-pressed="true" aria-label="Hide notes"></button></figcaption>
               </figure>
               <figure class="draw reveal">
@@ -2459,7 +2463,7 @@ Nothing</li></ul></div></div>
               </figure>
             </section>
             <div class="how-band" role="separator" aria-label="How I made it"><span>How I made it</span>
-<p>That's what plays. Here's how it got there, from the story to the tests.</p></div>
+<p>Everything above is in the build. Below is how I got there: where the idea came from, the boards, the palette and the playtests.</p></div>
             <section class="chapter" id="en-story" data-stage="reflect" aria-labelledby="en-story-h">
               <p class="stage" aria-hidden="true"><i></i>Reflect</p>
               <h2 id="en-story-h">My story</h2>
@@ -2467,6 +2471,7 @@ Nothing</li></ul></div></div>
               <p>The feel comes from my own time outdoors. I've gone out alone or with the dogs and lived along a river for a few days. That feeling of knowing the land and moving on it like a predator is what I wanted to build, along with the quiet moments in stealth action games where you just take in the world.</p>
             </section>
             <section class="chapter" id="en-boards" aria-labelledby="en-boards-h">
+              <p class="stage" aria-hidden="true"><i></i>Research</p>
               <h2 id="en-boards-h">Research mood boards</h2>
               <p>Each board answers a different question. Click any board to see it bigger.</p>
               <div class="boards reveal">
@@ -2965,25 +2970,25 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="stage" aria-hidden="true"><i></i>Pitch</p>
               <h2 id="ip-idea-h">Become the panopticon</h2>
               <p class="lede">You are the onboard AI of a space prison, and the security cameras are your only eyes.</p>
-              <p>You can't split yourself across tasks. You're one system working with the ship: you read criminal profiles, watch each inmate's mood, send guards when two inmates want to kill each other, and lock doors to save the likely victim. The camera angles are strange on purpose, so picking the right one is the skill. The shift ends on a countdown, and the score is how many inmates are still alive.</p>
+              <p>You can't split yourself across tasks. You're one system working with the ship: you read criminal profiles, watch each inmate's mood, send guards when two inmates want to kill each other, and lock doors to save the likely victim. You flip through odd camera angles, and picking the right one fast is the skill. The shift ends on a countdown, and the score is how many inmates are still alive.</p>
               <p><a class="btn ghost" href="https://xerxeshex.itch.io/ipes" target="_blank" rel="noopener">Play IPES on itch.io ↗</a></p>
             </section>
             <section class="chapter" id="ip-layout" data-stage="x" aria-labelledby="ip-layout-h">
               <p class="stage" aria-hidden="true"><i></i>Wireframe</p>
               <h2 id="ip-layout-h">What the player needs at a glance</h2>
-              <p>I started from the list of what you have to know without looking for it: camera number, room name, time of day, the schedule, a minimap, and the guard ability with its cooldown.</p>
+              <p>I started from the list of what you have to know without looking for it: camera number, room name, time of day, the schedule, a minimap, and the two abilities with their cooldowns.</p>
 <div class="ia-flow">
 <div class="ia-step"><figure class="ia-media"><img src="img/ipes-rough.webp" alt="Rough layout board with sticky notes for camera number, scrolling time and schedule, room name, camera feed, minimap and guard ability." width="1168" height="702" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>Rough</h3>
 <p>Just the pieces, and roughly where each one lives around the camera feed.</p></div></div></div>
 <div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-greybox.webp" alt="Greybox layout with the camera feed in the center, schedule blocks down the left, minimap top right, prisoner info and guard button bottom right." width="1277" height="775" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Greybox</h3>
-<p>The schedule scrolls down the left: the last block, the current one, and the next one faded. Click an inmate and their profile locks into the corner, with an outline on them in the feed. The guard button greys out and goes see-through while it cools down.</p></div></div></div>
+<p>The schedule scrolls down the left: the last block, the current one, and the next one faded. Click an inmate and their profile locks into the corner, with an outline on them in the feed. The ability buttons grey out and go see-through while they cool down.</p></div></div></div>
 </div>
             </section>
             <section class="chapter" id="ip-refs" data-stage="x" aria-labelledby="ip-refs-h">
               <p class="stage" aria-hidden="true"><i></i>Research</p>
               <h2 id="ip-refs-h">Borrowing from real cameras</h2>
               <p>I pulled from <em>Watch Dogs</em>' profiler, real CCTV software and <em>Five Nights at Freddy's</em> camera map, and circled what to take: the timestamp, the camera label, the map in the corner and the profile popup.</p>
-              <figure class="clip wide"><img src="img/ipes-refs.webp" alt="Mood board of surveillance interfaces with red circles around the camera label, timestamp, corner minimap and a floating profile popup." width="1374" height="610" loading="lazy"><figcaption><b>Mood board</b> Red circles mark the parts I took.</figcaption></figure>
+              <figure class="clip wide"><img src="img/ipes-refs.webp" alt="Mood board of surveillance interfaces with red circles around the camera label, timestamp, corner minimap and a floating profile popup." width="1374" height="610" loading="lazy"><figcaption><b>Mood board</b> Timestamp, camera label, corner map, profile popup.</figcaption></figure>
               <div class="clips clips-2 reveal"><figure class="clip"><img src="img/ipes-bio.webp" alt="Sketch of an inmate bio card with a portrait, name, info and crime, above a camera frame reading 10:00 PM, Prison, with an Action panel." width="605" height="670" loading="lazy"><figcaption><b>Sketches</b> The bio card: name, info, crime. The frame: time, room, actions.</figcaption></figure>
 <figure class="clip"><img src="img/ipes-minimap-sketch.webp" alt="Sketches of a camera view and a cutaway minimap with small figures in each room." width="590" height="126" loading="lazy"><figcaption><b>Minimap sketches</b> Rooms as boxes, inmates as little figures.</figcaption></figure></div>
             </section>
@@ -2991,16 +2996,17 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="stage" aria-hidden="true"><i></i>Decisions</p>
               <h2 id="ip-calls-h">Design calls</h2>
 <div class="ia-flow">
-<div class="ia-step"><figure class="ia-media"><img src="img/ipes-map.webp" alt="Top-down greybox of the ring-shaped station." width="540" height="540" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>A minimap with rooms you can't use</h3>
-<p>The darkened rooms are places you can't enter yet: meeting rooms, release rooms, holding cells, a guard room to break into. They make the station feel lived in and leave room for more game later. In play, the guard room is just where guards respawn.</p></div></div></div>
+<div class="ia-step"><figure class="ia-media"><img src="img/ipes-map.webp" alt="Top-down minimap of the ring-shaped station, with the rooms you can't use darkened." width="540" height="540" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>A minimap with rooms you can't use</h3>
+<p>The darkened rooms are places you can't enter yet: meeting rooms, release rooms, holding cells, a guard room to break into. They make the station feel lived in and leave room for more game later. For now they do one job: guards respawn there.</p></div></div></div>
 <div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-moods.webp" alt="Unity scene of orange inmates in a hall, with hand-drawn angry and happy faces floating above their heads." width="1600" height="921" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Moods over their heads</h3>
 <p>When two inmates bump into each other, a mood pops up over their heads. The first bump decides if they like each other, and each bump after pushes further that way, until it ends in an escape or a murder. The bubble spawns where they met and trails after them, so you can read how it went without following them.</p></div></div></div>
 <div class="ia-step"><figure class="ia-media"><img src="img/ipes-card-4.webp" alt="In-game inmate profile: ID 15, David Carter, crime: Galactic Credit Embezzlement, with a blue camera tint." width="326" height="327" loading="lazy"></figure><div class="ia-side"><div class="ia-strip"><figure class="ia-mini"><img src="img/ipes-card-1.webp" alt="Greybox profile card with placeholder text." width="330" height="283" loading="lazy"></figure><figure class="ia-mini"><img src="img/ipes-card-2.webp" alt="Profile card with a bold Crime label." width="313" height="280" loading="lazy"></figure><figure class="ia-mini"><img src="img/ipes-card-3.webp" alt="Profile card placed in the world with real text." width="313" height="338" loading="lazy"></figure></div><div class="ia-text"><span class="ia-k">03</span><h3>The profile card</h3>
-<p>Hover an inmate and their card floats up in the world: photo, ID, name and crime. It started as grey boxes and placeholder text, then took on the camera look.</p></div></div></div>
+<p>Hover an inmate and their card floats over them in the world: photo, ID, name and crime. Click to lock it into the corner. It started as grey boxes and placeholder text, then took on the camera look.</p></div></div></div>
 <div class="ia-step ia-flip"><figure class="ia-media"><img src="img/ipes-level.webp" alt="Floor plan sketches of cell blocks, courtyard, mess hall and library." width="892" height="750" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">04</span><h3>The station</h3>
 <p>Cell blocks A and B around the courtyard, the mess hall, security and the library, inside one ring.</p></div></div></div>
+<div class="ia-step"><figure class="ia-media"><img src="img/ipes-notes.webp" alt="Sticky notes: ability names Lockdown for cell doors and Target for guard harassment, with notes explaining the names and the minimap." width="480" height="629" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">05</span><h3>Two abilities, one reason to wait</h3>
+<p>The abilities are <em>Lockdown</em> for the cell doors and <em>Target</em> for a guard search. The guards search an inmate because you told them to. If they find nothing, they get mad at you, which gives the cooldown a reason in the story.</p></div></div></div>
 </div>
-            <p>The abilities are <em>Lockdown</em> for the cell doors and <em>Target</em> for a guard search. The guards search an inmate because you told them to. If they find nothing, they get mad at you, which gives the cooldown a reason in the story.</p>
             </section>
             <section class="chapter" id="ip-aliens" data-stage="x" aria-labelledby="ip-aliens-h">
               <p class="stage" aria-hidden="true"><i></i>Style guide</p>
@@ -3012,7 +3018,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <section class="chapter" id="ip-team" data-stage="x" aria-labelledby="ip-team-h">
               <p class="stage" aria-hidden="true"><i></i>Team</p>
               <h2 id="ip-team-h">Credits</h2>
-              <p>Five of us made it at a game jam. I'm credited as game designer, programmer and main in-game UI designer, and I did the audio.</p>
+              <p>Five of us made it at a game jam.</p>
               <figure class="clip wide"><img src="img/ipes-credits.webp" alt="The credits screen over TV static: Keyan Guthrie on main menu UI, Atlas Stewart as game designer, programmer and main in-game UI designer and on audio, Zayd Chowdhury on systems, Daniel Hultman on art, Gaberiel Medina on level and environment." width="1600" height="897" loading="lazy"><figcaption><b>Credits</b> Red and green split text over static.</figcaption></figure>
             </section>
           </div>
@@ -3029,7 +3035,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
         <header class="case-hero morph-target">
           <p class="eyebrow">In progress · Diegetic HUD</p>
           <h1 id="no-title" tabindex="-1">NOC-6000</h1>
-          <p class="lede">You play a robot, so the HUD belongs to the robot. It's a hologram split into modules out in the 3D world, not a flat layer on the screen.</p>
+          <p class="lede">You play a robot, so the HUD belongs to the robot. It's a hologram split into modules that float in the 3D world around you.</p>
           <dl class="glance">
             <div><dt>Role</dt>
 <dd>HUD design + build</dd></div>
@@ -3051,7 +3057,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="stage" aria-hidden="true"><i></i>First look</p>
               <h2 id="no-intro-h">Intro and main menu</h2>
               <p>The studio cards play, then the menu panels lower in on their cables.</p>
-              <div class="clips clips-2 reveal"><figure class="clip"><video src="media/noc-intro.mp4" poster="img/noc-intro.webp" muted loop playsinline preload="none" aria-label="A hanging light bulb lights up to read Bright Light Studios, then Blackened Production Company, then grey panels lower on cables and stack into the menu."></video><figcaption><b>Intro</b> Studio cards, then the menu lowers in.</figcaption></figure>
+              <div class="clips clips-2 reveal"><figure class="clip"><video src="media/noc-intro.mp4" poster="img/noc-intro.webp" muted loop playsinline preload="none" aria-label="A hanging light bulb lights up to read Bright Light Studios, then Blackened Production Company, then grey panels lower on cables and stack into the menu."></video><figcaption><b>Intro</b> Two studio cards first.</figcaption></figure>
 <figure class="clip"><video src="media/noc-menu.mp4" poster="img/noc-menu.webp" muted loop playsinline preload="none" aria-label="The hanging menu: Play, Settings, Credits and Exit. Settings opens out of the Play bar, and Exit asks to confirm."></video><figcaption><b>Menu</b> Settings opens out of the Play bar. Exit asks first.</figcaption></figure></div>
             </section>
             <section class="chapter" id="no-refs" data-stage="x" aria-labelledby="no-refs-h">
@@ -3064,7 +3070,7 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <section class="chapter" id="no-hud" data-stage="x" aria-labelledby="no-hud-h">
               <p class="stage" aria-hidden="true"><i></i>First pass</p>
               <h2 id="no-hud-h">Every module, zoomed in</h2>
-              <p>I split the HUD into modules so it reads like an operating system balancing many systems, one you could customize like a real OS. Each module sits out in the world and fades when it doesn't matter.</p>
+              <p>I split the HUD into modules, like windows in an operating system, with the idea that you could customize it like one. The plan is for each module to fade out when it doesn't matter.</p>
               <figure class="clip wide hud-map"><div class="pinwrap"><img src="img/noc-hud.webp" alt="HUD sketch over a grey mountain scene, with five labelled green modules." width="1920" height="1080" loading="lazy"><a class="pin" href="#no-z-sunrise" style="left:16%;top:25%">1</a><a class="pin" href="#no-z-hunt" style="left:34%;top:11%">2</a><a class="pin" href="#no-z-session" style="left:87%;top:21%">3</a><a class="pin" href="#no-z-cross" style="left:50%;top:69%">4</a><a class="pin" href="#no-z-spear" style="left:90%;top:76%">5</a></div><figcaption><b>The full layout</b> Tap a number to jump to its close-up.</figcaption></figure>
 <div class="ia-flow">
 <div class="ia-step" id="no-z-sunrise"><figure class="ia-media"><img src="img/noc-z-sunrise.webp" alt="Close-up of the Sunrise Module sketch." width="900" height="766" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>Sunrise Module</h3>
@@ -3072,25 +3078,24 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
 <div class="ia-step ia-flip" id="no-z-hunt"><figure class="ia-media"><img src="img/noc-z-hunt.webp" alt="Close-up of the Time since last hunt sketch." width="900" height="405" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Time since last hunt</h3>
 <p>A banner across the top that counts up from your last hunt.</p></div></div></div>
 <div class="ia-step" id="no-z-session"><figure class="ia-media"><img src="img/noc-z-session.webp" alt="Close-up of the Time in mission sketch." width="900" height="698" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">03</span><h3>Time in mission</h3>
-<p>Extra flair that makes the HUD feel closer to an operating system.</p></div></div></div>
+<p>The mission clock. It's there as flair, to make the HUD feel more like an operating system.</p></div></div></div>
 <div class="ia-step ia-flip" id="no-z-cross"><figure class="ia-media"><img src="img/noc-z-cross.webp" alt="Close-up of the Crosshair + rangefinder sketch." width="900" height="969" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">04</span><h3>Crosshair + rangefinder</h3>
-<p>The crosshair tracks distance from you, to use with the distance module on the radar. It widens after a miss, tightens when it's ready, and throbs a little so the robot feels alive. The rangefinder cuts into the terrain like a construction laser, ticking at 5, 10, 15, 25 and 50 meters.</p></div></div></div>
+<p>The crosshair tracks distance from you, to use with the Gr00pr distance module on the radar and map. It widens after a miss, tightens when it's ready, and throbs a little so the robot feels alive. The rangefinder cuts into the terrain like a construction laser, ticking at 5, 10, 15, 25 and 50 meters.</p></div></div></div>
 <div class="ia-step" id="no-z-spear"><figure class="ia-media"><img src="img/noc-z-spear.webp" alt="Close-up of the Spear Status Display sketch." width="769" height="283" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">05</span><h3>Spear Status Display</h3>
 <p>The spear's state, tucked in the bottom right.</p></div></div></div>
 </div>
             </section>
             <section class="chapter" id="no-pass2" data-stage="x" aria-labelledby="no-pass2-h">
               <p class="stage" aria-hidden="true"><i></i>Second pass</p>
-              <h2 id="no-pass2-h">A sharper second layout</h2>
-              <p>The scanner tells you something is there, but not where or which way. That keeps the leviathan's hunt tense without a radar on screen.</p>
+              <h2 id="no-pass2-h">Second pass: the scanner</h2>
               <figure class="clip wide"><img src="img/noc-hud2.webp" alt="Second HUD layout in color: LWD Scanner, Compass Harp, VDt, Viewfinder, RangeFinder and Status Module labelled over a warm mountain scene." width="1920" height="1080" loading="lazy"><figcaption><b>Second pass</b> Every module named, with a first color pass.</figcaption></figure>
 <div class="ia-flow">
 <div class="ia-step"><figure class="ia-media"><img src="img/noc-z-lwd.webp" alt="Sketch of the Local Water Density readout: three numbers for 0–25, 25–50 and 50–100 meters." width="900" height="335" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">01</span><h3>LWD Scanner</h3>
-<p>Local water density in three depth bands: 0 to 25, 25 to 50 and 50 to 100 meters. Think of them as three half globes under the water that don't track anything above it. Shifts in mass at each depth hint at secrets and fish pools, and a big change sets off a warning that danger is close.</p></div></div></div>
+<p>Local water density in three depth bands: 0 to 25, 25 to 50 and 50 to 100 meters. Think of them as three half globes under the water that don't track anything above it. Shifts in mass at each depth hint at secrets and fish pools, and a big change sets off a warning that danger is close. It tells you something is there, but not where or which way, which keeps the leviathan's hunt tense without a radar on the HUD.</p></div></div></div>
 <div class="ia-step ia-flip"><figure class="ia-media"><img src="img/noc-z-viewfinder.webp" alt="Viewfinder sketch: tick-marked side rails between a curved compass above and an elliptical compass below, with ping marks inside." width="1100" height="903" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">02</span><h3>Viewfinder + Compass Harp</h3>
 <p>The compass harp curves across the top, and the viewfinder between the rails carries your pings.</p></div></div></div>
 <div class="ia-step"><figure class="ia-media"><img src="img/noc-z-status.webp" alt="Status module sketch: an M-3-RL tag, a glitching shell icon and a Gr00pr tag." width="590" height="878" loading="lazy"></figure><div class="ia-side"><div class="ia-text"><span class="ia-k">03</span><h3>Status Module</h3>
-<p>Status readouts in the bottom right. The radar itself stays in the world, not on the HUD.</p></div></div></div>
+<p>Status readouts for the robot. The radar is a physical object in the world, so it isn't on the HUD.</p></div></div></div>
 </div>
             </section>
             <section class="chapter" id="no-map" data-stage="x" aria-labelledby="no-map-h">
@@ -3098,12 +3103,12 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <h2 id="no-map-h">The map costs you your view</h2>
               <p>Center the screen and the map pops up large, with a cursor to ping and mark it. It's a physical object on the canoe, so it snaps back when you look away. You get the big picture but lose what's right in front of you, and a leviathan can attack while you're distracted.</p>
               <figure class="clip wide"><img src="img/noc-map.webp" alt="Sketch of the map pop-up: a large framed panel of contour rings with distance marks, and notes on how it opens and what it costs." width="1920" height="1080" loading="lazy"><figcaption><b>Map pop-up</b> Big picture, at the cost of what's right in front of you.</figcaption></figure>
+            <figure class="clip wide"><img src="img/noc-boards.webp" alt="Strip of four HUD storyboards over the mountain scene: the map panel, a viewfinder, distance ticks and a full color pass." width="1154" height="183" loading="lazy"><figcaption><b>Storyboards</b> From the map panel to a first color pass.</figcaption></figure>
             </section>
             <section class="chapter" id="no-fx" data-stage="x" aria-labelledby="no-fx-h">
               <p class="stage" aria-hidden="true"><i></i>Next</p>
               <h2 id="no-fx-h">When the creature hits the HUD</h2>
-              <p>When the leviathan gets close, modules blur into cubes or glitch, or the HUD gives wrong information. The reference is the opening of Ghost in the Shell (1995), run in reverse, as an explosion of glitched information.</p>
-              <figure class="clip wide"><img src="img/noc-boards.webp" alt="Strip of four HUD storyboards over the mountain scene: the map panel, a viewfinder, distance ticks and a full color pass." width="1154" height="183" loading="lazy"><figcaption><b>Storyboards</b> From the map panel to a first color pass.</figcaption></figure>
+              <p>The plan: when the leviathan gets close, modules will blur into cubes, glitch, or show wrong information. The reference is the opening of Ghost in the Shell (1995), run in reverse, as an explosion of glitched information.</p>
               <p>The whole look runs on my <a href="#shader">cohesive shader</a>, and the shader works with the hologram UI.</p>
             </section>
           </div>
@@ -3236,9 +3241,9 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
               <p class="stage" aria-hidden="true"><i></i>Build</p>
               <h2 id="sh-look-h">How it reads</h2>
               <ul class="pts">
-                <li>It reacts to light. Waves and layers shift depending on how a surface is lit.</li>
-                <li>It paints objects over, so even flat, simple textures get depth.</li>
-                <li>Simple looks hold up. Even skipping texture color can work.</li>
+                <li>It reacts to light, so the painted waves and layers shift as the light changes.</li>
+                <li>Flat textures get depth.</li>
+                <li>Some objects look fine with no texture color at all.</li>
               </ul>
               <div class="clips clips-2 reveal">
                 <figure class="clip"><video src="media/sh-look.mp4" poster="img/sh-look.webp" muted loop playsinline preload="none" aria-label="Walking past grey-box shapes, a checker floor and smoke, all painted in one olive-green style."></video><figcaption><b>One look</b> Grey-box shapes, a checker floor and smoke, all in the same style.</figcaption></figure>
@@ -3256,13 +3261,13 @@ Several inventory windows open at once, with drag and drop and stack splitting. 
             <section class="chapter" id="sh-why" data-stage="result" aria-labelledby="sh-why-h">
               <p class="stage" aria-hidden="true"><i></i>Result</p>
               <h2 id="sh-why-h">Why it matters</h2>
-              <p>Paired with a matching UI theme, one shader like this can give any project a cohesive style. It also stretches immersion on a small budget, since simple models and plain textures still look finished.</p>
-              <figure class="clip sh-final"><img src="img/sh-final.webp" alt="A night sky full of stars over dark hills, painted in amber, red and green by the shader." width="1110" height="752" loading="lazy"><figcaption><b>Where it ended up</b> What the process built up to.</figcaption></figure>
+              <p>With a matching UI theme, this is how I'd give a small team's game one look. Plain models and textures still look finished under it.</p>
+              <figure class="clip sh-final"><img src="img/sh-final.webp" alt="A night sky full of stars over dark hills, painted in amber, red and green by the shader." width="1110" height="752" loading="lazy"><figcaption><b>Where it ended up</b> The scene the process built up to.</figcaption></figure>
             </section>
             <section class="chapter" id="sh-noc" data-stage="result" aria-labelledby="sh-noc-h">
               <p class="stage" aria-hidden="true"><i></i>Next</p>
               <h2 id="sh-noc-h">Where it went: NOC-6000</h2>
-              <p>NOC-6000's shader is built on this one. In NOC-6000 you play a robot, so the HUD is a 3D hologram out in the world. The shader works with that in-game UI, so the UI and the environment read as one piece.</p>
+              <p>NOC-6000's shader is built on this one, and it works with that game's hologram UI so the UI and the world read as one piece.</p>
               <p><a class="btn ghost" href="#noc-6000">See the NOC-6000 HUD →</a></p>
             </section>
           </div>
