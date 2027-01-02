@@ -1473,6 +1473,20 @@ figcaption b,p strong,li strong{font-weight:500!important}
 .deck .file-face{position:relative;z-index:1}
 .deck .file-tab .ft-t{display:block;width:100%;white-space:nowrap;text-align:center;letter-spacing:.2em;line-height:1.05;font-size:1.4rem;font-weight:inherit;text-transform:uppercase}
 .deck .file[data-p="unduster"] .file-tab .ft-t,.deck .file[data-p="enshahtenti"] .file-tab .ft-t{text-transform:none}
+@font-face{font-family:'Cynatar';src:url('fonts/cynatar.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Over There';src:url('fonts/overthere.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'BlockMC';src:url('fonts/blockm.woff2') format('woff2');font-display:swap}
+.file[data-p="noc-6000"]{--card-font:'Cynatar'}
+.file[data-p="nitro-guzzler"]{--card-font:'Over There'}
+.file[data-p="minecraft-project"]{--card-font:'BlockMC'}
+.deck .file[data-p="noc-6000"] :is(.file-tab,.file-title),.deck .file[data-p="nitro-guzzler"] :is(.file-tab,.file-title),.deck .file[data-p="minecraft-project"] :is(.file-tab,.file-title){font-family:var(--card-font),var(--font-display)!important;font-style:normal!important;font-stretch:100%!important}
+.deck .file[data-p="nitro-guzzler"] .file-tab .ft-t,.deck .file[data-p="minecraft-project"] .file-tab .ft-t,.deck .file[data-p="chain-of-jewels"] .file-tab .ft-t{text-transform:none}
+/* one shape everywhere: rounded rectangle, tighter at the top, looser at the bottom */
+:root{--r-t:15px;--r-b:30px}
+.btn,.chip,.file-face,.deck .file-tab,.deck .file-media,.deck .file-more dl,.intro-copy,.more-item,.tab-loc,.bar-status,.status,.contact-list,.contact-list li,.case-bar .close,.clip,.clip video,.clip img,figure img,figure video,.tldr .tl,.how-band,.ia-media img,.side-vid-clip video,.why-wrap .why>div,.proc a,.glance,.case-hero,.zoom,.more-tag,.copy,.snd,.hype li,.fl,.review,.contrib-link,.resume-view,.resume-view img,.toc a,.hire,.facts,.swatch,.tag,.pill,input,textarea,select{border-radius:var(--r-t) var(--r-t) var(--r-b) var(--r-b)!important}
+.deck .file-media{border-radius:calc(var(--r-t) - 3px) calc(var(--r-t) - 3px) 0 0!important}
+.deck .file-tab{border-radius:var(--r-t) var(--r-t) 0 0!important}
+.font-credits{opacity:.6;font-size:.8em}
 /* paint drips on the rail: the last section's color runs down into the next one, just before its arrow */
 #case-nitro-guzzler .chapter.has-drip::before{top:-5.2rem}
 #case-nitro-guzzler .chapter.has-drip::after{content:"";position:absolute;z-index:1;left:1.84rem;width:.73rem;top:-5.2rem;height:3.2rem;background:var(--c-p);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H20V12C20 16 19 30 16.5 30S13 22 13 17 11 13 9 15 8 24 5.5 24 3 15 0 13Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -1551,7 +1565,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
       <h2 id="projects-title" class="sr-only">Projects</h2>
       <div class="deck" role="list">
         <a role="listitem" class="file" data-p="nitro-guzzler" href="#nitro-guzzler" aria-label="Nitro Guzzler. I'm Creative Director and UI + UX designer on this 31-person racing experience. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">3D main menu</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Nitro Guzzler</span></span>
           <span class="file-face">
             <span class="file-media cover-ng" aria-hidden="true"><img src="img/ng-title-poster.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/ng-title-loop.mp4" muted loop playsinline preload="none" poster="img/ng-title-poster.webp"></video></span>
             <span class="file-body">
@@ -1571,12 +1585,12 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="minecraft-project" href="#minecraft-project" aria-label="MC UI Redesign. An inventory redesign, where I was the sole UI + UX designer, that was shown at Mojang. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Mojang</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Minecraft</span></span>
           <span class="file-face">
             <span class="file-media"><img src="img/mc-ingame.webp" alt="" width="1600" height="900" loading="lazy" style="object-position:center"></span>
             <span class="file-body">
-              <span class="chip">Shown at Mojang</span>
-              <span class="file-title">MC UI Redesign</span>
+              <span class="chip">Mojang winning submission</span>
+              <span class="file-title">Minecraft UI Redesign</span>
               <span class="file-line">An inventory redesign chosen to be shown at Mojang.</span>
               <span class="file-more"><dl><dt>Role</dt>
 <dd>Sole UI + UX designer</dd>
@@ -1589,7 +1603,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="chain-of-jewels" href="#chain-of-jewels" aria-label="Chain of Jewels. Style guide built from a moodboard, then a full game UI in Figma. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Case study</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Chain of Jewels</span></span>
           <span class="file-face">
             <span class="file-media"><img src="img/coj-main-menu.webp" alt="" width="1600" height="736" loading="lazy"></span>
             <span class="file-body">
@@ -1609,7 +1623,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="unduster" href="#unduster" aria-label="UnDuster. A vacuum platformer on Steam built for flow, where I did UX sound design and composed the music. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Shipped</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">UnDuster</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/ud-dungeon.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/ud-dungeon.mp4" muted loop playsinline preload="none" poster="img/ud-dungeon.webp"></video></span>
             <span class="file-body">
@@ -1627,7 +1641,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="ipes" href="#ipes" aria-label="IPES, Intergalactic Prison Enforcement Simulator. Run a space prison through its cameras. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Game jam</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">IPES</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/ipes-moods.webp" alt="" width="1600" height="921" loading="lazy"></span>
             <span class="file-body">
@@ -1645,7 +1659,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="noc-6000" href="#noc-6000" aria-label="NOC-6000. A robot's HUD as a hologram out in the world. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Diegetic HUD</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">NOC-6000</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sh-final.webp" alt="" width="1110" height="752" loading="lazy"><video class="hover-vid" src="media/noc-intro.mp4" muted loop playsinline preload="none" poster="img/noc-intro.webp"></video></span>
             <span class="file-body">
@@ -1663,7 +1677,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="enshahtenti" href="#enshahtenti" aria-label="Enhshahtén:ti. A solo first-person combat feel and HUD project with three levels of two attack modes. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Combat feel</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Enhshahtén:ti</span></span>
           <span class="file-face">
             <span class="file-media"><img src="img/en-idle.webp" alt="" width="960" height="540" loading="lazy"><video class="hover-vid" src="media/en-hover.mp4" muted loop playsinline preload="none" poster="img/en-idle.webp"></video></span>
             <span class="file-body">
@@ -1681,7 +1695,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="shower-fight" href="#shower-fight" aria-label="Shower Fight. A brutal close-quarters fight in a cramped bathroom, built on one button. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Feedback arc</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Shower Fight</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sf-fight.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sf-fight.mp4" muted loop playsinline preload="none" poster="img/sf-fight.webp"></video></span>
             <span class="file-body">
@@ -1699,7 +1713,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="shader" href="#shader" aria-label="Cohesive Shader. A shader that pulls mismatched objects into one painted style. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Shader</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Cohesive Shader</span></span>
           <span class="file-face">
             <span class="file-media" aria-hidden="true"><img src="img/sh-closeup.webp" alt="" width="1280" height="720" loading="lazy"><video class="hover-vid" src="media/sh-look.mp4" muted loop playsinline preload="none" poster="img/sh-look.webp"></video></span>
             <span class="file-body">
@@ -1717,7 +1731,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
           </span>
         </a>
         <a role="listitem" class="file" data-p="color-system" href="#color-system" aria-label="Brand color system. An accessible five-color system tested for color blindness. Open case study.">
-          <span class="file-tab" aria-hidden="true"><span class="ft-t">Color system</span></span>
+          <span class="file-tab" aria-hidden="true"><span class="ft-t">Color System</span></span>
           <span class="file-face">
             <span class="file-media"><img src="img/cs-3d-concept.webp" alt="" width="1600" height="781" loading="lazy" style="object-position:center"></span>
             <span class="file-body">
@@ -1823,7 +1837,7 @@ figcaption b,p strong,li strong{font-weight:500!important}
     </div>
   </section>
   <aside class="wrap motto-wrap"><div class="inner"><p class="motto"><span>The</span> <span>man</span> <span>on</span> <span>top</span> <span>of</span> <span>the</span> <span>mountain</span> <span>was</span> <span>not</span> <span>born</span> <span>there.</span></p></div></aside>
-  <footer class="wrap"><div class="inner">© 2026 Atlas Stewart</div></footer>
+  <footer class="wrap"><div class="inner">© 2027 Atlas Stewart<span class="font-credits"> · Card fonts: Over There by Imagex, block by nigauri, Abduction2002 by Jakob Fischer (pizzadude.dk), Cynatar by Leo Supply, Amhara by Ingo Zimmermann (ingoFonts), Beech by Yuji Oshimoto (04.jp.org), Acidic by Surface Design Group, Kremlin by Vic Fieger, LEDLIGHT by Billy Argel. Used for personal, non-commercial use.</span></div></footer>
 </main>
 
 <!-- ======== Case studies: full content lives in the HTML so people, screen readers and AI tools can all read it ======== -->
